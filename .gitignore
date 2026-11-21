@@ -46,6 +46,9 @@ yarn-debug.log*
 yarn-error.log*
 debug.log
 
+# Docs: local analysis documents, not tracked [文档：本地分析结论文档，不纳入版本跟踪]
+docs/TRR-a/Trae-documents/
+
 # Environment variable files [环境变量文件]
 .env
 .env.*
