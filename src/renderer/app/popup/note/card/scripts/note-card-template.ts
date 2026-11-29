@@ -1,6 +1,6 @@
 // Note card: html template [笔记卡片 - HTML 模板]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import { formatDate } from 'sparklet/renderer/shared/ui/dom/dom-utils.js';
 import type { NoteListItem } from 'sparklet/renderer/app/popup/note/list/scripts/note-list.js';
 

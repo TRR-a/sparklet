@@ -4,7 +4,7 @@
 // debounce trigger → search-debounce.ts.
 
 import storageManager from 'sparklet/renderer/shared/storage/manager/storage-manager.js';
-import { noteApi } from 'sparklet/renderer/app/api/note-api.js';
+import { noteApi } from 'sparklet/renderer/app/api/api-downstream.js';
 import { renderNoteList } from 'sparklet/renderer/app/popup/note/list/scripts/note-list.js';
 import { getActiveNoteId } from 'sparklet/renderer/app/popup/note/scripts/note-virtual-list.js';
 import { getSearchQuery, isSearchActive } from 'sparklet/renderer/app/popup/note/list/scripts/search-state.js';

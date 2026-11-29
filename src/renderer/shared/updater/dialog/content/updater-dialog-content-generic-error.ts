@@ -1,6 +1,6 @@
 // Updater dialog content: generic simple error [更新器弹窗内容 - 通用简单错误]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import { escapeHtml } from 'sparklet/renderer/shared/ui/dom/dom-utils.js';
 import type { DialogContent } from 'sparklet/renderer/shared/updater/dialog/updater-dialog-types.js';
 

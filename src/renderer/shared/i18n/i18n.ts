@@ -4,7 +4,7 @@
 // Split out [已拆分]：state → i18n-state.ts, t() → i18n-t.ts,
 // DOM application → i18n-apply.ts.
 
-import { storeApi, broadcastApi } from 'sparklet/renderer/shared/index.js';
+import { storeApi, broadcastApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 import { setTranslations, setCurrentLang } from 'sparklet/renderer/shared/i18n/i18n-state.js';
 import { applyTranslations } from 'sparklet/renderer/shared/i18n/i18n-apply.js';
 

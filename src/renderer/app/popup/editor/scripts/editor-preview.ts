@@ -1,6 +1,6 @@
 // Editor: markdown preview toggle [编辑器 - Markdown 预览切换]
 
-import { renderMarkdown } from 'sparklet/renderer/shared/markdown/markdown.js';
+import { renderMarkdown } from 'sparklet/renderer/shared/markdown/markdown-downstream.js';
 import { saveCurrentNote } from 'sparklet/renderer/app/popup/note/scripts/note-operations.js';
 import { getPreviewMode, setPreviewMode } from 'sparklet/renderer/app/popup/editor/scripts/editor-state.js';
 

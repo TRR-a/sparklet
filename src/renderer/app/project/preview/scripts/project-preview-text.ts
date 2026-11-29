@@ -1,6 +1,6 @@
 // Project preview: text / SVG editor mount [项目预览 - 文本或 SVG 编辑器挂载]
 
-import { getLanguageForFile } from 'sparklet/renderer/shared/highlight/highlight.js';
+import { getLanguageForFile } from 'sparklet/renderer/shared/highlight/highlight-downstream.js';
 import { createCodeEditor } from 'sparklet/renderer/app/project/editor/scripts/code-editor.js';
 import {
   getEditor, setEditor, setEditTarget, getIsDirty, setIsDirty,

@@ -6,17 +6,15 @@
 
 import { app } from 'electron';
 import { readConfig, broadcastConfigChange } from 'sparklet/main/updater/config/config-manager.js';
-import { ensureDialogResponseHandler, broadcastToast } from 'sparklet/main/updater/dialog/dialog.js';
-import { updaterStateInternal } from 'sparklet/main/updater/startup/update-state.js';
+import { ensureDialogResponseHandler, broadcastToast } from 'sparklet/main/updater/dialog/dialog-downstream.js';
+import { updaterStateInternal } from 'sparklet/main/updater/base/base-downstream.js';
 import { startConfigWatcher } from 'sparklet/main/updater/config/config-manager.js';
 import { startUpdateTimer } from 'sparklet/main/updater/startup/update-timer.js';
 import { checkDisableFlags } from 'sparklet/main/updater/startup/updater-disable-flags.js';
 import { applyDevConfigOverride } from 'sparklet/main/updater/startup/updater-dev-override.js';
-import {
-  scheduleStartupCacheCleanup,
-  scheduleStartupFileIntegrityCheck,
-  runStartupSelfCheck,
-} from 'sparklet/main/updater/startup/updater-startup-tasks.js';
+import { scheduleStartupCacheCleanup } from 'sparklet/main/updater/startup/updater-startup-cache-cleanup.js';
+import { scheduleStartupFileIntegrityCheck } from 'sparklet/main/updater/startup/updater-startup-file-check.js';
+import { runStartupSelfCheck } from 'sparklet/main/updater/startup/updater-startup-self-check.js';
 import { bindQuitHook } from 'sparklet/main/updater/startup/updater-quit-hook.js';
 
 export { applyDevConfigOverride } from 'sparklet/main/updater/startup/updater-dev-override.js';

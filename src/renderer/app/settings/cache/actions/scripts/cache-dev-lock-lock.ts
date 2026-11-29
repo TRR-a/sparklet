@@ -1,6 +1,6 @@
 // Cache section: disable controls [缓存区 - 禁用控件]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 
 /** Disable the cache controls with a semi-transparent hint [禁用缓存控件并给出半透明提示] */
 export function lockCacheControls(): void {

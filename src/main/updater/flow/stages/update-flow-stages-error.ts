@@ -1,7 +1,7 @@
 // Update flow: unexpected failure handling [更新流程 - 异常失败处理]
 
-import { formatFriendlyUpdateError } from 'sparklet/main/updater/dialog/dialog.js';
-import type { CompleteCallback } from 'sparklet/main/updater/dialog/dialog.js';
+import { formatFriendlyUpdateError } from 'sparklet/main/updater/error/error-friendly.js';
+import type { CompleteCallback } from 'sparklet/main/updater/dialog/dialog-downstream.js';
 import { cleanupUpdateArtifacts } from 'sparklet/main/updater/flow/update-flow-cleanup.js';
 import type { FlowArtifacts } from 'sparklet/main/updater/flow/stages/update-flow-stages-install.js';
 

@@ -1,6 +1,7 @@
 // Settings window: load persisted preferences [设置窗口 - 加载已保存偏好]
 
-import { storeApi, windowApi, APP_VERSION } from 'sparklet/renderer/shared/index.js';
+import { storeApi, windowApi } from 'sparklet/renderer/shared/api/api-downstream.js';
+import { APP_VERSION } from 'sparklet/renderer/shared/app-info.js';
 import { t, getLang, setLang, applyI18n } from 'sparklet/renderer/welcome/settings/scripts/welcome-settings-i18n.js';
 import { setCustomSelectValue } from 'sparklet/renderer/welcome/settings/scripts/welcome-settings-select.js';
 

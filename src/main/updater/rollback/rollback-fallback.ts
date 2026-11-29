@@ -2,7 +2,7 @@
 
 import * as fs from 'fs-extra';
 import * as cacheManager from 'sparklet/main/updater/cache/cache-manager.js';
-import { promptRendererDialog, broadcastToast } from 'sparklet/main/updater/dialog/dialog.js';
+import { promptRendererDialog, broadcastToast } from 'sparklet/main/updater/dialog/dialog-downstream.js';
 import { openReleasePage } from 'sparklet/main/updater/rollback/rollback-release.js';
 import type { VerifyCachedZipResult } from 'sparklet/shared/types/updater/updater.js';
 

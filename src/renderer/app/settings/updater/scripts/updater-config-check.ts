@@ -1,8 +1,8 @@
 // Settings: manual "check now" action [设置 - 手动检查更新]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import { showToast } from 'sparklet/renderer/shared/ui/toast/toast.js';
-import { updaterApi } from 'sparklet/renderer/shared/index.js';
+import { updaterApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 import { getIsDevEnvironment } from 'sparklet/renderer/app/settings/updater/scripts/updater-config-state.js';
 import { updateStatusText } from 'sparklet/renderer/app/settings/updater/scripts/updater-config-status.js';
 

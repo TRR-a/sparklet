@@ -1,8 +1,8 @@
 // Note history modal: startup integrity toast [笔记历史弹窗 - 启动完整性提示]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import { showToast } from 'sparklet/renderer/shared/ui/toast/toast.js';
-import { noteApi } from 'sparklet/renderer/app/api/note-api.js';
+import { noteApi } from 'sparklet/renderer/app/api/api-downstream.js';
 
 /**
  * Show a toast when the startup integrity scan repaired or quarantined notes

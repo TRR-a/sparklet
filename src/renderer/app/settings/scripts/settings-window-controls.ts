@@ -1,6 +1,6 @@
 // Settings: window controls [设置 - 窗口控制]
 
-import { windowApi } from 'sparklet/renderer/shared/index.js';
+import { windowApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 
 /** Bind window minimize / close buttons [绑定窗口最小化/关闭按钮] */
 export function bindWindowControl(): void {

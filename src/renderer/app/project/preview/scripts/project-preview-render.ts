@@ -6,7 +6,8 @@ import { projectApi } from 'sparklet/renderer/app/project/api/scripts/project-ap
 import {
   setEditTarget, setIsDirty,
 } from 'sparklet/renderer/app/project/preview/scripts/project-preview-state.js';
-import { showFilePreviewPanel } from 'sparklet/renderer/app/project/preview/scripts/project-preview-panel.js';
+import 'sparklet/renderer/app/project/preview/scripts/project-preview-panel.js';
+import { previewSignal } from 'sparklet/renderer/app/project/preview/scripts/project-preview-signal.js';
 import { renderPreviewImage } from 'sparklet/renderer/app/project/preview/scripts/project-preview-image.js';
 import { renderPreviewBinary } from 'sparklet/renderer/app/project/preview/scripts/project-preview-binary.js';
 import { renderPreviewText } from 'sparklet/renderer/app/project/preview/scripts/project-preview-text.js';
@@ -28,7 +29,7 @@ export async function previewFile(filePath: string, fileName: string): Promise<v
   contentEl.innerHTML = '<div class="file-preview-loading">加载中...</div>';
 
   // Show preview, hide note editor [显示预览，隐藏笔记编辑器]
-  showFilePreviewPanel(true);
+  previewSignal.emit('preview:visible', true);
 
   const result = await projectApi.readFile(filePath);
   if (!result.success) {

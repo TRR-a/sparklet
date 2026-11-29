@@ -1,9 +1,9 @@
 // Settings window: data cleanup buttons (note history / custom colors) [设置窗口 - 数据清理按钮 (笔记历史/自定义颜色)]
 
 import { showToast } from 'sparklet/renderer/shared/ui/toast/toast.js';
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
-import { storeApi } from 'sparklet/renderer/shared/index.js';
-import { noteApi } from 'sparklet/renderer/app/api/note-api.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
+import { storeApi } from 'sparklet/renderer/shared/api/api-downstream.js';
+import { noteApi } from 'sparklet/renderer/app/api/api-downstream.js';
 
 /** Bind "clear all note history" and "clear custom colors" buttons [绑定"清空全部笔记历史"与"清空自定义颜色"按钮] */
 export function bindCleanupButtons(): void {

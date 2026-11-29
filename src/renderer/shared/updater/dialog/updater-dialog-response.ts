@@ -1,6 +1,6 @@
 // Updater dialog: response sender [更新器弹窗 - 响应回传]
 
-import { updaterApi } from 'sparklet/renderer/shared/index.js';
+import { updaterApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 
 /**
  * Build the responder that hides the modal and sends the choice to main

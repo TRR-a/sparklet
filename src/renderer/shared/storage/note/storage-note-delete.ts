@@ -1,6 +1,6 @@
 // Storage: soft delete a note [存储 - 软删除笔记]
 
-import { noteApi } from 'sparklet/renderer/app/api/note-api.js';
+import { noteApi } from 'sparklet/renderer/app/api/api-downstream.js';
 import { ensureInit } from 'sparklet/renderer/shared/storage/storage-cache.js';
 
 /** Soft delete (move to trash) [软删除 (移回收站)] */

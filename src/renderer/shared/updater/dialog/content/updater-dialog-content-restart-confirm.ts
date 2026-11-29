@@ -1,6 +1,6 @@
 // Updater dialog content: restart confirmation [更新器弹窗内容 - 重启确认]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import { escapeHtml } from 'sparklet/renderer/shared/ui/dom/dom-utils.js';
 import type { DialogContent } from 'sparklet/renderer/shared/updater/dialog/updater-dialog-types.js';
 import { startRestartCountdown } from 'sparklet/renderer/shared/updater/dialog/updater-dialog-countdown.js';

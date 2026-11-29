@@ -1,7 +1,7 @@
 // Cache info: latest version aggregation [缓存信息 - 最新版本聚合]
 
 import * as path from 'path';
-import { getUpdateCacheDir } from 'sparklet/main/updater/startup/updater-paths.js';
+import { getUpdateCacheDir } from 'sparklet/main/updater/base/base-downstream.js';
 import type { CacheMeta, CacheInfo } from 'sparklet/shared/types/updater/updater.js';
 import { getFileSize, formatBytes } from 'sparklet/main/updater/cache/cache-size-format.js';
 import { computeRetention } from 'sparklet/main/updater/cache/cache-retention-info.js';

@@ -1,6 +1,6 @@
 // Selection bar: visibility / count / per-view buttons [多选操作栏 - 可见性、计数与按视图按钮]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import { syncSelectionInList } from 'sparklet/renderer/app/popup/note/scripts/note-virtual-list.js';
 import { isSelectionMode, getSelectedCount, isSelected } from 'sparklet/renderer/app/popup/ui/selection/scripts/selection-state.js';
 import { isTrashView } from 'sparklet/renderer/app/popup/ui/selection/scripts/selection-bar-actions.js';

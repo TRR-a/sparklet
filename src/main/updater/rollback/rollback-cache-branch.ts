@@ -1,9 +1,9 @@
 // Rollback: cached-zip branch [回滚 - 缓存分支]
 
-import { promptRendererDialog } from 'sparklet/main/updater/dialog/dialog.js';
+import { promptRendererDialog } from 'sparklet/main/updater/dialog/dialog-downstream.js';
 import { openReleasePage } from 'sparklet/main/updater/rollback/rollback-release.js';
 import { reinstallFromCache } from 'sparklet/main/updater/rollback/rollback-reinstall.js';
-import type { RollbackContext } from 'sparklet/main/updater/rollback/rollback-types.js';
+import type { RollbackContext } from 'sparklet/main/updater/base/base-downstream.js';
 
 /**
  * Cache is intact: ask the user whether to reinstall or open the release page

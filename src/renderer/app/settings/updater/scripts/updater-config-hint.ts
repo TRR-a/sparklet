@@ -1,7 +1,7 @@
 // Settings: updater version hint text [设置 - 更新器版本提示文本]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
-import { appApi } from 'sparklet/renderer/shared/index.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
+import { appApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 
 /**
  * Load update hint text (replaces version placeholder) [加载更新提示 (替换版本号占位符)]

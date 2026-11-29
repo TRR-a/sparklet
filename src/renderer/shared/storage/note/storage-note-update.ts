@@ -1,7 +1,7 @@
 // Storage: update a note [存储 - 更新笔记]
 
 import type { Note } from 'sparklet/shared/types/note/notes.js';
-import { noteApi } from 'sparklet/renderer/app/api/note-api.js';
+import { noteApi } from 'sparklet/renderer/app/api/api-downstream.js';
 import { ensureInit } from 'sparklet/renderer/shared/storage/storage-cache.js';
 import { getNoteById } from 'sparklet/renderer/shared/storage/storage-query.js';
 

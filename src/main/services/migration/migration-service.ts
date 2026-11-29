@@ -3,7 +3,7 @@
 // Split out [已拆分]：single-note write → migration-note-write.ts,
 // batch write → migration-batch.ts.
 
-import { store } from 'sparklet/main/services/store.js';
+import { store } from 'sparklet/main/services/services-downstream.js';
 import { ensureNotesDir } from 'sparklet/main/services/note/io/notes-service.js';
 import type { OldNote } from 'sparklet/main/services/note/io/notes-service.js';
 import { migrateNoteBatch } from 'sparklet/main/services/migration/migration-batch.js';

@@ -3,7 +3,7 @@
 // Split out [已拆分]：formatting/row helpers → monitor-format.ts,
 // CPU+memory rows → monitor-rows.ts, disks → monitor-disks.ts, GPUs → monitor-gpus.ts.
 
-import { systemApi } from 'sparklet/renderer/shared/index.js';
+import { systemApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 import type { SystemStats } from 'sparklet/shared/types/system.js';
 import { updateCpuRow, updateMemoryRow } from 'sparklet/renderer/welcome/monitor/scripts/monitor-rows.js';
 import { updateDiskRows } from 'sparklet/renderer/welcome/monitor/scripts/monitor-disks.js';

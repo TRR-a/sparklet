@@ -1,6 +1,6 @@
 // Note history modal: snapshot list rendering [笔记历史弹窗 - 快照列表渲染]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import { formatDateTime, escapeHtml } from 'sparklet/renderer/shared/ui/dom/dom-utils.js';
 import type { NoteHistoryEntry } from 'sparklet/shared/types/note/notes.js';
 

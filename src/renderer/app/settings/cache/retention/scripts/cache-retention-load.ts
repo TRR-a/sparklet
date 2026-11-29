@@ -1,6 +1,6 @@
 // Cache retention: load and apply [缓存保留天数 - 读取并应用]
 
-import { updaterApi } from 'sparklet/renderer/shared/index.js';
+import { updaterApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 import { RETENTION_DEFAULT } from 'sparklet/renderer/app/settings/cache/retention/scripts/cache-retention-constants.js';
 import { applyRetentionUI } from 'sparklet/renderer/app/settings/cache/retention/scripts/cache-retention-ui.js';
 

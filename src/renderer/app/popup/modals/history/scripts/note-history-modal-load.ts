@@ -1,9 +1,9 @@
 // Note history modal: load + prepare [笔记历史弹窗 - 加载与准备]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import { showToast } from 'sparklet/renderer/shared/ui/toast/toast.js';
 import storageManager from 'sparklet/renderer/shared/storage/manager/storage-manager.js';
-import { noteApi } from 'sparklet/renderer/app/api/note-api.js';
+import { noteApi } from 'sparklet/renderer/app/api/api-downstream.js';
 import type { NoteHistoryResult } from 'sparklet/shared/types/note/notes.js';
 import type { SnapshotSelectState } from 'sparklet/renderer/app/popup/modals/history/scripts/note-history-modal-select.js';
 

@@ -18,6 +18,10 @@
     "generate-manifest": "npm run sync-version && npm run build:main && node scripts/generate-manifest.js",
     "prepare": "husky",
     "lint": "echo \"No linter configured yet\"",
+    "check:layers": "node scripts/check-layering.cjs",
+    "check:layers:baseline": "node scripts/check-layering.cjs --baseline",
+    "check:layers:edges": "node scripts/check-layering.cjs --edges",
+    "selftest:signal": "node scripts/signal-selftest.cjs",
     "build:copy": "node scripts/build-copy-assets.cjs",
     "sync-version": "node scripts/sync-version.cjs"
   },

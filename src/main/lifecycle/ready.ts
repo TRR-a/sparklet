@@ -3,12 +3,14 @@
 import { app } from 'electron';
 import { migrateFromStore } from 'sparklet/main/services/migration/migration-service.js';
 import { createWelcomeWindow } from 'sparklet/main/windows/welcome-window.js';
-import { initUpdater, checkUpdateManually } from 'sparklet/main/updater/index.js';
-import { registerAllIpcHandlers } from 'sparklet/main/ipc/index.js';
+import { initUpdater } from 'sparklet/main/updater/startup/updater-init.js';
+import { checkUpdateManually } from 'sparklet/main/updater/startup/update-timer.js';
+import { registerAllIpcHandlers } from 'sparklet/main/ipc/ipc-registry.js';
 import { registerDevToolsShortcut } from 'sparklet/main/ipc/window/window-ipc.js';
 import { registerGlobalShortcuts } from 'sparklet/main/bootstrap/global-shortcuts.js';
 import { runStartupIntegrityScan } from 'sparklet/main/services/note/io/note-integrity.js';
-import { initLogger, installCrashLogging, logger } from 'sparklet/main/services/logger/logger.js';
+import { initLogger, logger } from 'sparklet/main/services/logger/logger.js';
+import { installCrashLogging } from 'sparklet/main/services/crash-logging.js';
 
 /**
  * Application lifecycle: ready [应用生命周期：就绪]

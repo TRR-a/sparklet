@@ -1,7 +1,8 @@
 // Updater IPC: check / status / dev detection [更新 IPC - 检查、状态、开发环境]
 
 import { ipcMain, app } from 'electron';
-import { checkUpdateManually, updaterState } from 'sparklet/main/updater/index.js';
+import { checkUpdateManually } from 'sparklet/main/updater/startup/update-timer.js';
+import { updaterState } from 'sparklet/main/updater/updater-downstream.js';
 
 /**
  * Register updater check-related handlers [注册更新检查相关处理器]

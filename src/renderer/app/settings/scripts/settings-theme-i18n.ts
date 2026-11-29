@@ -1,8 +1,8 @@
 // Settings window: theme + i18n bootstrap [设置窗口 - 主题与 i18n 引导]
 
-import { initI18n } from 'sparklet/renderer/shared/i18n/i18n.js';
-import { loadTheme, bindThemeBroadcastListener } from 'sparklet/renderer/shared/ui/theme.js';
-import { broadcastApi } from 'sparklet/renderer/shared/index.js';
+import { initI18n } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
+import { loadTheme, bindThemeBroadcastListener } from 'sparklet/renderer/shared/ui/ui-downstream.js';
+import { broadcastApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 import { loadUpdateHint } from 'sparklet/renderer/app/settings/updater/scripts/updater-config.js';
 
 /**

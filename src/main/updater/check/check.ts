@@ -4,7 +4,7 @@
 //
 // Split out [已拆分]：result builders → check-results.ts.
 
-import { classifyNetworkError } from 'sparklet/main/updater/startup/updater-error.js';
+import { classifyNetworkError } from 'sparklet/main/updater/error/error-classify.js';
 import type { CheckResult } from 'sparklet/shared/types/updater/updater.js';
 import { getCurrentVersion, compareVersions } from 'sparklet/main/updater/check/check-version.js';
 import { fetchLatestRelease } from 'sparklet/main/updater/check/check-fetch.js';

@@ -1,7 +1,7 @@
 // Download with retry [下载重试]
 
-import { MAX_RETRY_COUNT, RETRY_DELAY_MS } from 'sparklet/main/updater/constants/constants.js';
-import { classifyNetworkError } from 'sparklet/main/updater/startup/updater-error.js';
+import { MAX_RETRY_COUNT, RETRY_DELAY_MS } from 'sparklet/main/updater/base/base-downstream.js';
+import { classifyNetworkError } from 'sparklet/main/updater/error/error-classify.js';
 import { downloadFile } from 'sparklet/main/updater/download/download-file.js';
 import type { ProgressCallback } from 'sparklet/main/updater/download/download-file.js';
 import type { DownloadResult, NetworkErrorType } from 'sparklet/shared/types/updater/updater.js';

@@ -1,6 +1,6 @@
 // Editor: close current note [编辑器 - 关闭当前笔记]
 
-import { closeFilePreview } from 'sparklet/renderer/app/project/scripts/project-view.js';
+import { closeFilePreview } from 'sparklet/renderer/app/project/project-downstream.js';
 import { saveCurrentNote } from 'sparklet/renderer/app/popup/note/scripts/note-operations.js';
 import { syncActiveNoteInList } from 'sparklet/renderer/app/popup/note/scripts/note-virtual-list.js';
 import { getCurrentNoteId, setCurrentNoteId } from 'sparklet/renderer/app/popup/editor/scripts/editor-state.js';

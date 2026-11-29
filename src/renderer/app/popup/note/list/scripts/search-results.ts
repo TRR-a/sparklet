@@ -1,6 +1,6 @@
 // Search results: render the result list [搜索结果 - 渲染结果列表]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import { createNoteCard } from 'sparklet/renderer/app/popup/note/card/scripts/note-card.js';
 import { renderVirtualNoteList, getActiveNoteId, type VirtualItem } from 'sparklet/renderer/app/popup/note/scripts/note-virtual-list.js';
 import type { NoteListItem } from 'sparklet/renderer/app/popup/note/list/scripts/note-list-types.js';

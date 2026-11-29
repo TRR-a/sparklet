@@ -2,14 +2,14 @@
 // Pending/auto/manual triggers in update-check-triggers.ts [待处理/自动/手动触发在 update-check-triggers.ts]
 
 import { getCheckInterval } from 'sparklet/main/updater/config/config-manager.js';
-import { updaterStateInternal } from 'sparklet/main/updater/startup/update-state.js';
-import { autoCheckUpdate } from 'sparklet/main/updater/trigger/update-check-triggers.js';
+import { updaterStateInternal } from 'sparklet/main/updater/base/base-downstream.js';
+import { autoCheckUpdate } from 'sparklet/main/updater/trigger/trigger-downstream.js';
 
 export {
   checkPendingUpdate,
   autoCheckUpdate,
   checkUpdateManually,
-} from 'sparklet/main/updater/trigger/update-check-triggers.js';
+} from 'sparklet/main/updater/trigger/trigger-downstream.js';
 
 /**
  * Start the update timer [启动定时器]

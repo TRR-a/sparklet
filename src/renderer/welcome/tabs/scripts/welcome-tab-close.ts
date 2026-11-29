@@ -1,6 +1,6 @@
 // Welcome tabs: close [欢迎页标签 - 关闭]
 
-import { windowApi } from 'sparklet/renderer/shared/index.js';
+import { windowApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 import { dropTabData } from 'sparklet/renderer/welcome/tabs/scripts/welcome-tab-store.js';
 import { activateTab } from 'sparklet/renderer/welcome/tabs/scripts/welcome-tab-activate.js';
 

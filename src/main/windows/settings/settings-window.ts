@@ -4,7 +4,7 @@
 // lifecycle events → settings-window-events.ts.
 
 import { BrowserWindow } from 'electron';
-import { setSettingsWindow, getSettingsWindow } from 'sparklet/main/windows/window-manager.js';
+import { setSettingsWindow, getSettingsWindow } from 'sparklet/main/windows/windows-downstream.js';
 import { buildSettingsWindowOptions, SETTINGS_HTML } from 'sparklet/main/windows/settings/settings-window-options.js';
 import { bindSettingsWindowEvents } from 'sparklet/main/windows/settings/settings-window-events.js';
 

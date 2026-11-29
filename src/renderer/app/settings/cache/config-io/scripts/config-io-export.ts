@@ -1,8 +1,8 @@
 // Config IO: export handler [配置导入导出 - 导出处理]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import { showToast } from 'sparklet/renderer/shared/ui/toast/toast.js';
-import { updaterApi } from 'sparklet/renderer/shared/index.js';
+import { updaterApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 
 /**
  * Handle export updater config button click [处理导出更新配置按钮点击]

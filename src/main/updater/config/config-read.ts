@@ -1,7 +1,7 @@
 // Config store: read from disk [配置存储 - 从磁盘读取]
 
 import * as fs from 'fs-extra';
-import { DEFAULT_CONFIG } from 'sparklet/main/updater/constants/constants.js';
+import { DEFAULT_CONFIG } from 'sparklet/main/updater/base/base-downstream.js';
 import type { UpdaterConfig } from 'sparklet/shared/types/updater/updater.js';
 import { getConfigFilePath } from 'sparklet/main/updater/config/config-paths.js';
 import { getCachedConfig, setCachedConfig } from 'sparklet/main/updater/config/config-state.js';

@@ -1,6 +1,6 @@
 // Cache section: re-enable controls [缓存区 - 恢复控件]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 
 /** Re-enable the cache controls [恢复缓存控件] */
 export function unlockCacheControls(): void {

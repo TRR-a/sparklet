@@ -1,6 +1,6 @@
 // Settings window: select bindings [设置窗口 - 下拉绑定]
 
-import { storeApi, broadcastApi } from 'sparklet/renderer/shared/index.js';
+import { storeApi, broadcastApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 import { t, getLang, setLang, applyI18n } from 'sparklet/renderer/welcome/settings/scripts/welcome-settings-i18n.js';
 import { setupCustomSelect, setCustomSelectValue } from 'sparklet/renderer/welcome/settings/scripts/welcome-settings-select.js';
 

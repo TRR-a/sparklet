@@ -3,7 +3,7 @@
 // Split out [已拆分]：cache presence check → cache-actions-check.ts,
 // clear execution → cache-actions-clear.ts.
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import { showToast } from 'sparklet/renderer/shared/ui/toast/toast.js';
 import { getIsDevEnvironment } from 'sparklet/renderer/app/settings/updater/scripts/updater-config.js';
 import { hasAnyCache } from 'sparklet/renderer/app/settings/cache/actions/scripts/cache-actions-check.js';

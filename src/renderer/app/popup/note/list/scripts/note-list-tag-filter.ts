@@ -1,6 +1,6 @@
 // Note list: tag filter bar [笔记列表 - 标签筛选条]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import type { NoteListItem } from 'sparklet/renderer/app/popup/note/list/scripts/note-list-types.js';
 import { getActiveTag, setActiveTag } from 'sparklet/renderer/app/popup/note/list/scripts/note-list-state.js';
 

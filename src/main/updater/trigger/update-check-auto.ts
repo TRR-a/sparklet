@@ -2,8 +2,8 @@
 
 import { app } from 'electron';
 import { getUpdateBehavior } from 'sparklet/main/updater/config/config-manager.js';
-import { updaterStateInternal } from 'sparklet/main/updater/startup/update-state.js';
-import { performUpdate } from 'sparklet/main/updater/flow/update-flow.js';
+import { updaterStateInternal } from 'sparklet/main/updater/base/base-downstream.js';
+import { performUpdate } from 'sparklet/main/updater/flow/flow-downstream.js';
 
 /**
  * Auto check for updates (triggered by timer) [自动检查更新 (由定时器触发)]

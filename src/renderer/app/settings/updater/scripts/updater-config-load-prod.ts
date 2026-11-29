@@ -1,6 +1,6 @@
 // Settings: apply loaded updater config to UI [设置 - 把加载到的更新配置应用到 UI]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import type { UpdaterConfig } from 'sparklet/shared/types/updater/updater.js';
 import { updateStatusText } from 'sparklet/renderer/app/settings/updater/scripts/updater-config-status.js';
 

@@ -3,7 +3,7 @@
 import {
   DEFAULT_CACHE_SUCCESS_RETENTION_DAYS,
   CACHE_MAX_VERSIONS
-} from 'sparklet/main/updater/constants/constants.js';
+} from 'sparklet/main/updater/base/base-downstream.js';
 import { readMeta, writeMeta, removeVersionCache } from 'sparklet/main/updater/cache/cache-meta.js';
 import { isEntryExpired, orderVersionsForCountLimit } from 'sparklet/main/updater/cache/cache-expiry-policy.js';
 

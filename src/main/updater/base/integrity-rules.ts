@@ -44,3 +44,6 @@ export function isExcludedFromIntegrity(filename: string): boolean {
   }
   return false;
 }
+
+// Backward compat: old variable name points to the exact filename blacklist [向后兼容：旧变量名指向精确文件名黑名单]
+export const INTEGRITY_BLACKLIST_FILENAMES = INTEGRITY_FILENAME_BLACKLIST;

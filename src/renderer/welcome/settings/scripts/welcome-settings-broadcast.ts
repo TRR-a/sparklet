@@ -1,6 +1,6 @@
 // Settings window: cross-window broadcast sync [设置窗口 - 跨窗口广播同步]
 
-import { broadcastApi } from 'sparklet/renderer/shared/index.js';
+import { broadcastApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 import { t, getLang, setLang, applyI18n } from 'sparklet/renderer/welcome/settings/scripts/welcome-settings-i18n.js';
 import { setCustomSelectValue } from 'sparklet/renderer/welcome/settings/scripts/welcome-settings-select.js';
 

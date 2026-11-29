@@ -3,7 +3,7 @@
 // Split out [已拆分]：result type → check-fetch-result.ts,
 // raw HTTP request → check-fetch-request.ts.
 
-import { classifyNetworkError } from 'sparklet/main/updater/startup/updater-error.js';
+import { classifyNetworkError } from 'sparklet/main/updater/error/error-classify.js';
 import type { ReleaseData } from 'sparklet/main/updater/manifest/manifest-helper.js';
 import { requestLatestRelease } from 'sparklet/main/updater/check/check-fetch-request.js';
 import { failFetchResult, okFetchResult } from 'sparklet/main/updater/check/check-fetch-result.js';

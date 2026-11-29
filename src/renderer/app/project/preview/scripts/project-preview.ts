@@ -6,7 +6,8 @@
 // render → project-preview-render.ts, save → project-preview-save.ts.
 
 import { getEditor, setEditor, setEditTarget, setIsDirty } from 'sparklet/renderer/app/project/preview/scripts/project-preview-state.js';
-import { showFilePreviewPanel } from 'sparklet/renderer/app/project/preview/scripts/project-preview-panel.js';
+import 'sparklet/renderer/app/project/preview/scripts/project-preview-panel.js';
+import { previewSignal } from 'sparklet/renderer/app/project/preview/scripts/project-preview-signal.js';
 
 export { previewFile } from 'sparklet/renderer/app/project/preview/scripts/project-preview-render.js';
 export { saveCurrentFile } from 'sparklet/renderer/app/project/preview/scripts/project-preview-save.js';
@@ -24,5 +25,5 @@ export function closeFilePreview(): void {
   setIsDirty(false);
   const nameEl = document.getElementById('filePreviewName');
   nameEl?.classList.remove('dirty');
-  showFilePreviewPanel(false);
+  previewSignal.emit('preview:visible', false);
 }

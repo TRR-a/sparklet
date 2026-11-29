@@ -1,0 +1,57 @@
+{
+  "layers": [
+    { "match": "^shared/types/", "layer": 0, "note": "纯类型底座，全员可引" },
+
+    { "match": "^renderer/shared/ipc/", "layer": 1, "note": "渲染侧 IPC 出口" },
+    { "match": "^renderer/shared/api/", "layer": 2, "note": "渲染侧能力网关" },
+    { "match": "^renderer/app/api/", "layer": 2, "note": "页面侧能力网关" },
+    { "match": "^renderer/shared/i18n/", "layer": 3, "note": "公共语言资源" },
+    { "match": "^renderer/shared/highlight/", "layer": 3, "note": "代码高亮" },
+    { "match": "^renderer/shared/ui/", "layer": 4, "note": "公共 UI 原语（依赖 i18n）" },
+    { "match": "^renderer/shared/markdown/", "layer": 5, "note": "Markdown 渲染（消费 highlight 与 ui/dom）" },
+    { "match": "^renderer/shared/storage/", "layer": 4, "note": "渲染侧存储封装" },
+    { "match": "^renderer/shared/", "layer": 5, "note": "渲染侧业务模块" },
+    { "match": "^renderer/app/project/", "layer": 6, "note": "项目窗口（被 popup 消费）" },
+    { "match": "^renderer/welcome/", "layer": 6, "note": "欢迎窗口" },
+    { "match": "^renderer/app/", "layer": 7, "note": "主界面窗口" },
+
+    { "match": "^main/signal/", "layer": 1, "note": "主进程信号机制，零依赖" },
+    { "match": "^main/updater/base/", "layer": 1, "note": "更新域底座：常量、状态、路径、哈希、待装类型、完整性规则" },
+    { "match": "^main/updater/(manifest|config|error|dialog)/", "layer": 2, "note": "更新域纯读取与提示" },
+    { "match": "^main/updater/(install|check|download|temp|cache)/", "layer": 3, "note": "更新域单步执行与临时/缓存资源" },
+    { "match": "^main/updater/(integrity|flow|rollback)/", "layer": 4, "note": "更新域编排与校验" },
+    { "match": "^main/updater/trigger/", "layer": 5, "note": "更新触发" },
+    { "match": "^main/updater/startup/", "layer": 6, "note": "更新启动编排" },
+    { "match": "^main/updater/updater-downstream.ts", "layer": 4, "note": "更新域对外契约" },
+    { "match": "^main/updater/", "layer": 6, "note": "更新域兜底" },
+
+    { "match": "^main/services/logger/", "layer": 1, "note": "日志写入底座" },
+    { "match": "^main/services/(note|project)/", "layer": 2, "note": "笔记与项目服务" },
+    { "match": "^main/services/migration/", "layer": 3, "note": "迁移编排（消费 note）" },
+    { "match": "^main/services/", "layer": 2, "note": "主进程服务根" },
+    { "match": "^main/windows/settings/", "layer": 3, "note": "设置窗口（消费 window-manager）" },
+    { "match": "^main/windows/", "layer": 2, "note": "窗口域" },
+    { "match": "^main/monitor/", "layer": 2, "note": "监控域" },
+
+    { "match": "^main/ipc/", "layer": 7, "note": "IPC 适配层" },
+    { "match": "^main/lifecycle/", "layer": 7, "note": "生命周期装配点" },
+    { "match": "^main/bootstrap/", "layer": 7, "note": "启动装配点" },
+    { "match": "^main/index.ts", "layer": 7, "note": "主进程入口" },
+    { "match": "^preload/", "layer": 8, "note": "预加载桥，只许引 types" }
+  ],
+  "domains": [
+    "renderer/welcome"
+  ],
+  "zeroRuntimeRoots": ["shared/types/"],
+  "assemblyPoints": [
+    "^main/index.ts$",
+    "^main/bootstrap/",
+    "^main/lifecycle/",
+    "^main/ipc/"
+  ],
+  "exemptFromContract": [
+    "^shared/types/",
+    "^renderer/shared/app-info.ts$",
+    "^renderer/shared/global.d.ts$"
+  ]
+}

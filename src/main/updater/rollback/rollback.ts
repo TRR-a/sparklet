@@ -1,18 +1,18 @@
 // Updater rollback handler [更新器回滚处理]
 // Called when file integrity check fails, tries to reinstall from cache or prompts official download [文件完整性校验失败时调用，尝试从缓存重装或提示官网下载]
 //
-// Split out [已拆分]：types → rollback-types.ts, release URL → rollback-release.ts,
+// Split out [已拆分]：types → base/updater-pending-types.ts, release URL → rollback-release.ts,
 // reinstall → rollback-reinstall.ts, fallback → rollback-fallback.ts,
 // cached-zip branch → rollback-cache-branch.ts.
 
 import * as cacheManager from 'sparklet/main/updater/cache/cache-manager.js';
-import { computeSha256 } from 'sparklet/main/updater/install/verify.js';
+import { computeSha256 } from 'sparklet/main/updater/base/base-downstream.js';
 import { buildReleaseUrl } from 'sparklet/main/updater/rollback/rollback-release.js';
 import { removeCorruptedCache, promptOfficialDownload } from 'sparklet/main/updater/rollback/rollback-fallback.js';
 import { handleRollbackWithCache } from 'sparklet/main/updater/rollback/rollback-cache-branch.js';
-import type { RollbackContext } from 'sparklet/main/updater/rollback/rollback-types.js';
+import type { RollbackContext } from 'sparklet/main/updater/base/base-downstream.js';
 
-export type { PendingUpdateInfo, RollbackContext } from 'sparklet/main/updater/rollback/rollback-types.js';
+export type { PendingUpdateInfo, RollbackContext } from 'sparklet/main/updater/base/base-downstream.js';
 
 /**
  * Rollback handling: called after file integrity check failure [回滚处理：文件完整性校验失败后调用]

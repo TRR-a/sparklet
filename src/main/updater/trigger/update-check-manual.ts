@@ -3,8 +3,8 @@
 // [守卫在 update-check-guard.ts，上报在 update-check-manual-report.ts]
 
 import { BrowserWindow } from 'electron';
-import { updaterStateInternal } from 'sparklet/main/updater/startup/update-state.js';
-import { performUpdate } from 'sparklet/main/updater/flow/update-flow.js';
+import { updaterStateInternal } from 'sparklet/main/updater/base/base-downstream.js';
+import { performUpdate } from 'sparklet/main/updater/flow/flow-downstream.js';
 import { canCheckManually } from 'sparklet/main/updater/trigger/update-check-guard.js';
 import { reportManualProgress, reportManualResult } from 'sparklet/main/updater/trigger/update-check-manual-report.js';
 

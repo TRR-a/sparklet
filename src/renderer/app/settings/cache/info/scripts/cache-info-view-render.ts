@@ -1,6 +1,6 @@
 // Settings: render cache info to UI [设置 - 渲染缓存信息到 UI]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import { formatDateTime, formatDays } from 'sparklet/renderer/shared/ui/dom/dom-utils.js';
 import type { CacheInfo } from 'sparklet/shared/types/updater/updater.js';
 

@@ -10,8 +10,8 @@
 // decision reporting → update-flow-report.ts,
 // stage sequence → update-flow-stages.ts.
 
-import type { ProgressCallback, CompleteCallback } from 'sparklet/main/updater/dialog/dialog.js';
-import { updaterStateInternal } from 'sparklet/main/updater/startup/update-state.js';
+import type { ProgressCallback, CompleteCallback } from 'sparklet/main/updater/dialog/dialog-downstream.js';
+import { updaterStateInternal } from 'sparklet/main/updater/base/base-downstream.js';
 import { runUpdateFlowStages } from 'sparklet/main/updater/flow/stages/update-flow-stages.js';
 
 /**

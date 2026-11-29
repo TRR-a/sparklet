@@ -10,7 +10,7 @@
 // exit dialog → welcome-exit-dialog.ts, more menu → welcome-more-menu.ts,
 // tabs → welcome-tabs.ts, bootstrap steps → welcome-init-*.ts
 
-import { logApi, installGlobalErrorHooks } from 'sparklet/renderer/shared/index.js';
+import { logApi, installGlobalErrorHooks } from 'sparklet/renderer/shared/api/api-downstream.js';
 import { initLanguage } from 'sparklet/renderer/welcome/init/scripts/welcome-init-language.js';
 import { initClockFormat } from 'sparklet/renderer/welcome/init/scripts/welcome-init-clock.js';
 import { bindBodyStateEvents } from 'sparklet/renderer/welcome/init/scripts/welcome-init-body-events.js';

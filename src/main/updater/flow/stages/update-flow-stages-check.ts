@@ -3,7 +3,7 @@
 // Split out [已拆分]：lastCheckTime bookkeeping stays in the orchestrator
 // to preserve the original exit order.
 
-import type { ProgressCallback, CompleteCallback } from 'sparklet/main/updater/dialog/dialog.js';
+import type { ProgressCallback, CompleteCallback } from 'sparklet/main/updater/dialog/dialog-downstream.js';
 import { runCheckStage } from 'sparklet/main/updater/flow/update-flow-check.js';
 import { runNotifyOnlyBranch } from 'sparklet/main/updater/flow/update-flow-notify.js';
 import { reportDecision } from 'sparklet/main/updater/flow/update-flow-report.js';

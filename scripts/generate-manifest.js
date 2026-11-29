@@ -24,7 +24,7 @@ const {
   INTEGRITY_FILENAME_BLACKLIST,
   INTEGRITY_EXTENSION_BLACKLIST,
   isExcludedFromIntegrity
-} = require('../build/src/main/updater/_integrity-rules');
+} = require('../build/src/main/updater/base/integrity-rules');
 
 // 从 version.json 读取内部代号（版本唯一权威来源）；描述/许可证仍读 package.json
 async function getPackageInfo() {

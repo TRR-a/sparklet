@@ -1,9 +1,9 @@
 // Note history modal: restore action [笔记历史弹窗 - 恢复动作]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import { showToast } from 'sparklet/renderer/shared/ui/toast/toast.js';
 import storageManager from 'sparklet/renderer/shared/storage/manager/storage-manager.js';
-import { noteApi } from 'sparklet/renderer/app/api/note-api.js';
+import { noteApi } from 'sparklet/renderer/app/api/api-downstream.js';
 import { refreshNoteListView } from 'sparklet/renderer/app/popup/note/list/scripts/note-search.js';
 import { getCurrentNoteId, loadNoteIntoEditor } from 'sparklet/renderer/app/popup/editor/scripts/note-editor.js';
 import type { Note } from 'sparklet/shared/types/note/notes.js';

@@ -1,9 +1,12 @@
 // Project preview: panel show/hide [项目预览 - 面板显示/隐藏]
+// The panel subscribes to its own visibility channel at load time, so callers
+// only publish state and never touch the DOM directly.
+// [面板在加载时订阅自身可见性通道，调用方只发布状态，不再直接操作 DOM]
 
-/**
- * Show or hide the file preview panel [显示或隐藏文件预览面板]
- */
-export function showFilePreviewPanel(show: boolean): void {
+import { previewSignal } from 'sparklet/renderer/app/project/preview/scripts/project-preview-signal.js';
+
+/** Apply visibility to the DOM [把可见性落到 DOM] */
+function applyPreviewVisibility(show: boolean): void {
   const previewEl = document.getElementById('filePreview');
   const colorPalette = document.querySelector('.color-palette') as HTMLElement | null;
   const noteTitle = document.getElementById('noteTitle');
@@ -18,3 +21,5 @@ export function showFilePreviewPanel(show: boolean): void {
   if (noteArea) noteArea.style.display = show ? 'none' : '';
   if (notePreview) notePreview.style.display = show ? 'none' : '';
 }
+
+previewSignal.on('preview:visible', applyPreviewVisibility);

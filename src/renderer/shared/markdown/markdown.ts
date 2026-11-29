@@ -3,7 +3,7 @@
 
 import { escapeHtml } from 'sparklet/renderer/shared/ui/dom/dom-utils.js';
 import { renderBlocks } from 'sparklet/renderer/shared/markdown/block/markdown-block.js';
-import { highlightCode } from 'sparklet/renderer/shared/highlight/highlight.js';
+import { highlightCode } from 'sparklet/renderer/shared/highlight/highlight-downstream.js';
 
 /**
  * Render markdown text to HTML [将 markdown 文本渲染为 HTML]

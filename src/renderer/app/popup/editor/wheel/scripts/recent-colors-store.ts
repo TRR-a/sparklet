@@ -1,6 +1,6 @@
 // Recent colors: storage [最近颜色 - 存储]
 
-import { storeApi } from 'sparklet/renderer/shared/index.js';
+import { storeApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 
 /** Store key for recent custom colors (persisted config file) [最近自定义颜色的存储键 (持久化配置文件)] */
 const RECENT_KEY = 'recentColors';

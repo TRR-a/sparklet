@@ -4,7 +4,7 @@
 // failure feedback → update-check-manual-feedback.ts.
 
 import { BrowserWindow } from 'electron';
-import { updaterStateInternal } from 'sparklet/main/updater/startup/update-state.js';
+import { updaterStateInternal } from 'sparklet/main/updater/base/base-downstream.js';
 import { notifyManualFailure } from 'sparklet/main/updater/trigger/update-check-manual-feedback.js';
 
 export { reportManualProgress } from 'sparklet/main/updater/trigger/update-check-manual-progress.js';

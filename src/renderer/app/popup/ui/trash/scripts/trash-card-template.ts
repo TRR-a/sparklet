@@ -1,6 +1,6 @@
 // Trash card: HTML template [回收站卡片 - HTML 模板]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import type { NoteListItem } from 'sparklet/renderer/app/popup/note/list/scripts/note-list.js';
 
 /** Build the card body markup [构建卡片主体标记] */

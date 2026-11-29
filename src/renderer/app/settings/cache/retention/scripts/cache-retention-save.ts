@@ -1,7 +1,7 @@
 // Cache retention: save to main-process config [缓存保留天数 - 保存到主进程配置]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
-import { updaterApi } from 'sparklet/renderer/shared/index.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
+import { updaterApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 import { clampRetentionDays } from 'sparklet/renderer/app/settings/cache/retention/scripts/cache-retention-constants.js';
 import { getRetentionSaveTimer, setRetentionSaveTimer } from 'sparklet/renderer/app/settings/cache/retention/scripts/cache-retention-state.js';
 

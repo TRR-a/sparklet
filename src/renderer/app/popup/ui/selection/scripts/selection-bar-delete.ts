@@ -1,7 +1,7 @@
 // Selection bar: delete-to-trash action [多选栏 - 删除到回收站]
 
 import storageManager from 'sparklet/renderer/shared/storage/manager/storage-manager.js';
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import { showCustomConfirm } from 'sparklet/renderer/shared/ui/dialog/custom-dialog.js';
 import { exitSelectionMode } from 'sparklet/renderer/app/popup/ui/selection/scripts/selection-state.js';
 import { refreshCurrentView } from 'sparklet/renderer/app/popup/ui/selection/scripts/selection-bar-refresh.js';

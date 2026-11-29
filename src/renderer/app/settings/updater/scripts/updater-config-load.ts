@@ -3,7 +3,7 @@
 // Split out [已拆分]：dev lock UI → updater-config-load-dev.ts,
 // production apply → updater-config-load-prod.ts.
 
-import { appApi, updaterApi } from 'sparklet/renderer/shared/index.js';
+import { appApi, updaterApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 import { getIsDevEnvironment, setIsDevEnvironment, getUpdaterConfig, setUpdaterConfig } from 'sparklet/renderer/app/settings/updater/scripts/updater-config-state.js';
 import { applyDevLockUI } from 'sparklet/renderer/app/settings/updater/scripts/updater-config-load-dev.js';
 import { applyProdConfigUI } from 'sparklet/renderer/app/settings/updater/scripts/updater-config-load-prod.js';

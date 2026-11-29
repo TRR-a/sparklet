@@ -1,8 +1,8 @@
 // Settings: tool buttons [设置 - 工具按钮]
 
 import { showToast } from 'sparklet/renderer/shared/ui/toast/toast.js';
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
-import { windowApi, appApi } from 'sparklet/renderer/shared/index.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
+import { windowApi, appApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 
 /** Bind DevTools / About / Official Site tool buttons [绑定开发者工具/关于/官网按钮] */
 export function bindToolButtons(): void {

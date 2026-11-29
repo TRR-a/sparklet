@@ -1,6 +1,6 @@
 // Settings: copy official URL [设置 - 复制官网地址]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 
 /** Bind copy-URL button and input select-on-click [绑定复制官网地址按钮与输入框点选] */
 export function bindCopyOfficialUrl(): void {

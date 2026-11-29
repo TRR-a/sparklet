@@ -1,6 +1,6 @@
 // Settings cache: cache presence check [设置缓存 - 缓存存在性检查]
 
-import { updaterApi } from 'sparklet/renderer/shared/index.js';
+import { updaterApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 
 /** Read whether any cache exists (errors are treated as "no cache") [读取是否有缓存；异常按无缓存处理] */
 export async function hasAnyCache(): Promise<boolean> {

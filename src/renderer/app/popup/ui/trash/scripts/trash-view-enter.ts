@@ -1,6 +1,6 @@
 // Trash view: enter [回收站视图 - 进入]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import { getPreviewMode, setPreviewMode } from 'sparklet/renderer/app/popup/editor/scripts/note-editor.js';
 import { clearSearch } from 'sparklet/renderer/app/popup/note/list/scripts/note-search.js';
 import { setCurrentView } from 'sparklet/renderer/app/popup/ui/trash/scripts/trash-view-state.js';

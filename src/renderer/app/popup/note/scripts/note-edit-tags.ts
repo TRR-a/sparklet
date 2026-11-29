@@ -1,7 +1,7 @@
 // Note action: edit tags via prompt [笔记操作 - 通过弹窗编辑标签]
 
 import storageManager from 'sparklet/renderer/shared/storage/manager/storage-manager.js';
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import { refreshNoteListView } from 'sparklet/renderer/app/popup/note/list/scripts/note-search.js';
 
 /**

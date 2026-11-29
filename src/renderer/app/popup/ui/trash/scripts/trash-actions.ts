@@ -1,9 +1,9 @@
 // Trash actions: preview, restore, permanent delete [回收站操作 - 预览、恢复、永久删除]
 
 import storageManager from 'sparklet/renderer/shared/storage/manager/storage-manager.js';
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import { showCustomConfirm } from 'sparklet/renderer/shared/ui/dialog/custom-dialog.js';
-import { renderMarkdown } from 'sparklet/renderer/shared/markdown/markdown.js';
+import { renderMarkdown } from 'sparklet/renderer/shared/markdown/markdown-downstream.js';
 import { escapeHtml } from 'sparklet/renderer/shared/ui/dom/dom-utils.js';
 
 /**

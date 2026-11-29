@@ -1,6 +1,6 @@
 // Config IO: dev-environment lock [配置导入导出 - 开发环境锁定]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import { getIsDevEnvironment } from 'sparklet/renderer/app/settings/updater/scripts/updater-config.js';
 
 /**

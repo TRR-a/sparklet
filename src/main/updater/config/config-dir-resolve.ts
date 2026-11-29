@@ -1,7 +1,7 @@
 // Config directory: resolve across candidates [配置目录 - 跨候选解析]
 
 import { app } from 'electron';
-import { CONFIG_DIR_NAMES } from 'sparklet/main/updater/constants/constants.js';
+import { CONFIG_DIR_NAMES } from 'sparklet/main/updater/base/base-downstream.js';
 import type { ConfigDirResult } from 'sparklet/main/updater/config/config-dir-types.js';
 import { tryConfigDir } from 'sparklet/main/updater/config/config-dir-try.js';
 

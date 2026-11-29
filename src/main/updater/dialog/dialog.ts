@@ -9,4 +9,3 @@ export type { ProgressCallback, CompleteCallback, DialogParams, DialogOptions } 
 export { formatDate, showUpdateDialog, showNotifyOnlyDialog, showRestartDialog } from 'sparklet/main/updater/dialog/dialog-prompts.js';
 
 export { broadcastToast } from 'sparklet/main/updater/dialog/dialog-toast.js';
-export { formatFriendlyUpdateError } from 'sparklet/main/updater/startup/updater-error.js';

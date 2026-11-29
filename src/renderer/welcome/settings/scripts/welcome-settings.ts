@@ -10,7 +10,7 @@
 // saved prefs → welcome-settings-init-state.ts, selects → welcome-settings-select-bindings.ts,
 // tools → welcome-settings-tools.ts, broadcasts → welcome-settings-broadcast.ts
 
-import { initCustomTooltip } from 'sparklet/renderer/shared/index.js';
+import { initCustomTooltip } from 'sparklet/renderer/shared/ui/ui-downstream.js';
 import { t } from 'sparklet/renderer/welcome/settings/scripts/welcome-settings-i18n.js';
 import { bindWindowControls } from 'sparklet/renderer/welcome/settings/scripts/welcome-settings-window.js';
 import { loadSavedSettings } from 'sparklet/renderer/welcome/settings/scripts/welcome-settings-init-state.js';

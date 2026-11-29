@@ -1,6 +1,6 @@
 // Toast: main-process event listener [Toast - 主进程事件监听]
 
-import { updaterApi } from 'sparklet/renderer/shared/index.js';
+import { updaterApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 import type { ToastEventData, ToastType } from 'sparklet/renderer/shared/ui/toast/toast-types.js';
 import { resolveToastMessage } from 'sparklet/renderer/shared/ui/toast/toast-message.js';
 import { showToast } from 'sparklet/renderer/shared/ui/toast/toast-view.js';

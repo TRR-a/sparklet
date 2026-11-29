@@ -1,6 +1,6 @@
 // Theme management - load, set, and toggle app theme [主题管理 - 加载、设置和切换应用主题]
 
-import { storeApi, broadcastApi } from 'sparklet/renderer/shared/index.js';
+import { storeApi, broadcastApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 
 /**
  * Set the current theme on the body element [在 body 元素上设置当前主题]

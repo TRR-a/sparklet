@@ -1,6 +1,7 @@
 // Welcome: language bootstrap + live follow [欢迎页 - 语言初始化与实时跟随]
 
-import { storeApi, broadcastApi, initCustomTooltip } from 'sparklet/renderer/shared/index.js';
+import { storeApi, broadcastApi } from 'sparklet/renderer/shared/api/api-downstream.js';
+import { initCustomTooltip } from 'sparklet/renderer/shared/ui/ui-downstream.js';
 import { t, applyI18n, setLang } from 'sparklet/renderer/welcome/i18n/scripts/welcome-i18n.js';
 import { refreshMonitor } from 'sparklet/renderer/welcome/monitor/scripts/welcome-monitor.js';
 

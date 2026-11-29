@@ -1,6 +1,6 @@
 // Rollback dialog: cache available (three buttons) [回滚弹窗 - 有缓存 (三按钮)]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import type { DialogContent } from 'sparklet/renderer/shared/updater/dialog/updater-dialog-types.js';
 import { openExternal } from 'sparklet/renderer/shared/updater/dialog/updater-dialog-external.js';
 import { rollbackErrorsBlock } from 'sparklet/renderer/shared/updater/rollback/rollback-errors-block.js';

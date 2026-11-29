@@ -1,6 +1,6 @@
 // Updater dialog content: manual update failed [更新器弹窗内容 - 手动更新失败]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import { escapeHtml } from 'sparklet/renderer/shared/ui/dom/dom-utils.js';
 import type { DialogContent } from 'sparklet/renderer/shared/updater/dialog/updater-dialog-types.js';
 

@@ -5,7 +5,7 @@
 // expected hash source → integrity-files-hash-source.ts,
 // scan/compare → integrity-files-compare.ts.
 
-import { getInstallRoot } from 'sparklet/main/updater/startup/updater-paths.js';
+import { getInstallRoot } from 'sparklet/main/updater/base/base-downstream.js';
 import { shouldSkipInstalledFilesCheck } from 'sparklet/main/updater/integrity/integrity-files-gate.js';
 import { resolveExpectedFilesHash } from 'sparklet/main/updater/integrity/integrity-files-hash-source.js';
 import { compareInstalledFiles } from 'sparklet/main/updater/integrity/integrity-files-compare.js';

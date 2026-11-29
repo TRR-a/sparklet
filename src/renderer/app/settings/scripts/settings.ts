@@ -6,7 +6,7 @@
 // cleanup buttons → settings-cleanup.ts, toolbar → settings-toolbar.ts,
 // preference switches → settings-preferences.ts
 
-import { installGlobalErrorHooks, broadcastApi } from 'sparklet/renderer/shared/index.js';
+import { installGlobalErrorHooks, broadcastApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 import { applyCacheDevLock } from 'sparklet/renderer/app/settings/cache/scripts/cache-settings.js';
 import { applyImportExportDevLock } from 'sparklet/renderer/app/settings/cache/config-io/scripts/config-io.js';
 import { initCustomDropdowns } from 'sparklet/renderer/app/settings/ui/dropdown/scripts/custom-dropdown.js';

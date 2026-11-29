@@ -3,8 +3,8 @@
 
 import * as fs from 'fs-extra';
 import * as path from 'path';
-import { getUpdateCacheDir } from 'sparklet/main/updater/startup/updater-paths.js';
-import { PACKAGE_NAME_PATTERN } from 'sparklet/main/updater/constants/constants.js';
+import { getUpdateCacheDir } from 'sparklet/main/updater/base/base-downstream.js';
+import { PACKAGE_NAME_PATTERN } from 'sparklet/main/updater/base/base-downstream.js';
 import { ensureCacheReady, readMeta, writeMeta } from 'sparklet/main/updater/cache/cache-meta.js';
 import { pruneCacheVersions } from 'sparklet/main/updater/cache/cache-register-prune.js';
 import type { CacheEntry } from 'sparklet/shared/types/updater/updater.js';

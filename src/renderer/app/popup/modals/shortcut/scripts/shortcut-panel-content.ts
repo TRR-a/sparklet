@@ -1,6 +1,6 @@
 // Shortcut panel: content builder [快捷键面板 - 内容构建]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import { SHORTCUT_GROUPS } from 'sparklet/renderer/app/popup/modals/shortcut/scripts/shortcut-panel-data.js';
 
 /**

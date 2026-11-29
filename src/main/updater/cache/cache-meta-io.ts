@@ -4,7 +4,7 @@ import * as fs from 'fs-extra';
 import {
   getUpdateCacheDir,
   getUpdateCacheMetaPath,
-} from 'sparklet/main/updater/startup/updater-paths.js';
+} from 'sparklet/main/updater/base/base-downstream.js';
 import type { CacheMeta } from 'sparklet/shared/types/updater/updater.js';
 
 /**

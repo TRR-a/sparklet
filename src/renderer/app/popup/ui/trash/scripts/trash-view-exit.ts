@@ -1,6 +1,6 @@
 // Trash view: exit back to main [回收站视图 - 退回主视图]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import { setCurrentView } from 'sparklet/renderer/app/popup/ui/trash/scripts/trash-view-state.js';
 import { loadMainView } from 'sparklet/renderer/app/popup/ui/trash/scripts/trash-view-main.js';
 

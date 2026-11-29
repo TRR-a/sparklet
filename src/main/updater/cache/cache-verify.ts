@@ -2,7 +2,7 @@
 
 import * as fs from 'fs-extra';
 import * as path from 'path';
-import { getUpdateCacheDir } from 'sparklet/main/updater/startup/updater-paths.js';
+import { getUpdateCacheDir } from 'sparklet/main/updater/base/base-downstream.js';
 import { readMeta } from 'sparklet/main/updater/cache/cache-meta.js';
 import type { VerifyCachedZipResult } from 'sparklet/shared/types/updater/updater.js';
 

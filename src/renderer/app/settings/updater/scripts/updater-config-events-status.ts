@@ -1,7 +1,7 @@
 // Settings: subscribe updater status/progress events [设置 - 订阅更新状态/进度事件]
 
-import { t } from 'sparklet/renderer/shared/i18n/i18n.js';
-import { updaterApi } from 'sparklet/renderer/shared/index.js';
+import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
+import { updaterApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 import { updateStatusText } from 'sparklet/renderer/app/settings/updater/scripts/updater-config-status.js';
 
 /** Subscribe to check status changes [订阅检查状态变化] */

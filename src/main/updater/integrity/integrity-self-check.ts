@@ -4,7 +4,7 @@
 // exe hash comparison → self-check-hash.ts.
 
 import { app } from 'electron';
-import { getHashField } from 'sparklet/main/updater/install/verify.js';
+import { getHashField } from 'sparklet/main/updater/base/base-downstream.js';
 import { loadCurrentManifestForSelfCheck } from 'sparklet/main/updater/integrity/self-check-manifest.js';
 import { compareExeHash } from 'sparklet/main/updater/integrity/self-check-hash.js';
 
