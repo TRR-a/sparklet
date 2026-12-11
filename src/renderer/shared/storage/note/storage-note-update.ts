@@ -2,8 +2,8 @@
 
 import type { Note } from 'sparklet/shared/types/note/notes.js';
 import { noteApi } from 'sparklet/renderer/app/api/api-downstream.js';
-import { ensureInit } from 'sparklet/renderer/shared/storage/storage-cache.js';
-import { getNoteById } from 'sparklet/renderer/shared/storage/storage-query.js';
+import { ensureInit } from 'sparklet/renderer/shared/storage/core/storage-cache.js';
+import { getNoteById } from 'sparklet/renderer/shared/storage/core/storage-query.js';
 
 /** Update a note [更新笔记] */
 export async function updateNote(id: string, updates: Partial<Note>): Promise<Note | null> {

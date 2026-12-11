@@ -1,6 +1,6 @@
 // Editor: startup note loading [编辑器 - 启动时加载]
 
-import storageManager from 'sparklet/renderer/shared/storage/manager/storage-manager.js';
+import { storageManager as storageManager } from 'sparklet/renderer/shared/storage/storage-downstream.js';
 import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import { renderNoteList } from 'sparklet/renderer/app/popup/note/list/scripts/note-list.js';
 import { bindNoteMenuGlobalHandler } from 'sparklet/renderer/app/popup/note/scripts/note-menu.js';

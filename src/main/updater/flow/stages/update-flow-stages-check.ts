@@ -4,9 +4,9 @@
 // to preserve the original exit order.
 
 import type { ProgressCallback, CompleteCallback } from 'sparklet/main/updater/dialog/dialog-downstream.js';
-import { runCheckStage } from 'sparklet/main/updater/flow/update-flow-check.js';
-import { runNotifyOnlyBranch } from 'sparklet/main/updater/flow/update-flow-notify.js';
-import { reportDecision } from 'sparklet/main/updater/flow/update-flow-report.js';
+import { runCheckStage } from 'sparklet/main/updater/flow/stages/ops/update-flow-check.js';
+import { runNotifyOnlyBranch } from 'sparklet/main/updater/flow/stages/ops/update-flow-notify.js';
+import { reportDecision } from 'sparklet/main/updater/flow/stages/ops/update-flow-report.js';
 
 /** Outcome of the check stage [检查阶段的走向] */
 export type CheckPhase =

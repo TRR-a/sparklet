@@ -78,6 +78,19 @@ function layerOf(rel, rules) {
   return null;
 }
 
+/** Parent directory of a relative path [相对路径的父目录] */
+function dirOf(rel) {
+  const i = rel.lastIndexOf('/');
+  return i < 0 ? '' : rel.slice(0, i);
+}
+
+/** True when `to` lives in a strict ancestor directory of `from` [to 的目录是否为 from 目录的严格前缀] */
+function isAncestorDir(to, from) {
+  const toDir = dirOf(to);
+  if (!toDir) return false;
+  return dirOf(from).startsWith(toDir + '/');
+}
+
 if (!fs.existsSync(RULES_PATH)) {
   console.error(`[check-layering] missing rules file: ${RULES_PATH}`);
   process.exit(2);
@@ -90,15 +103,20 @@ for (const file of sources) {
   const rel = path.relative(SRC, file).replace(/\\/g, '/');
   const text = fs.readFileSync(file, 'utf8');
   for (const hit of readImports(file)) {
+    // Normalise `.js` specifiers to `.ts` BEFORE any lookup: file-scoped layer rules
+    // end in `.ts`, so resolving the raw `.js` path silently fell through to the
+    // module fallback rule and mis-scored the edge's layer.
+    // [先归一化 .js→.ts 再查层：文件级层规则以 .ts 结尾，用原始 .js 会落到兜底规则、算错层]
+    const target = hit.target.replace(/\.js$/, '.ts');
     edges.push({
       from: rel,
       fromModule: moduleOf(rel),
       fromProcess: processOf(rel),
       fromLayer: layerOf(rel, rules),
-      to: hit.target.replace(/\.js$/, '.ts'),
-      toModule: moduleOf(hit.target),
-      toProcess: processOf(hit.target),
-      toLayer: layerOf(hit.target, rules),
+      to: target,
+      toModule: moduleOf(target),
+      toProcess: processOf(target),
+      toLayer: layerOf(target, rules),
       typeOnly: isTypeOnly(text, hit.index),
     });
   }
@@ -117,14 +135,44 @@ function edgeTable(list) {
   return Array.from(map.values()).sort((a, b) => b.count - a.count || a.from.localeCompare(b.from));
 }
 
-/** Contract file name of one module [某模块的契约文件名前缀] */
-function contractPrefix(modulePath) {
-  return modulePath.split('/').pop() + '-';
+/** Strip comments so prose about rules cannot trip the rules [去注释，避免文档措辞被当成违规] */
+function stripComments(text) {
+  return text
+    .replace(/\/\*[\s\S]*?\*\//g, '')
+    .split(/\r?\n/)
+    .filter((line) => !/^\s*\/\//.test(line))
+    .join('\n');
+}
+
+// The only legal cross-module landing spots: a contract file of that module.
+// Name prefixes are NOT evidence — `renderer/shared/ipc/ipc-bus.ts` starts with
+// `ipc-` but is an implementation file, and depth is not evidence either.
+// [唯一合法落点：该模块的契约文件。文件名前缀不算证据，目录深度也不算]
+const CONTRACT_FILE_RE = /-(downstream|upstream)\.tsx?$/;
+
+/** Contracts above this many runtime exports are suspiciously broad [契约 runtime 导出上限，超过即告警] */
+const CONTRACT_RUNTIME_CAP = 12;
+
+/** Count runtime exports of a contract file [统计契约的 runtime 导出数] */
+function countRuntimeExports(code) {
+  let n = 0;
+  const blocks = code.match(/export\s*\{[^}]*\}/g) ?? [];
+  for (const block of blocks) {
+    for (const raw of block.slice(block.indexOf('{') + 1, block.lastIndexOf('}')).split(',')) {
+      const name = raw.trim();
+      if (!name || /^type\s/.test(name)) continue;
+      n += 1;
+    }
+  }
+  n += (code.match(/^\s*export\s+(?:async\s+)?(?:function|const|let|var|class|enum|abstract\s+class)\b/gm) ?? []).length;
+  n += (code.match(/^\s*export\s+default\b/gm) ?? []).length;
+  return n;
 }
 
 /** Rule evaluation: returns violations [规则评估，返回违规清单] */
 function evaluate(list) {
   const out = [];
+  const warnings = [];
   const exempt = new Set(rules.exemptFromContract ?? []);
   const zeroRuntime = rules.zeroRuntimeRoots ?? [];
   const assembly = (rules.assemblyPoints ?? []).map((p) => new RegExp(p));
@@ -142,6 +190,17 @@ function evaluate(list) {
     }
     // Assembly points may wire any lower module; their fan-out is their job [装配点可自由接线到更低层]
     if (assembly.some((re) => re.test(e.from))) continue;
+    // 3b. Intra-module upward: inside one module's tree, depend only downward;
+    // a child reaching back to its parent/ancestor dir is the same sin as upward.
+    // [模块内向上：同一模块目录树内只许向下，子目录回引父/祖先目录与跨模块向上同罪]
+    if (
+      e.fromModule === e.toModule &&
+      !isExemptTarget(e.to, exempt) &&
+      isAncestorDir(e.to, e.from)
+    ) {
+      out.push({ kind: 'intra-module-upward', edge: e, detail: `${e.fromModule} 内子目录回引父目录` });
+      continue;
+    }
     // 3. Lateral private coupling: same layer, different module, no shared parent routing [同层跨模块私联]
     if (
       e.fromLayer !== null &&
@@ -153,11 +212,16 @@ function evaluate(list) {
       continue;
     }
     // 4. Reaching inside a module without its contract file [绕过契约伸手进内部]
-    if (e.fromModule !== e.toModule && !isExemptTarget(e.to, exempt)) {
-      const prefix = contractPrefix(e.toModule);
+    // Legal landings: the module's own contract file, the exemption list, or an
+    // assembly point. Anything else — at any depth, whatever its name — is red.
+    // [合法落点只有三种：该模块的契约文件、豁免清单、装配点；其余无论多深、叫什么，一律报红]
+    if (
+      e.fromModule !== e.toModule &&
+      !isExemptTarget(e.to, exempt) &&
+      !assembly.some((re) => re.test(e.to))
+    ) {
       const file = e.to.split('/').pop();
-      const directChild = e.to.split('/').length === e.toModule.split('/').length + 1;
-      if (directChild && !file.startsWith(prefix)) {
+      if (!CONTRACT_FILE_RE.test(file)) {
         out.push({ kind: 'no-contract', edge: e, detail: `${e.toModule} 的内部文件 ${file} 被直引` });
       }
     }
@@ -180,6 +244,30 @@ function evaluate(list) {
     }
   }
 
+  // 5b. Contract hygiene: a contract is a curated list, never a re-export pass-through
+  // [契约卫生：契约是精选清单，不是转发通道]
+  for (const file of sources) {
+    const rel = path.relative(SRC, file).replace(/\\/g, '/');
+    const base = rel.split('/').pop();
+    const isContract = CONTRACT_FILE_RE.test(base);
+    const isTypes = rel.startsWith('shared/types/');
+    if (!isContract && !isTypes) continue;
+    const code = stripComments(fs.readFileSync(file, 'utf8'));
+    if (/export\s+\*/.test(code)) {
+      out.push({ kind: 'contract-fat', file: rel, detail: '禁 export *，必须逐项列名' });
+    }
+    if (isContract) {
+      const runtime = countRuntimeExports(code);
+      if (runtime > CONTRACT_RUNTIME_CAP) {
+        warnings.push({
+          kind: 'contract-fat-warn',
+          file: rel,
+          detail: `${runtime} 个 runtime export 超过上限 ${CONTRACT_RUNTIME_CAP}`,
+        });
+      }
+    }
+  }
+
   // 6. The two emitters must not drift [两份 emitter 不得漂移]
   const bodyOf = (rel) => {
     const lines = fs.readFileSync(path.join(SRC, rel), 'utf8').split(/\r?\n/);
@@ -194,12 +282,13 @@ function evaluate(list) {
 
   // Deduplicate: one (kind, from, to) triple counts once even with repeated imports [去重：同一违规对只计一次]
   const seen = new Set();
-  return out.filter((v) => {
+  const unique = out.filter((v) => {
     const k = keyOf(v);
     if (seen.has(k)) return false;
     seen.add(k);
     return true;
   });
+  return { violations: unique, warnings };
 }
 
 function isExemptTarget(target, exempt) {
@@ -230,12 +319,13 @@ if (mode === '--edges') {
   process.exit(0);
 }
 
-const violations = evaluate(edges);
+const { violations, warnings } = evaluate(edges);
 
 if (mode === '--baseline') {
   const list = violations.map((v) => ({ key: keyOf(v), kind: v.kind, at: v.edge ? `${v.edge.from} -> ${v.edge.to}` : v.file }));
   fs.writeFileSync(BASELINE_PATH, JSON.stringify({ generatedAt: new Date().toISOString(), total: list.length, items: list }, null, 2), 'utf8');
   console.log(`[check-layering] baseline written: ${list.length} known violation(s) -> scripts/layering-baseline.json`);
+  if (warnings.length) console.log(`[check-layering] ${warnings.length} warning(s) not baselined: ${warnings.map((w) => w.file).join(', ')}`);
   process.exit(0);
 }
 
@@ -249,15 +339,18 @@ const fresh = violations.filter((v) => !baseline.has(keyOf(v)));
 const byKind = new Map();
 for (const v of fresh) byKind.set(v.kind, (byKind.get(v.kind) ?? 0) + 1);
 
-const order = { 'cross-process': 0, upward: 1, 'runtime-in-types': 2, 'no-contract': 3, lateral: 4, 'emitter-drift': 5 };
+const order = { 'cross-process': 0, upward: 1, 'intra-module-upward': 2, 'runtime-in-types': 3, 'contract-fat': 4, 'no-contract': 5, lateral: 6, 'emitter-drift': 7 };
 fresh.sort((a, b) => (order[a.kind] ?? 9) - (order[b.kind] ?? 9));
 
 const lines = [
   `# new=${fresh.length} known=${baseline.size} total=${violations.length}`,
   ...Array.from(byKind).map(([kind, count]) => `# ${kind}: ${count}`),
   ...fresh.map((v) => `[${v.kind}] ${v.edge ? `${v.edge.from} -> ${v.edge.to}` : v.file} | ${v.detail}`),
+  ...warnings.map((w) => `[warn:${w.kind}] ${w.file} | ${w.detail}`),
 ];
 fs.writeFileSync(REPORT_PATH, lines.join('\n'), 'utf8');
+
+for (const w of warnings) console.warn(`[check-layering][warn] ${w.file} | ${w.detail}`);
 
 if (fresh.length === 0) {
   console.log(`[check-layering] OK — ${violations.length} known, 0 new`);

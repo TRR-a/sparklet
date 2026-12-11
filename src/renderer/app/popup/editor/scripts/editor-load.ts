@@ -1,6 +1,6 @@
 // Editor: load note into editor [编辑器 - 加载笔记]
 
-import storageManager from 'sparklet/renderer/shared/storage/manager/storage-manager.js';
+import { storageManager as storageManager } from 'sparklet/renderer/shared/storage/storage-downstream.js';
 import { closeAllMenus } from 'sparklet/renderer/app/popup/note/scripts/note-menu.js';
 import { syncActiveNoteInList } from 'sparklet/renderer/app/popup/note/scripts/note-virtual-list.js';
 import { getPreviewMode, setPreviewMode, setCurrentNoteId } from 'sparklet/renderer/app/popup/editor/scripts/editor-state.js';

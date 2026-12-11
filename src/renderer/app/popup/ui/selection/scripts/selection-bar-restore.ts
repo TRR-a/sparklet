@@ -1,6 +1,6 @@
 // Selection bar: restore action [多选栏 - 恢复]
 
-import storageManager from 'sparklet/renderer/shared/storage/manager/storage-manager.js';
+import { storageManager as storageManager } from 'sparklet/renderer/shared/storage/storage-downstream.js';
 import { exitSelectionMode } from 'sparklet/renderer/app/popup/ui/selection/scripts/selection-state.js';
 import { refreshCurrentView } from 'sparklet/renderer/app/popup/ui/selection/scripts/selection-bar-refresh.js';
 

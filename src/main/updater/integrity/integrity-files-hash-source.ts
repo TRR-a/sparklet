@@ -1,6 +1,6 @@
 // Installed files verify: expected hash source [已安装文件校验 - 期望哈希来源]
 
-import { fetchReleasesManifest, readCurrentManifest } from 'sparklet/main/updater/manifest/manifest-helper.js';
+import { fetchReleasesManifest, readCurrentManifest } from 'sparklet/main/updater/manifest/manifest-downstream.js';
 import { getHashField, normalizeVersion } from 'sparklet/main/updater/base/base-downstream.js';
 
 /** Expected files hash and where it came from [期望的文件哈希及其来源] */

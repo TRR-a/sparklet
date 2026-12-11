@@ -8,7 +8,7 @@
 
 import type { ProgressCallback, CompleteCallback } from 'sparklet/main/updater/dialog/dialog-downstream.js';
 import { updaterStateInternal } from 'sparklet/main/updater/base/base-downstream.js';
-import { runUpdatePreflight } from 'sparklet/main/updater/flow/update-flow-guards.js';
+import { runUpdatePreflight } from 'sparklet/main/updater/flow/stages/ops/update-flow-guards.js';
 import { runCheckPhase } from 'sparklet/main/updater/flow/stages/update-flow-stages-check.js';
 import { runInstallPhase } from 'sparklet/main/updater/flow/stages/update-flow-stages-install.js';
 import { handleFlowError } from 'sparklet/main/updater/flow/stages/update-flow-stages-error.js';

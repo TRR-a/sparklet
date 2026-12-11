@@ -5,10 +5,10 @@
 // quit hook → updater-quit-hook.ts.
 
 import { app } from 'electron';
-import { readConfig, broadcastConfigChange } from 'sparklet/main/updater/config/config-manager.js';
+import { readConfig, broadcastConfigChange } from 'sparklet/main/updater/config/config-downstream.js';
 import { ensureDialogResponseHandler, broadcastToast } from 'sparklet/main/updater/dialog/dialog-downstream.js';
 import { updaterStateInternal } from 'sparklet/main/updater/base/base-downstream.js';
-import { startConfigWatcher } from 'sparklet/main/updater/config/config-manager.js';
+import { startConfigWatcher } from 'sparklet/main/updater/config/config-downstream.js';
 import { startUpdateTimer } from 'sparklet/main/updater/startup/update-timer.js';
 import { checkDisableFlags } from 'sparklet/main/updater/startup/updater-disable-flags.js';
 import { applyDevConfigOverride } from 'sparklet/main/updater/startup/updater-dev-override.js';

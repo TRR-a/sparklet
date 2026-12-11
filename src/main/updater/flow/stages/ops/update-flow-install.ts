@@ -2,10 +2,10 @@
 
 import { app } from 'electron';
 import { installUpdate } from 'sparklet/main/updater/install/install-downstream.js';
-import { setConfigItem } from 'sparklet/main/updater/config/config-manager.js';
+import { setConfigItem } from 'sparklet/main/updater/config/config-downstream.js';
 import { showRestartDialog } from 'sparklet/main/updater/dialog/dialog-downstream.js';
 import { updaterStateInternal } from 'sparklet/main/updater/base/base-downstream.js';
-import { releaseTempDir } from 'sparklet/main/updater/temp/temp-manager.js';
+import { releaseTempDir } from 'sparklet/main/updater/temp/temp-downstream.js';
 
 /** Outcome of the install stage [安装阶段结果] */
 export type InstallStageResult =

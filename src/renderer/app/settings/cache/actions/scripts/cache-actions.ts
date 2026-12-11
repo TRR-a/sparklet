@@ -4,7 +4,7 @@
 // clear execution → cache-actions-clear.ts.
 
 import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
-import { showToast } from 'sparklet/renderer/shared/ui/toast/toast.js';
+import { showToast } from 'sparklet/renderer/shared/ui/ui-downstream.js';
 import { getIsDevEnvironment } from 'sparklet/renderer/app/settings/updater/scripts/updater-config.js';
 import { hasAnyCache } from 'sparklet/renderer/app/settings/cache/actions/scripts/cache-actions-check.js';
 import { runClearCache } from 'sparklet/renderer/app/settings/cache/actions/scripts/cache-actions-clear.js';

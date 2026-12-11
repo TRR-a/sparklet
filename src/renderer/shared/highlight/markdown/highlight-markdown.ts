@@ -3,11 +3,11 @@
 // Split out [已拆分]：patterns → highlight-markdown-patterns.ts,
 // inline → highlight-markdown-inline.ts, single-line blocks → highlight-markdown-block.ts.
 
-import { span } from 'sparklet/renderer/shared/highlight/highlight-utils.js';
+import { span } from 'sparklet/renderer/shared/highlight/base/highlight-utils.js';
 // Circular with highlight.ts on purpose: fences delegate their inner language
 // back to the router. ESM live bindings make this safe.
 // [与 highlight.ts 有意循环引用：围栏内容委托回路由入口；ESM 活绑定保证安全]
-import { highlightCode } from 'sparklet/renderer/shared/highlight/highlight.js';
+import { highlightCode } from 'sparklet/renderer/shared/highlight/base/highlight-router.js';
 import { MD_FENCE } from 'sparklet/renderer/shared/highlight/markdown/highlight-markdown-patterns.js';
 import { highlightInline } from 'sparklet/renderer/shared/highlight/markdown/highlight-markdown-inline.js';
 import { highlightMarkdownLine } from 'sparklet/renderer/shared/highlight/markdown/highlight-markdown-block.js';

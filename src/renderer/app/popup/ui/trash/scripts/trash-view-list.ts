@@ -1,6 +1,6 @@
 // Trash view: list rendering [回收站视图 - 列表渲染]
 
-import storageManager from 'sparklet/renderer/shared/storage/manager/storage-manager.js';
+import { storageManager as storageManager } from 'sparklet/renderer/shared/storage/storage-downstream.js';
 import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import { createGroupTitle, createGroupEmpty, collapsedGroups } from 'sparklet/renderer/app/popup/note/scripts/note-group.js';
 import { closeAllMenus } from 'sparklet/renderer/app/popup/note/scripts/note-menu.js';

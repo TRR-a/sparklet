@@ -2,8 +2,8 @@
 // Single sanctioned entry for cross-module consumers of the api domain.
 // [api 域对跨模块消费方的唯一合法入口]
 //
-// Deliberately curated — no `export *`, provider vocabulary only.
-// [精选接口，禁止 export *，只用提供方词汇]
+// Deliberately curated — every symbol listed by name, no wildcard re-export.
+// [逐项列名，禁止通配转发]
 
 export { storeApi } from 'sparklet/renderer/shared/api/store-api.js';
 export { windowApi } from 'sparklet/renderer/shared/api/window/window-api.js';

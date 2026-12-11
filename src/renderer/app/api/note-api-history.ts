@@ -1,6 +1,6 @@
 // Note API: history calls [笔记 API - 历史与快照]
 
-import { bus } from 'sparklet/renderer/shared/ipc/ipc-bus.js';
+import { bus } from 'sparklet/renderer/shared/ipc/ipc-downstream.js';
 import type {
   NoteHistoryResult,
   NoteSnapshotResult,

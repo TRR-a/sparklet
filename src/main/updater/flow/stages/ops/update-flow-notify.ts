@@ -1,7 +1,7 @@
 // Update flow: notify-only branch [更新流程 - 仅提醒分支]
 
 import { verifyReleaseManifest } from 'sparklet/main/updater/install/install-downstream.js';
-import { setConfigItem } from 'sparklet/main/updater/config/config-manager.js';
+import { setConfigItem } from 'sparklet/main/updater/config/config-downstream.js';
 import { promptRendererDialog, showNotifyOnlyDialog } from 'sparklet/main/updater/dialog/dialog-downstream.js';
 
 /**

@@ -1,6 +1,6 @@
 // Note action: change color [笔记操作 - 更改颜色]
 
-import storageManager from 'sparklet/renderer/shared/storage/manager/storage-manager.js';
+import { storageManager as storageManager } from 'sparklet/renderer/shared/storage/storage-downstream.js';
 import { updateActiveColor, getCurrentNoteId } from 'sparklet/renderer/app/popup/editor/scripts/note-editor.js';
 import { refreshNoteListView } from 'sparklet/renderer/app/popup/note/list/scripts/note-search.js';
 

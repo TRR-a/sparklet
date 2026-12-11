@@ -1,7 +1,7 @@
 // Note history modal: startup integrity toast [笔记历史弹窗 - 启动完整性提示]
 
 import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
-import { showToast } from 'sparklet/renderer/shared/ui/toast/toast.js';
+import { showToast } from 'sparklet/renderer/shared/ui/ui-downstream.js';
 import { noteApi } from 'sparklet/renderer/app/api/api-downstream.js';
 
 /**

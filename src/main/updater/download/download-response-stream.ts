@@ -2,7 +2,7 @@
 
 import * as fs from 'fs-extra';
 import type { IncomingMessage } from 'http';
-import { classifyNetworkError } from 'sparklet/main/updater/error/error-classify.js';
+import { classifyNetworkError } from 'sparklet/main/updater/error/error-downstream.js';
 import type { DownloadResult } from 'sparklet/shared/types/updater/updater.js';
 import type { ProgressCallback } from 'sparklet/main/updater/download/download-progress.js';
 import { createProgressReporter } from 'sparklet/main/updater/download/download-progress.js';

@@ -2,7 +2,7 @@
 
 import { app } from 'electron';
 import { installUpdate } from 'sparklet/main/updater/install/install-downstream.js';
-import { releaseTempDir } from 'sparklet/main/updater/temp/temp-manager.js';
+import { releaseTempDir } from 'sparklet/main/updater/temp/temp-downstream.js';
 import { updaterStateInternal } from 'sparklet/main/updater/base/base-downstream.js';
 
 /**

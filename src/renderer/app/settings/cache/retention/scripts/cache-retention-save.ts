@@ -30,16 +30,16 @@ export async function saveRetentionDays(
       if (result && result.success) {
         if (onSaved) await onSaved();
         const daysStr = result.days !== undefined ? String(result.days) : String(safeDays);
-        const { showToast } = await import('sparklet/renderer/shared/ui/toast/toast.js');
+        const { showToast } = await import('sparklet/renderer/shared/ui/ui-downstream.js');
         showToast(t('settings.toast.retentionSaved').replace('{days}', daysStr));
       } else if (result && result.error) {
-        const { showToast } = await import('sparklet/renderer/shared/ui/toast/toast.js');
+        const { showToast } = await import('sparklet/renderer/shared/ui/ui-downstream.js');
         showToast(t('settings.toast.saveFailedPrefix') + result.error);
       }
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       console.error('保存保留天数失败:', msg);
-      const { showToast } = await import('sparklet/renderer/shared/ui/toast/toast.js');
+      const { showToast } = await import('sparklet/renderer/shared/ui/ui-downstream.js');
       showToast(t('settings.toast.saveFailed'));
     }
   };

@@ -1,8 +1,8 @@
 // Settings window: settings sections bootstrap (updater / cache / IO) [设置窗口 - 各设置区引导 (更新/缓存/导入导出)]
 
-import { bindToastListener } from 'sparklet/renderer/shared/ui/toast/toast.js';
+import { bindToastListener } from 'sparklet/renderer/shared/ui/ui-downstream.js';
 import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
-import { bindUpdaterDialogListener } from 'sparklet/renderer/shared/updater/dialog/updater-dialog.js';
+import { bindUpdaterDialogListener } from 'sparklet/renderer/shared/updater/updater-downstream.js';
 import {
   loadUpdaterConfig,
   bindUpdaterEvents,

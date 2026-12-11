@@ -1,8 +1,8 @@
 // Note info modal - read-only note details popup and close handlers [笔记信息弹窗 - 只读笔记详情与关闭处理]
 
-import storageManager from 'sparklet/renderer/shared/storage/manager/storage-manager.js';
+import { storageManager as storageManager } from 'sparklet/renderer/shared/storage/storage-downstream.js';
 import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
-import { formatDate } from 'sparklet/renderer/shared/ui/dom/dom-utils.js';
+import { formatDate } from 'sparklet/renderer/shared/ui/ui-downstream.js';
 
 /**
  * Show note detail info modal [显示笔记详细信息弹窗]

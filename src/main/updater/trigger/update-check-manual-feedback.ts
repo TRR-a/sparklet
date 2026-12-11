@@ -2,15 +2,17 @@
 
 import { BrowserWindow } from 'electron';
 import { broadcastToast, promptRendererDialog } from 'sparklet/main/updater/dialog/dialog-downstream.js';
+import { updaterSignal } from 'sparklet/main/updater/updater-upstream.js';
 
-/** Push the failure status, toast the reason, and fall back to a dialog when no window [推送失败状态与 toast，无窗口时回退弹窗] */
+/** Publish the failure status, toast the reason, and fall back to a dialog when no window [发布失败状态与 toast，无窗口时回退弹窗] */
 export function notifyManualFailure(
   win: BrowserWindow | null,
   error: string,
   friendlyError: string | null
 ): void {
+  updaterSignal.emit('updater:status-change', { error });
+
   if (win) {
-    win.webContents.send('updater:status-change', { error });
     if (friendlyError) {
       broadcastToast(
         { key: 'updater.toast.updateFailedWithReason', params: { reason: friendlyError } },

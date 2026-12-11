@@ -4,8 +4,8 @@
 // batch write → migration-batch.ts.
 
 import { store } from 'sparklet/main/services/services-downstream.js';
-import { ensureNotesDir } from 'sparklet/main/services/note/io/notes-service.js';
-import type { OldNote } from 'sparklet/main/services/note/io/notes-service.js';
+import { ensureNotesDir } from 'sparklet/main/services/note/note-downstream.js';
+import type { OldNote } from 'sparklet/main/services/note/note-downstream.js';
 import { migrateNoteBatch } from 'sparklet/main/services/migration/migration-batch.js';
 
 /**

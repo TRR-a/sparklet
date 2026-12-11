@@ -5,7 +5,7 @@
 // reinstall → rollback-reinstall.ts, fallback → rollback-fallback.ts,
 // cached-zip branch → rollback-cache-branch.ts.
 
-import * as cacheManager from 'sparklet/main/updater/cache/cache-manager.js';
+import * as cacheManager from 'sparklet/main/updater/cache/cache-downstream.js';
 import { computeSha256 } from 'sparklet/main/updater/base/base-downstream.js';
 import { buildReleaseUrl } from 'sparklet/main/updater/rollback/rollback-release.js';
 import { removeCorruptedCache, promptOfficialDownload } from 'sparklet/main/updater/rollback/rollback-fallback.js';

@@ -2,7 +2,7 @@
 
 import type { ManifestEntry } from 'sparklet/shared/types/updater/updater.js';
 import type { PrepareOutcome } from 'sparklet/main/updater/flow/prepare/update-flow-prepare.js';
-import type { InstallStageResult } from 'sparklet/main/updater/flow/update-flow-install.js';
+import type { InstallStageResult } from 'sparklet/main/updater/flow/stages/ops/update-flow-install.js';
 
 /** Friendly-error stage names [友好错误提示的阶段名] */
 export type FlowStage = 'check' | 'download-manifest' | 'download-zip' | 'verify' | 'install';

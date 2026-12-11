@@ -1,7 +1,7 @@
 // Project module renderer-side API [project 模块渲染侧 API]
 // Talks to the main process through the core IPC bus [经核心 IPC 总线与主进程通信]
 
-import { bus } from 'sparklet/renderer/shared/ipc/ipc-bus.js';
+import { bus } from 'sparklet/renderer/shared/ipc/ipc-downstream.js';
 import type {
   ProjectOpenResult,
   ProjectTreeResult,

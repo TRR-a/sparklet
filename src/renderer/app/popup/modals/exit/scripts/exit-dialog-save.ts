@@ -1,7 +1,7 @@
 // Exit dialog: save-before-quit [退出弹窗 - 退出前保存]
 
 import { saveCurrentNote } from 'sparklet/renderer/app/popup/editor/scripts/note-editor.js';
-import { saveCurrentFile } from 'sparklet/renderer/app/project/scripts/project-view.js';
+import { saveCurrentFile } from 'sparklet/renderer/app/project/project-downstream.js';
 
 /**
  * Save all unsaved content before quitting [退出前保存所有未保存内容]

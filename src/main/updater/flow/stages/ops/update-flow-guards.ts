@@ -1,6 +1,6 @@
 // Update flow: preflight guards [更新流程 - 前置守卫]
 
-import { getUpdateBehavior } from 'sparklet/main/updater/config/config-manager.js';
+import { getUpdateBehavior } from 'sparklet/main/updater/config/config-downstream.js';
 import type { CompleteCallback } from 'sparklet/main/updater/dialog/dialog-downstream.js';
 import { updaterStateInternal } from 'sparklet/main/updater/base/base-downstream.js';
 

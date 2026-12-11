@@ -1,10 +1,10 @@
 // Trash actions: preview, restore, permanent delete [回收站操作 - 预览、恢复、永久删除]
 
-import storageManager from 'sparklet/renderer/shared/storage/manager/storage-manager.js';
+import { storageManager as storageManager } from 'sparklet/renderer/shared/storage/storage-downstream.js';
 import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
-import { showCustomConfirm } from 'sparklet/renderer/shared/ui/dialog/custom-dialog.js';
+import { showCustomConfirm } from 'sparklet/renderer/shared/ui/ui-downstream.js';
 import { renderMarkdown } from 'sparklet/renderer/shared/markdown/markdown-downstream.js';
-import { escapeHtml } from 'sparklet/renderer/shared/ui/dom/dom-utils.js';
+import { escapeHtml } from 'sparklet/renderer/shared/ui/ui-downstream.js';
 
 /**
  * Show trash note preview in editor area [在编辑区显示回收站笔记预览]

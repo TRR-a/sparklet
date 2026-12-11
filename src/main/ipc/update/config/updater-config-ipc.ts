@@ -10,7 +10,7 @@ import {
   setConfigItem,
   getCheckInterval,
   getUpdateBehavior
-} from 'sparklet/main/updater/config/config-manager.js';
+} from 'sparklet/main/updater/config/config-downstream.js';
 import type { UpdaterConfig } from 'sparklet/shared/types/updater/updater.js';
 import { registerUpdaterConfigExportHandler } from 'sparklet/main/ipc/update/config/updater-config-export.js';
 import { registerUpdaterConfigImportHandler } from 'sparklet/main/ipc/update/config/updater-config-import.js';

@@ -46,6 +46,10 @@ yarn-debug.log*
 yarn-error.log*
 debug.log
 
+# Layering checker run artifacts, rewritten on every run [分层检查器运行产物，每次运行覆盖写]
+scripts/layering-report.txt
+scripts/layering-edges.txt
+
 # Docs: local analysis documents, not tracked [文档：本地分析结论文档，不纳入版本跟踪]
 docs/TRR-a/Trae-documents/
 

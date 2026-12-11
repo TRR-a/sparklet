@@ -1,6 +1,6 @@
 // Markdown block renderer: headings + horizontal rules [Markdown 块级渲染器 - 标题与分割线]
 
-import { renderInline } from 'sparklet/renderer/shared/markdown/markdown-inline.js';
+import { renderInline } from 'sparklet/renderer/shared/markdown/inline/markdown-inline.js';
 import type { BlockMatch } from 'sparklet/renderer/shared/markdown/block/markdown-block-types.js';
 
 /**

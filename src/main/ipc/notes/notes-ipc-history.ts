@@ -2,7 +2,7 @@
 
 import { ipcMain } from 'electron';
 import { listHistory, getSnapshot, snapshotNote, clearAllHistory } from 'sparklet/main/services/note/io/note-history.js';
-import { getNote, saveNote } from 'sparklet/main/services/note/io/notes-service.js';
+import { getNote, saveNote } from 'sparklet/main/services/note/note-downstream.js';
 import { isValidNoteId, isValidSnapshotTs } from 'sparklet/main/services/note/io/note-paths.js';
 import type { Note } from 'sparklet/shared/types/note/notes.js';
 

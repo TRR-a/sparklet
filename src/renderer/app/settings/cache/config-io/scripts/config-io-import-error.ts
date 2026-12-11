@@ -1,7 +1,7 @@
 // Config IO: import failure reporting [配置导入 - 失败提示]
 
 import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
-import { showToast } from 'sparklet/renderer/shared/ui/toast/toast.js';
+import { showToast } from 'sparklet/renderer/shared/ui/ui-downstream.js';
 
 /** Show the import failure toast for an unsuccessful result [为失败的导入结果弹出失败提示] */
 export function reportImportFailure(error: string | undefined): void {

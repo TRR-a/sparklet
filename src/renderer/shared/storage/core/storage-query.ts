@@ -2,7 +2,7 @@
 
 import type { Note, NoteMeta } from 'sparklet/shared/types/note/notes.js';
 import { noteApi } from 'sparklet/renderer/app/api/api-downstream.js';
-import { ensureInit } from 'sparklet/renderer/shared/storage/storage-cache.js';
+import { ensureInit } from 'sparklet/renderer/shared/storage/core/storage-cache.js';
 
 /** Return non-deleted notes [返回未删除的笔记] */
 export async function getNotes(): Promise<NoteMeta[]> {

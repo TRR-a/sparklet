@@ -2,8 +2,8 @@
 
 import type { ProgressCallback, CompleteCallback } from 'sparklet/main/updater/dialog/dialog-downstream.js';
 import { prepareUpdatePackage } from 'sparklet/main/updater/flow/prepare/update-flow-prepare.js';
-import { interpretPrepare } from 'sparklet/main/updater/flow/stages/update-flow-stage-result.js';
-import { reportDecision } from 'sparklet/main/updater/flow/update-flow-report.js';
+import { interpretPrepare } from 'sparklet/main/updater/flow/stages/ops/update-flow-stage-result.js';
+import { reportDecision } from 'sparklet/main/updater/flow/stages/ops/update-flow-report.js';
 import type { FlowArtifacts, InstallPhaseInput } from 'sparklet/main/updater/flow/stages/update-flow-stages-types.js';
 
 /** Decision after a successful prepare, carrying the staged entry [准备成功后的判定，含已就绪的入口] */

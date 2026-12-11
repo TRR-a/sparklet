@@ -1,8 +1,8 @@
 // Settings cache: clear execution [设置缓存 - 执行清空]
 
 import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
-import { showToast } from 'sparklet/renderer/shared/ui/toast/toast.js';
-import { showCustomConfirm } from 'sparklet/renderer/shared/ui/dialog/custom-dialog.js';
+import { showToast } from 'sparklet/renderer/shared/ui/ui-downstream.js';
+import { showCustomConfirm } from 'sparklet/renderer/shared/ui/ui-downstream.js';
 import { updaterApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 import { loadCacheInfo } from 'sparklet/renderer/app/settings/cache/info/scripts/cache-info-view.js';
 

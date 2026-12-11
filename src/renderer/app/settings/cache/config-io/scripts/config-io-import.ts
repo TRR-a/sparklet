@@ -4,8 +4,8 @@
 // failure toasts → config-io-import-error.ts.
 
 import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
-import { showToast } from 'sparklet/renderer/shared/ui/toast/toast.js';
-import { showCustomConfirm } from 'sparklet/renderer/shared/ui/dialog/custom-dialog.js';
+import { showToast } from 'sparklet/renderer/shared/ui/ui-downstream.js';
+import { showCustomConfirm } from 'sparklet/renderer/shared/ui/ui-downstream.js';
 import { updaterApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 import { applyImportedConfig } from 'sparklet/renderer/app/settings/cache/config-io/scripts/config-io-import-apply.js';
 import { reportImportFailure, reportImportError } from 'sparklet/renderer/app/settings/cache/config-io/scripts/config-io-import-error.js';

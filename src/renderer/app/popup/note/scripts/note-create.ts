@@ -1,6 +1,6 @@
 // Note action: create a new note [笔记操作 - 新建笔记]
 
-import storageManager from 'sparklet/renderer/shared/storage/manager/storage-manager.js';
+import { storageManager as storageManager } from 'sparklet/renderer/shared/storage/storage-downstream.js';
 import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import { renderNoteList, loadNoteIntoEditor } from 'sparklet/renderer/app/popup/editor/scripts/note-editor.js';
 import { clearSearch } from 'sparklet/renderer/app/popup/note/list/scripts/note-search.js';

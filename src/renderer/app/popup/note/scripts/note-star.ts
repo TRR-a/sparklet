@@ -1,6 +1,6 @@
 // Note action: toggle starred [笔记操作 - 切换星标]
 
-import storageManager from 'sparklet/renderer/shared/storage/manager/storage-manager.js';
+import { storageManager as storageManager } from 'sparklet/renderer/shared/storage/storage-downstream.js';
 import { refreshNoteListView } from 'sparklet/renderer/app/popup/note/list/scripts/note-search.js';
 
 /**

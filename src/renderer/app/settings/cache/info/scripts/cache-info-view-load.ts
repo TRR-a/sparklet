@@ -1,7 +1,7 @@
 // Settings: load cache info from main process [设置 - 从主进程加载缓存信息]
 
 import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
-import { showToast } from 'sparklet/renderer/shared/ui/toast/toast.js';
+import { showToast } from 'sparklet/renderer/shared/ui/ui-downstream.js';
 import { updaterApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 import { renderCacheInfo } from 'sparklet/renderer/app/settings/cache/info/scripts/cache-info-view-render.js';
 

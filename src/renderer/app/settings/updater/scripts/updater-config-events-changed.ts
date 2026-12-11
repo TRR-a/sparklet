@@ -1,7 +1,7 @@
 // Settings: react to external config changes [设置 - 响应外部配置变更]
 
 import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
-import { showToast } from 'sparklet/renderer/shared/ui/toast/toast.js';
+import { showToast } from 'sparklet/renderer/shared/ui/ui-downstream.js';
 import type { UpdaterConfig } from 'sparklet/shared/types/updater/updater.js';
 import { broadcastApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 import { setUpdaterConfig } from 'sparklet/renderer/app/settings/updater/scripts/updater-config-state.js';

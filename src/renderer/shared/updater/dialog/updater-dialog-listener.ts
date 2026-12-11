@@ -1,7 +1,7 @@
 // Updater dialog: IPC listener [更新器弹窗 - IPC 监听]
 
 import { updaterApi } from 'sparklet/renderer/shared/api/api-downstream.js';
-import type { UpdaterDialogParams } from 'sparklet/renderer/shared/updater/dialog/updater-dialog-types.js';
+import type { UpdaterDialogParams } from 'sparklet/renderer/shared/updater/dialog/base/updater-dialog-types.js';
 import { showUpdaterDialog } from 'sparklet/renderer/shared/updater/dialog/updater-dialog-show.js';
 
 /**

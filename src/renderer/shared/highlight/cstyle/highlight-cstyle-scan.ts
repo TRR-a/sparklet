@@ -1,6 +1,6 @@
 // C-style highlighter: token scan loop [C 风格高亮 - 词元扫描循环]
 
-import { escapeHtml, span } from 'sparklet/renderer/shared/highlight/highlight-utils.js';
+import { escapeHtml, span } from 'sparklet/renderer/shared/highlight/base/highlight-utils.js';
 import type { CStyleDialect } from 'sparklet/renderer/shared/highlight/cstyle/highlight-cstyle-dialects.js';
 import { templateSpan } from 'sparklet/renderer/shared/highlight/cstyle/highlight-cstyle-template.js';
 import { classifyCStyleWord } from 'sparklet/renderer/shared/highlight/cstyle/highlight-cstyle-word.js';

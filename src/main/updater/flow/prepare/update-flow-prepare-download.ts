@@ -4,7 +4,7 @@ import * as path from 'path';
 import * as fs from 'fs-extra';
 import type { ManifestEntry } from 'sparklet/shared/types/updater/updater.js';
 import { MAX_RETRY_COUNT } from 'sparklet/main/updater/base/base-downstream.js';
-import { releaseTempDir } from 'sparklet/main/updater/temp/temp-manager.js';
+import { releaseTempDir } from 'sparklet/main/updater/temp/temp-downstream.js';
 import { downloadWithRetry } from 'sparklet/main/updater/download/download-downstream.js';
 import { verifyPackageIntegrity } from 'sparklet/main/updater/install/install-downstream.js';
 

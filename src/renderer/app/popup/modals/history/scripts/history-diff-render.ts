@@ -1,6 +1,6 @@
 // Line diff for history snapshots: render [历史快照行级差异 - 渲染]
 
-import { escapeHtml } from 'sparklet/renderer/shared/ui/dom/dom-utils.js';
+import { escapeHtml } from 'sparklet/renderer/shared/ui/ui-downstream.js';
 import { diffLines } from 'sparklet/renderer/app/popup/modals/history/scripts/history-diff-lines.js';
 
 /**

@@ -1,6 +1,6 @@
 // Updater startup: executable self-check [更新器启动 - 可执行文件自检]
 
-import { selfCheckIntegrity } from 'sparklet/main/updater/integrity/integrity-self-check.js';
+import { selfCheckIntegrity } from 'sparklet/main/updater/integrity/integrity-downstream.js';
 import { getCurrentVersion } from 'sparklet/main/updater/check/check-downstream.js';
 import { handleIntegrityRollback } from 'sparklet/main/updater/rollback/rollback-downstream.js';
 import { updaterStateInternal } from 'sparklet/main/updater/base/base-downstream.js';

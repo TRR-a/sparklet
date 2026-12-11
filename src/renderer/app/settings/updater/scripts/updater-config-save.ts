@@ -1,7 +1,7 @@
 // Settings: save updater config [设置 - 保存更新配置]
 
 import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
-import { showToast } from 'sparklet/renderer/shared/ui/toast/toast.js';
+import { showToast } from 'sparklet/renderer/shared/ui/ui-downstream.js';
 import type { UpdaterConfig } from 'sparklet/shared/types/updater/updater.js';
 import { updaterApi } from 'sparklet/renderer/shared/api/api-downstream.js';
 import { getIsDevEnvironment, getUpdaterConfig, setUpdaterConfig } from 'sparklet/renderer/app/settings/updater/scripts/updater-config-state.js';

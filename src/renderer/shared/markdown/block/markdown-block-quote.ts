@@ -1,6 +1,6 @@
 // Markdown block renderer: blockquote [Markdown 块级渲染器 - 引用块]
 
-import { renderInline } from 'sparklet/renderer/shared/markdown/markdown-inline.js';
+import { renderInline } from 'sparklet/renderer/shared/markdown/inline/markdown-inline.js';
 import type { BlockMatch } from 'sparklet/renderer/shared/markdown/block/markdown-block-types.js';
 
 /**

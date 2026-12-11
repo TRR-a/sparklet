@@ -1,6 +1,6 @@
 // Note API: CRUD calls [笔记 API - 增删改查]
 
-import { bus } from 'sparklet/renderer/shared/ipc/ipc-bus.js';
+import { bus } from 'sparklet/renderer/shared/ipc/ipc-downstream.js';
 import type {
   Note,
   NoteListResult,

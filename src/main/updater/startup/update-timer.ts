@@ -1,7 +1,7 @@
 // Update timer - scheduled auto check [更新定时器 - 定时自动检查]
 // Pending/auto/manual triggers in update-check-triggers.ts [待处理/自动/手动触发在 update-check-triggers.ts]
 
-import { getCheckInterval } from 'sparklet/main/updater/config/config-manager.js';
+import { getCheckInterval } from 'sparklet/main/updater/config/config-downstream.js';
 import { updaterStateInternal } from 'sparklet/main/updater/base/base-downstream.js';
 import { autoCheckUpdate } from 'sparklet/main/updater/trigger/trigger-downstream.js';
 

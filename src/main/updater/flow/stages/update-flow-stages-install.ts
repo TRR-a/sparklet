@@ -1,9 +1,9 @@
 // Update flow: install stage runner [更新流程 - 安装阶段执行]
 
 import type { ProgressCallback, CompleteCallback } from 'sparklet/main/updater/dialog/dialog-downstream.js';
-import { runInstallStage } from 'sparklet/main/updater/flow/update-flow-install.js';
-import { interpretInstall } from 'sparklet/main/updater/flow/stages/update-flow-stage-result.js';
-import { reportDecision } from 'sparklet/main/updater/flow/update-flow-report.js';
+import { runInstallStage } from 'sparklet/main/updater/flow/stages/ops/update-flow-install.js';
+import { interpretInstall } from 'sparklet/main/updater/flow/stages/ops/update-flow-stage-result.js';
+import { reportDecision } from 'sparklet/main/updater/flow/stages/ops/update-flow-report.js';
 import { runPreparePhase } from 'sparklet/main/updater/flow/stages/update-flow-stages-prepare.js';
 import type { FlowArtifacts, InstallPhaseInput } from 'sparklet/main/updater/flow/stages/update-flow-stages-types.js';
 

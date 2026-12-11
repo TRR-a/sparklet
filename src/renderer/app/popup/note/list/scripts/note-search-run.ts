@@ -3,7 +3,7 @@
 // Split out [已拆分]：state → search-state.ts, result rendering → search-results.ts,
 // debounce trigger → search-debounce.ts.
 
-import storageManager from 'sparklet/renderer/shared/storage/manager/storage-manager.js';
+import { storageManager as storageManager } from 'sparklet/renderer/shared/storage/storage-downstream.js';
 import { noteApi } from 'sparklet/renderer/app/api/api-downstream.js';
 import { renderNoteList } from 'sparklet/renderer/app/popup/note/list/scripts/note-list.js';
 import { getActiveNoteId } from 'sparklet/renderer/app/popup/note/scripts/note-virtual-list.js';

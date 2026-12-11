@@ -3,7 +3,7 @@
 // Split out [已拆分]：row parsing → markdown-table-row.ts,
 // alignment parsing → markdown-table-align.ts.
 
-import { renderInline } from 'sparklet/renderer/shared/markdown/markdown-inline.js';
+import { renderInline } from 'sparklet/renderer/shared/markdown/inline/markdown-inline.js';
 import { parseTableRow } from 'sparklet/renderer/shared/markdown/table/markdown-table-row.js';
 import { parseTableAligns } from 'sparklet/renderer/shared/markdown/table/markdown-table-align.js';
 

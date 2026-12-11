@@ -23,6 +23,7 @@
     { "match": "^main/updater/trigger/", "layer": 5, "note": "更新触发" },
     { "match": "^main/updater/startup/", "layer": 6, "note": "更新启动编排" },
     { "match": "^main/updater/updater-downstream.ts", "layer": 4, "note": "更新域对外契约" },
+    { "match": "^main/updater/updater-upstream.ts", "layer": 2, "note": "更新域向上事件契约（低于所有发射子模块）" },
     { "match": "^main/updater/", "layer": 6, "note": "更新域兜底" },
 
     { "match": "^main/services/logger/", "layer": 1, "note": "日志写入底座" },

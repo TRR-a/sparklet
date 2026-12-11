@@ -1,15 +1,11 @@
 // Update check: manual progress forwarding [更新检查 - 手动进度转发]
 
-import { BrowserWindow } from 'electron';
+import { updaterSignal } from 'sparklet/main/updater/updater-upstream.js';
 
-/** Progress callback that forwards to the focused window [把进度转发到聚焦窗口的回调] */
-export function reportManualProgress(
-  win: BrowserWindow | null
-): (msg: string, percent: number) => void {
+/** Progress callback that publishes to the updater upstream channel [把进度发布到更新域向上通道的回调] */
+export function reportManualProgress(): (msg: string, percent: number) => void {
   return (msg, percent) => {
     console.log(`[Updater] Manual progress: ${msg} (${percent}%)`);
-    if (win) {
-      win.webContents.send('updater:progress', { msg, percent });
-    }
+    updaterSignal.emit('updater:progress', { msg, percent });
   };
 }

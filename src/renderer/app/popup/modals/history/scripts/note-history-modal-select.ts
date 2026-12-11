@@ -1,7 +1,7 @@
 // Note history modal: snapshot selection + diff preview [笔记历史弹窗 - 快照选择与差异预览]
 
 import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
-import storageManager from 'sparklet/renderer/shared/storage/manager/storage-manager.js';
+import { storageManager as storageManager } from 'sparklet/renderer/shared/storage/storage-downstream.js';
 import { noteApi } from 'sparklet/renderer/app/api/api-downstream.js';
 import type { NoteHistoryEntry } from 'sparklet/shared/types/note/notes.js';
 import { renderHistoryList } from 'sparklet/renderer/app/popup/modals/history/scripts/note-history-modal-view.js';

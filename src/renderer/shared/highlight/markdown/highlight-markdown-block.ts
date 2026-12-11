@@ -1,6 +1,6 @@
 // Markdown highlighter: single-line block rendering [Markdown 高亮 - 单行块级渲染]
 
-import { escapeHtml, span } from 'sparklet/renderer/shared/highlight/highlight-utils.js';
+import { escapeHtml, span } from 'sparklet/renderer/shared/highlight/base/highlight-utils.js';
 import { highlightInline } from 'sparklet/renderer/shared/highlight/markdown/highlight-markdown-inline.js';
 import {
   MD_HEADING, MD_HR, MD_SETEXT, MD_TABLE_SEP, MD_QUOTE, MD_LIST,
