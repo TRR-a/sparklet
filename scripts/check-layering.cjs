@@ -78,6 +78,14 @@ function layerOf(rel, rules) {
   return null;
 }
 
+/** Human-readable name of the matched layer, for violation text [匹配层的语义名，用于可读报错] */
+function layerNameOf(rel, rules) {
+  for (const rule of rules.layers) {
+    if (new RegExp(rule.match).test(rel)) return rule.name ?? `L${rule.layer}`;
+  }
+  return null;
+}
+
 /** Parent directory of a relative path [相对路径的父目录] */
 function dirOf(rel) {
   const i = rel.lastIndexOf('/');
@@ -183,14 +191,31 @@ function evaluate(list) {
       out.push({ kind: 'cross-process', edge: e, detail: `${e.fromProcess} 引用 ${e.toProcess}` });
       continue;
     }
-    // 2. Upward references [向上引用]
-    if (e.fromLayer !== null && e.toLayer !== null && e.toLayer > e.fromLayer) {
-      out.push({ kind: 'upward', edge: e, detail: `L${e.fromLayer} 引用 L${e.toLayer}` });
-      continue;
+    // 2. Non-downward references across modules [跨模块非向下引用]
+    // One rule, one path: down. toLayer >= fromLayer covers both upward
+    // (no exemption) and same-layer (keeps the old lateral exemption).
+    // Upward is never exempt; same-layer is exempt for assembly points and
+    // the contract-exemption list, and otherwise means the callee must sink.
+    // [唯一合法方向是严格向下：向上永无豁免；平级时装配点与豁免清单放行，否则“被依赖方应下沉”]
+    if (
+      e.fromModule !== e.toModule &&
+      e.fromLayer !== null &&
+      e.toLayer !== null &&
+      e.toLayer >= e.fromLayer
+    ) {
+      const upward = e.toLayer > e.fromLayer;
+      const fromAssembly = assembly.some((re) => re.test(e.from));
+      if (upward || (!fromAssembly && !isExemptTarget(e.to, exempt))) {
+        const dir = upward ? '向上' : '平级';
+        const fromName = layerNameOf(e.from, rules) ?? `L${e.fromLayer}`;
+        const toName = layerNameOf(e.to, rules) ?? `L${e.toLayer}`;
+        out.push({ kind: 'upward', edge: e, detail: `${fromName} → ${toName}（${dir}）` });
+        continue;
+      }
     }
     // Assembly points may wire any lower module; their fan-out is their job [装配点可自由接线到更低层]
     if (assembly.some((re) => re.test(e.from))) continue;
-    // 3b. Intra-module upward: inside one module's tree, depend only downward;
+    // 3. Intra-module upward: inside one module's tree, depend only downward;
     // a child reaching back to its parent/ancestor dir is the same sin as upward.
     // [模块内向上：同一模块目录树内只许向下，子目录回引父/祖先目录与跨模块向上同罪]
     if (
@@ -199,16 +224,6 @@ function evaluate(list) {
       isAncestorDir(e.to, e.from)
     ) {
       out.push({ kind: 'intra-module-upward', edge: e, detail: `${e.fromModule} 内子目录回引父目录` });
-      continue;
-    }
-    // 3. Lateral private coupling: same layer, different module, no shared parent routing [同层跨模块私联]
-    if (
-      e.fromLayer !== null &&
-      e.fromLayer === e.toLayer &&
-      e.fromModule !== e.toModule &&
-      !isExemptTarget(e.to, exempt)
-    ) {
-      out.push({ kind: 'lateral', edge: e, detail: `${e.fromModule} 与 ${e.toModule} 同层直连` });
       continue;
     }
     // 4. Reaching inside a module without its contract file [绕过契约伸手进内部]
@@ -339,7 +354,7 @@ const fresh = violations.filter((v) => !baseline.has(keyOf(v)));
 const byKind = new Map();
 for (const v of fresh) byKind.set(v.kind, (byKind.get(v.kind) ?? 0) + 1);
 
-const order = { 'cross-process': 0, upward: 1, 'intra-module-upward': 2, 'runtime-in-types': 3, 'contract-fat': 4, 'no-contract': 5, lateral: 6, 'emitter-drift': 7 };
+const order = { 'cross-process': 0, upward: 1, 'intra-module-upward': 2, 'runtime-in-types': 3, 'contract-fat': 4, 'no-contract': 5, 'emitter-drift': 6 };
 fresh.sort((a, b) => (order[a.kind] ?? 9) - (order[b.kind] ?? 9));
 
 const lines = [
