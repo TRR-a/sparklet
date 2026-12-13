@@ -3,7 +3,7 @@
 import { ipcMain } from 'electron';
 import * as cacheManager from 'sparklet/main/updater/cache/cache-downstream.js';
 import { getConfigItem, setConfigItem } from 'sparklet/main/updater/config/config-downstream.js';
-import { DEFAULT_CACHE_SUCCESS_RETENTION_DAYS } from 'sparklet/main/updater/base/base-downstream.js';
+import { CACHE } from 'sparklet/main/updater/base/base-downstream.js';
 import { normalizeRetentionDays } from 'sparklet/main/ipc/update/cache/update-cache-retention-util.js';
 
 /** Register the retention-days IPC handlers [注册保留天数 IPC 处理器] */
@@ -19,7 +19,7 @@ export function registerUpdateCacheRetentionHandlers(): void {
     } catch (err) {
       const msg = err instanceof Error ? err.message : String(err);
       console.error('[Main] getRetentionDays failed:', msg);
-      return { success: false, days: DEFAULT_CACHE_SUCCESS_RETENTION_DAYS, error: msg };
+      return { success: false, days: CACHE.DEFAULT_CACHE_SUCCESS_RETENTION_DAYS, error: msg };
     }
   });
 

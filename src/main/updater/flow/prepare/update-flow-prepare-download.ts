@@ -3,7 +3,7 @@
 import * as path from 'path';
 import * as fs from 'fs-extra';
 import type { ManifestEntry } from 'sparklet/shared/types/updater/updater.js';
-import { MAX_RETRY_COUNT } from 'sparklet/main/updater/base/base-downstream.js';
+import { NETWORK } from 'sparklet/main/updater/base/base-downstream.js';
 import { releaseTempDir } from 'sparklet/main/updater/temp/temp-downstream.js';
 import { downloadWithRetry } from 'sparklet/main/updater/download/download-downstream.js';
 import { verifyPackageIntegrity } from 'sparklet/main/updater/install/install-downstream.js';
@@ -30,7 +30,7 @@ export async function runDownloadStep(
   const downloadResult = await downloadWithRetry(zipUrl!, zipPath, (percent) => {
     const progress = 10 + Math.round(percent * 0.5);
     onProgress && onProgress(`Downloading... ${percent}%`, progress);
-  }, MAX_RETRY_COUNT);
+  }, NETWORK.MAX_RETRY_COUNT);
   if (!downloadResult.success) {
     await releaseTempDir(tempDir, isManualDir);
     return {

@@ -1,6 +1,6 @@
 // Cache info: retention calculation [缓存信息 - 保留期计算]
 
-import { DEFAULT_CACHE_SUCCESS_RETENTION_DAYS, CACHE_UNUSED_RETENTION_DAYS } from 'sparklet/main/updater/base/base-downstream.js';
+import { CACHE } from 'sparklet/main/updater/base/base-downstream.js';
 import type { CacheEntry } from 'sparklet/shared/types/updater/updater.js';
 
 /** Retention display info [保留期展示信息] */
@@ -23,7 +23,7 @@ export function computeRetention(
 ): RetentionInfo {
   const okDays = Number.isFinite(successRetentionDays as number) && (successRetentionDays as number) > 0
     ? successRetentionDays as number
-    : DEFAULT_CACHE_SUCCESS_RETENTION_DAYS;
+    : CACHE.DEFAULT_CACHE_SUCCESS_RETENTION_DAYS;
 
   if (entry.successFirstLaunchAt) {
     const baseline = new Date(entry.successFirstLaunchAt).getTime();
@@ -38,10 +38,10 @@ export function computeRetention(
 
   const baseline = new Date(entry.downloadedAt).getTime();
   const elapsedMs = now - baseline;
-  const totalMs = CACHE_UNUSED_RETENTION_DAYS * DAY_MS;
+  const totalMs = CACHE.UNUSED_RETENTION_DAYS * DAY_MS;
   return {
-    retentionStrategy: `unused-${CACHE_UNUSED_RETENTION_DAYS}d`,
-    retentionDays: CACHE_UNUSED_RETENTION_DAYS,
+    retentionStrategy: `unused-${CACHE.UNUSED_RETENTION_DAYS}d`,
+    retentionDays: CACHE.UNUSED_RETENTION_DAYS,
     remainingDays: Math.max(0, (totalMs - elapsedMs) / DAY_MS)
   };
 }

@@ -1,7 +1,7 @@
 // Config store: read from disk [配置存储 - 从磁盘读取]
 
 import * as fs from 'fs-extra';
-import { DEFAULT_CONFIG } from 'sparklet/main/updater/base/base-downstream.js';
+import { CONFIG } from 'sparklet/main/updater/base/base-downstream.js';
 import type { UpdaterConfig } from 'sparklet/shared/types/updater/updater.js';
 import { getConfigFilePath } from 'sparklet/main/updater/config/config-paths.js';
 import { getCachedConfig, setCachedConfig } from 'sparklet/main/updater/config/config-state.js';
@@ -16,7 +16,7 @@ export async function readConfig(): Promise<UpdaterConfig> {
 
   const filePath = await getConfigFilePath();
   if (!filePath) {
-    setCachedConfig({ ...DEFAULT_CONFIG });
+    setCachedConfig({ ...CONFIG.DEFAULT_CONFIG });
     return getCachedConfig()!;
   }
 
@@ -24,18 +24,18 @@ export async function readConfig(): Promise<UpdaterConfig> {
     const exists = await fs.pathExists(filePath);
     if (!exists) {
       console.log('[ConfigManager] Config file not found, using defaults');
-      setCachedConfig({ ...DEFAULT_CONFIG });
+      setCachedConfig({ ...CONFIG.DEFAULT_CONFIG });
       return getCachedConfig()!;
     }
     const content = await fs.readFile(filePath, 'utf-8');
     const data = JSON.parse(content) as Partial<UpdaterConfig>;
-    setCachedConfig({ ...DEFAULT_CONFIG, ...data } as UpdaterConfig);
+    setCachedConfig({ ...CONFIG.DEFAULT_CONFIG, ...data } as UpdaterConfig);
     console.log('[ConfigManager] Config loaded:', getCachedConfig());
     return getCachedConfig()!;
   } catch (err) {
     const msg = err instanceof Error ? err.message : String(err);
     console.error('[ConfigManager] Read config failed:', msg);
-    setCachedConfig({ ...DEFAULT_CONFIG });
+    setCachedConfig({ ...CONFIG.DEFAULT_CONFIG });
     return getCachedConfig()!;
   }
 }

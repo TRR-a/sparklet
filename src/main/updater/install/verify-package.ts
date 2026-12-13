@@ -1,7 +1,7 @@
 // Verify: layer 2 - package SHA256 [校验 - 第二层：更新包 SHA256]
 
 import * as fs from 'fs-extra';
-import { computeSha256, getHashField } from 'sparklet/main/updater/base/base-downstream.js';
+import { HASH } from 'sparklet/main/updater/base/base-downstream.js';
 import type { ManifestEntry } from 'sparklet/shared/types/updater/updater.js';
 
 /**
@@ -9,7 +9,7 @@ import type { ManifestEntry } from 'sparklet/shared/types/updater/updater.js';
  * Uses entry.packageHash first, falls back to entry.hash [优先用 entry.packageHash，回退到 entry.hash]
  */
 export async function verifyPackageIntegrity(zipPath: string, entry: ManifestEntry): Promise<{ success: boolean; error: string | null; errorType?: string }> {
-  const expectedHash = getHashField(entry, 'packageHash');
+  const expectedHash = HASH.getHashField(entry, 'packageHash');
   console.log('[Verify] Layer 2: Computing SHA256 of downloaded package');
   try {
     if (!expectedHash) {
@@ -20,7 +20,7 @@ export async function verifyPackageIntegrity(zipPath: string, entry: ManifestEnt
     if (!exists) {
       return { success: false, error: 'Downloaded package file not found' };
     }
-    const actualHash = await computeSha256(zipPath);
+    const actualHash = await HASH.computeSha256(zipPath);
     console.log('[Verify] Actual package hash:', actualHash.slice(0, 16) + '...');
     console.log('[Verify] Expected package hash:', expectedHash.slice(0, 16) + '...');
     if (actualHash !== expectedHash) {

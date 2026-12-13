@@ -1,7 +1,7 @@
 // Integrity self-check: compare exe hash [完整性自检 - 比对 exe 哈希]
 
 import * as fs from 'fs-extra';
-import { computeSha256 } from 'sparklet/main/updater/base/base-downstream.js';
+import { HASH } from 'sparklet/main/updater/base/base-downstream.js';
 
 /** Exe hash comparison result [exe 哈希比对结果] */
 export interface ExeHashCompareResult {
@@ -22,7 +22,7 @@ export async function compareExeHash(expectedExeHash: string): Promise<ExeHashCo
       return { success: true, error: null };
     }
 
-    const actualHash = await computeSha256(currentExePath);
+    const actualHash = await HASH.computeSha256(currentExePath);
     if (actualHash !== expectedExeHash) {
       return {
         success: false,

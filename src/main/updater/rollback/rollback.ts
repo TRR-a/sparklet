@@ -6,7 +6,7 @@
 // cached-zip branch → rollback-cache-branch.ts.
 
 import * as cacheManager from 'sparklet/main/updater/cache/cache-downstream.js';
-import { computeSha256 } from 'sparklet/main/updater/base/base-downstream.js';
+import { HASH } from 'sparklet/main/updater/base/base-downstream.js';
 import { buildReleaseUrl } from 'sparklet/main/updater/rollback/rollback-release.js';
 import { removeCorruptedCache, promptOfficialDownload } from 'sparklet/main/updater/rollback/rollback-fallback.js';
 import { handleRollbackWithCache } from 'sparklet/main/updater/rollback/rollback-cache-branch.js';
@@ -29,7 +29,7 @@ export async function handleIntegrityRollback(
   const githubReleaseUrl = buildReleaseUrl(versionWithV);
 
   // Check cache first [先看缓存里有没有]
-  const verifyResult = await cacheManager.verifyCachedZip(versionWithV, computeSha256);
+  const verifyResult = await cacheManager.verifyCachedZip(versionWithV, HASH.computeSha256);
 
   if (verifyResult.ok && verifyResult.zipPath) {
     await handleRollbackWithCache(

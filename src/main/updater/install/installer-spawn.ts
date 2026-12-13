@@ -3,7 +3,7 @@
 import { spawn } from 'child_process';
 import * as fs from 'fs-extra';
 import * as path from 'path';
-import { getUpdaterScriptPath } from 'sparklet/main/updater/base/base-downstream.js';
+import { PATHS } from 'sparklet/main/updater/base/base-downstream.js';
 import type { InstallResult } from 'sparklet/shared/types/updater/updater.js';
 import { prepareUpdaterLogFile } from 'sparklet/main/updater/install/installer-log-file.js';
 
@@ -15,7 +15,7 @@ import { prepareUpdaterLogFile } from 'sparklet/main/updater/install/installer-l
  * @returns Install result [安装结果]
  */
 export async function runExternalUpdater(zipPath: string, tempDir: string, targetVersion: string): Promise<InstallResult> {
-  const updaterScript = getUpdaterScriptPath();
+  const updaterScript = PATHS.getUpdaterScriptPath();
   const exists = await fs.pathExists(updaterScript);
   if (!exists) {
     console.error('[Installer] Updater script not found:', updaterScript);

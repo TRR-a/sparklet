@@ -1,7 +1,7 @@
 // Cache info: latest version aggregation [缓存信息 - 最新版本聚合]
 
 import * as path from 'path';
-import { getUpdateCacheDir } from 'sparklet/main/updater/base/base-downstream.js';
+import { PATHS } from 'sparklet/main/updater/base/base-downstream.js';
 import type { CacheMeta, CacheInfo } from 'sparklet/shared/types/updater/updater.js';
 import { getFileSize, formatBytes } from 'sparklet/main/updater/cache/cache-size-format.js';
 import { computeRetention } from 'sparklet/main/updater/cache/cache-retention-info.js';
@@ -28,7 +28,7 @@ export async function getLatestCacheInfo(
   const latest = sorted[0];
   const entry = latest.entry;
 
-  const zipPath = path.join(getUpdateCacheDir(), entry.zipFilename);
+  const zipPath = path.join(PATHS.getUpdateCacheDir(), entry.zipFilename);
   const sizeBytes = await getFileSize(zipPath);
 
   const { retentionStrategy, retentionDays, remainingDays } =

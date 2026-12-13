@@ -2,7 +2,7 @@
 
 import * as fs from 'fs-extra';
 import * as path from 'path';
-import { getUpdateCacheDir } from 'sparklet/main/updater/base/base-downstream.js';
+import { PATHS } from 'sparklet/main/updater/base/base-downstream.js';
 import { readMeta } from 'sparklet/main/updater/cache/cache-meta.js';
 import type { VerifyCachedZipResult } from 'sparklet/shared/types/updater/updater.js';
 
@@ -19,7 +19,7 @@ export async function verifyCachedZip(
   if (!entry || !entry.zipFilename || !entry.packageHash) {
     return { ok: false, zipPath: null, reason: 'no-entry-or-hash' };
   }
-  const zipPath = path.join(getUpdateCacheDir(), entry.zipFilename);
+  const zipPath = path.join(PATHS.getUpdateCacheDir(), entry.zipFilename);
   const exists = await fs.pathExists(zipPath);
   if (!exists) {
     return { ok: false, zipPath, reason: 'zip-missing' };

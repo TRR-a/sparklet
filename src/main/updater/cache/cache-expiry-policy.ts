@@ -1,6 +1,6 @@
 // Cache expiry policy [缓存过期策略]
 
-import { CACHE_UNUSED_RETENTION_DAYS } from 'sparklet/main/updater/base/base-downstream.js';
+import { CACHE } from 'sparklet/main/updater/base/base-downstream.js';
 import type { CacheEntry } from 'sparklet/shared/types/updater/updater.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -14,7 +14,7 @@ export function isEntryExpired(entry: CacheEntry, now: number, okDays: number): 
     expireMs = okDays * DAY_MS;
   } else {
     baseline = new Date(entry.downloadedAt).getTime();
-    expireMs = CACHE_UNUSED_RETENTION_DAYS * DAY_MS;
+    expireMs = CACHE.UNUSED_RETENTION_DAYS * DAY_MS;
   }
   return now - baseline > expireMs;
 }

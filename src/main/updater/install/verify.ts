@@ -4,6 +4,6 @@
 //
 // Split out [已拆分]：layer 1 → verify-manifest-release.ts, layer 2 → verify-package.ts.
 
-export { normalizeVersion, computeSha256, getHashField } from 'sparklet/main/updater/base/base-downstream.js';
+export { HASH } from 'sparklet/main/updater/base/base-downstream.js';
 export { verifyReleaseManifest } from 'sparklet/main/updater/install/verify-manifest-release.js';
 export { verifyPackageIntegrity } from 'sparklet/main/updater/install/verify-package.js';

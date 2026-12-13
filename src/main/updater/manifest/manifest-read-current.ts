@@ -2,7 +2,7 @@
 
 import * as fs from 'fs-extra';
 import * as path from 'path';
-import { getAppRoot } from 'sparklet/main/updater/base/base-downstream.js';
+import { PATHS } from 'sparklet/main/updater/base/base-downstream.js';
 import type { ManifestEntry } from 'sparklet/shared/types/updater/updater.js';
 
 /**
@@ -10,7 +10,7 @@ import type { ManifestEntry } from 'sparklet/shared/types/updater/updater.js';
  * @returns Full object, or null if file missing/parse failed [完整对象，或 null (文件不存在/解析失败)]
  */
 export async function readCurrentManifest(): Promise<ManifestEntry | null> {
-  const manifestPath = path.join(getAppRoot(), 'manifest.current.json');
+  const manifestPath = path.join(PATHS.getAppRoot(), 'manifest.current.json');
   try {
     const exists = await fs.pathExists(manifestPath);
     if (!exists) {

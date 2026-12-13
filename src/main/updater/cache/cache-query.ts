@@ -2,7 +2,7 @@
 
 import * as fs from 'fs-extra';
 import * as path from 'path';
-import { getUpdateCacheDir } from 'sparklet/main/updater/base/base-downstream.js';
+import { PATHS } from 'sparklet/main/updater/base/base-downstream.js';
 import { readMeta } from 'sparklet/main/updater/cache/cache-meta.js';
 
 /**
@@ -13,7 +13,7 @@ export async function getCachedZipPath(version: string): Promise<string | null> 
   const meta = await readMeta();
   const entry = meta.versions[version];
   if (!entry || !entry.zipFilename) return null;
-  const zipPath = path.join(getUpdateCacheDir(), entry.zipFilename);
+  const zipPath = path.join(PATHS.getUpdateCacheDir(), entry.zipFilename);
   const exists = await fs.pathExists(zipPath);
   if (!exists) return null;
   return zipPath;

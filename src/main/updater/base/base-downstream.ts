@@ -7,18 +7,22 @@
 // types. Everything here may be imported by any updater sub-domain.
 // [base 模块承载更新域零领域依赖的底座：常量、可变共享状态、路径解析、
 //  哈希/版本工具、待装更新类型。此处的符号可被更新域任意子域引用]
+//
+// Cross-module consumers get grouped namespaces, not 35 flat symbols — the
+// contract is a small, stable API surface. [跨模块消费方拿的是分组命名空间，
+//  不是 35 个平铺符号：契约要小、稳、纯净]
 
 // ---------- GitHub source [GitHub 来源] ----------
-export { GITHUB_OWNER, GITHUB_REPO, GITHUB_API_URL } from 'sparklet/main/updater/base/constants-github.js';
+import { GITHUB_OWNER, GITHUB_REPO, GITHUB_API_URL } from 'sparklet/main/updater/base/constants-github.js';
 
 // ---------- Directory names [目录名] ----------
-export { TEMP_DIR_NAMES, CONFIG_DIR_NAMES, UPDATE_CACHE_DIRNAME } from 'sparklet/main/updater/base/constants-dirs.js';
+import { TEMP_DIR_NAMES, CONFIG_DIR_NAMES, UPDATE_CACHE_DIRNAME } from 'sparklet/main/updater/base/constants-dirs.js';
 
 // ---------- Default config & intervals [默认配置与检查间隔] ----------
-export { DEFAULT_CONFIG, INTERVAL_OPTIONS } from 'sparklet/main/updater/base/constants-default-config.js';
+import { DEFAULT_CONFIG, INTERVAL_OPTIONS } from 'sparklet/main/updater/base/constants-default-config.js';
 
 // ---------- Network & package naming [网络与包命名] ----------
-export {
+import {
   MAX_RETRY_COUNT,
   RETRY_DELAY_MS,
   DOWNLOAD_TIMEOUT_MS,
@@ -28,7 +32,7 @@ export {
 } from 'sparklet/main/updater/base/constants-network.js';
 
 // ---------- Cache retention [缓存保留策略] ----------
-export {
+import {
   DEFAULT_CACHE_SUCCESS_RETENTION_DAYS,
   CACHE_RETENTION_MIN_DAYS,
   CACHE_RETENTION_MAX_DAYS,
@@ -38,7 +42,7 @@ export {
 } from 'sparklet/main/updater/base/constants-cache-retention.js';
 
 // ---------- Integrity rules [完整性校验规则] ----------
-export {
+import {
   INTEGRITY_FILENAME_BLACKLIST,
   INTEGRITY_EXTENSION_BLACKLIST,
   isExcludedFromIntegrity,
@@ -46,10 +50,10 @@ export {
 } from 'sparklet/main/updater/base/integrity-rules.js';
 
 // ---------- Mutable shared state [可变共享状态] ----------
-export { updaterStateInternal } from 'sparklet/main/updater/base/update-state.js';
+import { updaterStateInternal } from 'sparklet/main/updater/base/update-state.js';
 
 // ---------- Path resolution [路径解析] ----------
-export {
+import {
   getAppRoot,
   getInstallRoot,
   getUserDataPath,
@@ -60,7 +64,53 @@ export {
 } from 'sparklet/main/updater/base/updater-paths.js';
 
 // ---------- Hash & version helpers [哈希与版本工具] ----------
-export { normalizeVersion, computeSha256, getHashField } from 'sparklet/main/updater/base/hash-utils.js';
+import { normalizeVersion, computeSha256, getHashField } from 'sparklet/main/updater/base/hash-utils.js';
 
 // ---------- Pending update types [待装更新类型] ----------
-export type { PendingUpdateInfo, RollbackContext } from 'sparklet/main/updater/base/updater-pending-types.js';
+import type { PendingUpdateInfo, RollbackContext } from 'sparklet/main/updater/base/updater-pending-types.js';
+
+export const GITHUB = { OWNER: GITHUB_OWNER, REPO: GITHUB_REPO, API_URL: GITHUB_API_URL } as const;
+
+export const DIRS = { TEMP_DIR_NAMES, CONFIG_DIR_NAMES, UPDATE_CACHE_DIRNAME } as const;
+
+export const CONFIG = { DEFAULT_CONFIG, INTERVAL_OPTIONS } as const;
+
+export const NETWORK = {
+  MAX_RETRY_COUNT,
+  RETRY_DELAY_MS,
+  DOWNLOAD_TIMEOUT_MS,
+  REQUEST_TIMEOUT_MS,
+  PACKAGE_NAME_PATTERN,
+  DISABLE_UPDATE_FLAGS
+} as const;
+
+export const CACHE = {
+  DEFAULT_CACHE_SUCCESS_RETENTION_DAYS,
+  RETENTION_MIN_DAYS: CACHE_RETENTION_MIN_DAYS,
+  RETENTION_MAX_DAYS: CACHE_RETENTION_MAX_DAYS,
+  UNUSED_RETENTION_DAYS: CACHE_UNUSED_RETENTION_DAYS,
+  MAX_VERSIONS: CACHE_MAX_VERSIONS,
+  SUCCESS_MARK_DELAY_MS: CACHE_SUCCESS_MARK_DELAY_MS
+} as const;
+
+export const INTEGRITY = {
+  FILENAME_BLACKLIST: INTEGRITY_FILENAME_BLACKLIST,
+  EXTENSION_BLACKLIST: INTEGRITY_EXTENSION_BLACKLIST,
+  BLACKLIST_FILENAMES: INTEGRITY_BLACKLIST_FILENAMES,
+  isExcludedFromIntegrity
+} as const;
+
+export const PATHS = {
+  getAppRoot,
+  getInstallRoot,
+  getUserDataPath,
+  getTempPath,
+  getUpdaterScriptPath,
+  getUpdateCacheDir,
+  getUpdateCacheMetaPath
+} as const;
+
+export const HASH = { normalizeVersion, computeSha256, getHashField } as const;
+
+export { updaterStateInternal };
+export type { PendingUpdateInfo, RollbackContext };

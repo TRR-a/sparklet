@@ -5,7 +5,7 @@
 // expected hash source → integrity-files-hash-source.ts,
 // scan/compare → integrity-files-compare.ts.
 
-import { getInstallRoot } from 'sparklet/main/updater/base/base-downstream.js';
+import { PATHS } from 'sparklet/main/updater/base/base-downstream.js';
 import { shouldSkipInstalledFilesCheck } from 'sparklet/main/updater/integrity/integrity-files-gate.js';
 import { resolveExpectedFilesHash } from 'sparklet/main/updater/integrity/integrity-files-hash-source.js';
 import { compareInstalledFiles } from 'sparklet/main/updater/integrity/integrity-files-compare.js';
@@ -27,7 +27,7 @@ type VerifyProgressCallback = (msg: string, percent: number) => void;
  */
 export async function verifyInstalledFiles(currentVersion: string, onProgress: VerifyProgressCallback | null = null): Promise<InstalledFilesResult> {
   // Use install root (exe directory) as scan root, consistent with packaging side --files win-unpacked/ scope [用安装根目录 (exe 所在目录) 做扫描根，和打包端 --files win-unpacked/ 范围一致]
-  const appRoot = getInstallRoot();
+  const appRoot = PATHS.getInstallRoot();
 
   if (await shouldSkipInstalledFilesCheck()) {
     return { success: true, errors: [] };

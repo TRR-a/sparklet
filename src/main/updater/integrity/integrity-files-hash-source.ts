@@ -1,7 +1,7 @@
 // Installed files verify: expected hash source [已安装文件校验 - 期望哈希来源]
 
 import { fetchReleasesManifest, readCurrentManifest } from 'sparklet/main/updater/manifest/manifest-downstream.js';
-import { getHashField, normalizeVersion } from 'sparklet/main/updater/base/base-downstream.js';
+import { HASH } from 'sparklet/main/updater/base/base-downstream.js';
 
 /** Expected files hash and where it came from [期望的文件哈希及其来源] */
 export interface ExpectedFilesHash {
@@ -22,9 +22,9 @@ export async function resolveExpectedFilesHash(currentVersion: string): Promise<
     const releases = await fetchReleasesManifest(manifestUrl);
     if (releases && Array.isArray(releases)) {
       const targetEntry = releases.find(item =>
-        normalizeVersion(item.version) === normalizeVersion(currentVersion)
+        HASH.normalizeVersion(item.version) === HASH.normalizeVersion(currentVersion)
       );
-      const fHash = getHashField(targetEntry, 'filesHash');
+      const fHash = HASH.getHashField(targetEntry, 'filesHash');
       if (fHash) {
         expectedFilesHash = fHash;
         hashSource = 'cloud';
@@ -39,7 +39,7 @@ export async function resolveExpectedFilesHash(currentVersion: string): Promise<
   if (!expectedFilesHash) {
     try {
       const localManifest = await readCurrentManifest();
-      const fHash = getHashField(localManifest, 'filesHash');
+      const fHash = HASH.getHashField(localManifest, 'filesHash');
       if (fHash) {
         expectedFilesHash = fHash;
         hashSource = 'local';

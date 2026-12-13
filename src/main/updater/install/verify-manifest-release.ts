@@ -1,7 +1,7 @@
 // Verify: layer 1 - release manifest entry [校验 - 第一层：release 清单条目]
 
 import { fetchReleasesManifest } from 'sparklet/main/updater/manifest/manifest-downstream.js';
-import { normalizeVersion } from 'sparklet/main/updater/base/base-downstream.js';
+import { HASH } from 'sparklet/main/updater/base/base-downstream.js';
 import type { VerifyResult } from 'sparklet/shared/types/updater/updater.js';
 
 /**
@@ -14,7 +14,7 @@ export async function verifyReleaseManifest(manifestUrl: string, targetVersion: 
     return { success: false, error: 'Unable to fetch manifest.releases.json', entry: null };
   }
   const targetEntry = releases.find(item =>
-    normalizeVersion(item.version) === normalizeVersion(targetVersion)
+    HASH.normalizeVersion(item.version) === HASH.normalizeVersion(targetVersion)
   );
   if (!targetEntry) {
     return {

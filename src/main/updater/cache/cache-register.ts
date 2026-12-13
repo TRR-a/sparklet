@@ -3,8 +3,8 @@
 
 import * as fs from 'fs-extra';
 import * as path from 'path';
-import { getUpdateCacheDir } from 'sparklet/main/updater/base/base-downstream.js';
-import { PACKAGE_NAME_PATTERN } from 'sparklet/main/updater/base/base-downstream.js';
+import { PATHS } from 'sparklet/main/updater/base/base-downstream.js';
+import { NETWORK } from 'sparklet/main/updater/base/base-downstream.js';
 import { ensureCacheReady, readMeta, writeMeta } from 'sparklet/main/updater/cache/cache-meta.js';
 import { pruneCacheVersions } from 'sparklet/main/updater/cache/cache-register-prune.js';
 import type { CacheEntry } from 'sparklet/shared/types/updater/updater.js';
@@ -17,10 +17,10 @@ import type { CacheEntry } from 'sparklet/shared/types/updater/updater.js';
  */
 export async function registerCachedZip(srcZipPath: string, version: string, packageHash: string | null): Promise<string> {
   await ensureCacheReady();
-  const cacheDir = getUpdateCacheDir();
+  const cacheDir = PATHS.getUpdateCacheDir();
 
   const srcFilename = path.basename(srcZipPath);
-  if (!PACKAGE_NAME_PATTERN.test(srcFilename)) {
+  if (!NETWORK.PACKAGE_NAME_PATTERN.test(srcFilename)) {
     throw new Error(`Invalid zip filename, not matching package pattern: ${srcFilename}`);
   }
 

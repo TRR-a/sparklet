@@ -3,11 +3,11 @@
 import * as crypto from 'crypto';
 import * as fs from 'fs-extra';
 import * as path from 'path';
-import { isExcludedFromIntegrity } from 'sparklet/main/updater/base/base-downstream.js';
+import { INTEGRITY } from 'sparklet/main/updater/base/base-downstream.js';
 
 /**
  * Recursively collect all files in a directory (excluding exact filename blacklist + extension blacklist) [递归收集目录下所有文件 (排除精确文件名黑名单 + 扩展名黑名单)]
- * Both generation side and runtime use isExcludedFromIntegrity for filtering, ensuring consistent rules [生成端和运行端统一用 isExcludedFromIntegrity 过滤，保证规则一致]
+ * Both generation side and runtime use INTEGRITY.isExcludedFromIntegrity for filtering, ensuring consistent rules [生成端和运行端统一用 INTEGRITY.isExcludedFromIntegrity 过滤，保证规则一致]
  */
 export async function collectAllFiles(dir: string, fileList: string[]): Promise<void> {
   const items = await fs.readdir(dir);
@@ -18,7 +18,7 @@ export async function collectAllFiles(dir: string, fileList: string[]): Promise<
       await collectAllFiles(fullPath, fileList);
     } else {
       // Dual filter by exact filename + extension (.log/.dmp/.tmp etc. excluded from hash) [精确文件名 + 扩展名双重过滤 (.log/.dmp/.tmp 等临时/崩溃文件一律不参与 hash)]
-      if (isExcludedFromIntegrity(item)) {
+      if (INTEGRITY.isExcludedFromIntegrity(item)) {
         continue;
       }
       fileList.push(fullPath);

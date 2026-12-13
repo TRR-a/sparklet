@@ -1,6 +1,6 @@
 // Config store: item-level accessors [配置存储 - 项级访问器]
 
-import { DEFAULT_CONFIG } from 'sparklet/main/updater/base/base-downstream.js';
+import { CONFIG } from 'sparklet/main/updater/base/base-downstream.js';
 import type { UpdaterConfig } from 'sparklet/shared/types/updater/updater.js';
 import { readConfig } from 'sparklet/main/updater/config/config-read.js';
 import { writeConfig, type ConfigWriteResult } from 'sparklet/main/updater/config/config-write.js';
@@ -27,7 +27,7 @@ export async function setConfigItem(key: keyof UpdaterConfig, value: unknown): P
  */
 export async function getCheckInterval(): Promise<number> {
   const config = await readConfig();
-  return config.checkInterval || DEFAULT_CONFIG.checkInterval;
+  return config.checkInterval || CONFIG.DEFAULT_CONFIG.checkInterval;
 }
 
 /**
@@ -35,5 +35,5 @@ export async function getCheckInterval(): Promise<number> {
  */
 export async function getUpdateBehavior(): Promise<UpdaterConfig['updateBehavior']> {
   const config = await readConfig();
-  return config.updateBehavior || DEFAULT_CONFIG.updateBehavior;
+  return config.updateBehavior || CONFIG.DEFAULT_CONFIG.updateBehavior;
 }

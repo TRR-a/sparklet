@@ -4,7 +4,7 @@
 // exe hash comparison → self-check-hash.ts.
 
 import { app } from 'electron';
-import { getHashField } from 'sparklet/main/updater/base/base-downstream.js';
+import { HASH } from 'sparklet/main/updater/base/base-downstream.js';
 import { loadCurrentManifestForSelfCheck } from 'sparklet/main/updater/integrity/self-check-manifest.js';
 import { compareExeHash } from 'sparklet/main/updater/integrity/self-check-hash.js';
 
@@ -34,7 +34,7 @@ export async function selfCheckIntegrity(): Promise<IntegrityResult> {
     return { success: true, error: null };
   }
 
-  const expectedExeHash = getHashField(currentManifest, 'exeHash');
+  const expectedExeHash = HASH.getHashField(currentManifest, 'exeHash');
   if (!expectedExeHash) {
     console.warn('[Verify] manifest.current.json missing exeHash/hash field, skipping self-check');
     return { success: true, error: null };

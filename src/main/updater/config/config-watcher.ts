@@ -3,7 +3,7 @@
 // Split out [已拆分]：external change handling → config-watcher-change.ts.
 
 import * as fs from 'fs-extra';
-import { DEFAULT_CONFIG } from 'sparklet/main/updater/base/base-downstream.js';
+import { CONFIG } from 'sparklet/main/updater/base/base-downstream.js';
 import { getConfigFilePath } from 'sparklet/main/updater/config/config-paths.js';
 import { handleExternalConfigChange } from 'sparklet/main/updater/config/config-watcher-change.js';
 
@@ -28,7 +28,7 @@ export async function startConfigWatcher(): Promise<void> {
   try {
     const exists = await fs.pathExists(filePath);
     if (!exists) {
-      await fs.writeFile(filePath, JSON.stringify(DEFAULT_CONFIG, null, 2), 'utf8');
+      await fs.writeFile(filePath, JSON.stringify(CONFIG.DEFAULT_CONFIG, null, 2), 'utf8');
     }
 
     configWatcher = fs.watch(filePath, (eventType: string) => {

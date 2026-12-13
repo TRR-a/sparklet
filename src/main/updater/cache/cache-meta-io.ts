@@ -1,19 +1,16 @@
 // Cache meta: directory readiness + read/write [缓存元数据 - 目录就绪与读写]
 
 import * as fs from 'fs-extra';
-import {
-  getUpdateCacheDir,
-  getUpdateCacheMetaPath,
-} from 'sparklet/main/updater/base/base-downstream.js';
+import { PATHS } from 'sparklet/main/updater/base/base-downstream.js';
 import type { CacheMeta } from 'sparklet/shared/types/updater/updater.js';
 
 /**
  * Ensure cache directory and meta file exist [确保缓存目录和 meta 文件存在]
  */
 export async function ensureCacheReady(): Promise<void> {
-  const cacheDir = getUpdateCacheDir();
+  const cacheDir = PATHS.getUpdateCacheDir();
   await fs.ensureDir(cacheDir);
-  const metaPath = getUpdateCacheMetaPath();
+  const metaPath = PATHS.getUpdateCacheMetaPath();
   if (!(await fs.pathExists(metaPath))) {
     await fs.writeFile(metaPath, JSON.stringify({ versions: {} }, null, 2), 'utf8');
   }
@@ -24,7 +21,7 @@ export async function ensureCacheReady(): Promise<void> {
  */
 export async function readMeta(): Promise<CacheMeta> {
   await ensureCacheReady();
-  const metaPath = getUpdateCacheMetaPath();
+  const metaPath = PATHS.getUpdateCacheMetaPath();
   try {
     const data = await fs.readJson(metaPath) as CacheMeta;
     if (!data || typeof data !== 'object' || !data.versions) {
@@ -45,6 +42,6 @@ export async function readMeta(): Promise<CacheMeta> {
  */
 export async function writeMeta(meta: CacheMeta): Promise<void> {
   await ensureCacheReady();
-  const metaPath = getUpdateCacheMetaPath();
+  const metaPath = PATHS.getUpdateCacheMetaPath();
   await fs.writeFile(metaPath, JSON.stringify(meta, null, 2), 'utf8');
 }

@@ -2,7 +2,7 @@
 
 import * as fs from 'fs-extra';
 import * as path from 'path';
-import { getAppRoot } from 'sparklet/main/updater/base/base-downstream.js';
+import { PATHS } from 'sparklet/main/updater/base/base-downstream.js';
 import type { ManifestEntry } from 'sparklet/shared/types/updater/updater.js';
 
 /**
@@ -11,7 +11,7 @@ import type { ManifestEntry } from 'sparklet/shared/types/updater/updater.js';
  */
 export async function loadCurrentManifestForSelfCheck(): Promise<ManifestEntry | null> {
   const exeDir = path.dirname(process.execPath);
-  const appRoot = getAppRoot();
+  const appRoot = PATHS.getAppRoot();
   // Prefer reading from exe directory (user install dir), then from appRoot (where installer writes) [优先读 exe 目录 (用户安装目录)，其次读 appRoot (installer 写入的位置)]
   const candidatePaths = [
     path.join(exeDir, 'manifest.current.json'),

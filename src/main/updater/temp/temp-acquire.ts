@@ -3,7 +3,7 @@
 // Split out [已拆分]：candidate probing → temp-acquire-candidates.ts,
 // user fallback → temp-acquire-fallback.ts.
 
-import { getTempPath } from 'sparklet/main/updater/base/base-downstream.js';
+import { PATHS } from 'sparklet/main/updater/base/base-downstream.js';
 import type { TempDirResult } from 'sparklet/shared/types/updater/updater.js';
 import type { TempDirDialogs } from 'sparklet/main/updater/temp/temp-dialogs.js';
 import { tryTempCandidates } from 'sparklet/main/updater/temp/temp-acquire-candidates.js';
@@ -16,7 +16,7 @@ import { askTempFallback } from 'sparklet/main/updater/temp/temp-acquire-fallbac
  * @returns Temp directory acquire result [临时目录获取结果]
  */
 export async function acquireTempDir(dialogs?: TempDirDialogs): Promise<TempDirResult> {
-  const found = await tryTempCandidates(getTempPath());
+  const found = await tryTempCandidates(PATHS.getTempPath());
   if (found) return found;
 
   console.error('[TempManager] All candidate directories unavailable');
