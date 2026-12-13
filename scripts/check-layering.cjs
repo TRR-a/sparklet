@@ -280,6 +280,22 @@ function evaluate(list) {
           detail: `${runtime} 个 runtime export 超过上限 ${CONTRACT_RUNTIME_CAP}`,
         });
       }
+      // Downstream contracts are declarations, not implementations. A real
+      // function body / class / arrow function / default export means the
+      // logic leaked into the API surface and must sink into an impl file.
+      // Upstream is exempt: it is the emitter itself.
+      // [downstream 契约只许声明，不许实现：函数体/类/箭头函数/default 导出都算实现，
+      //  必须下沉到内部实现文件；upstream 是 emitter 本体，属唯一特例]
+      if (
+        /-downstream\.tsx?$/.test(base) &&
+        (/export\s+(?:async\s+)?function\b/.test(code) ||
+          /export\s+(?:abstract\s+)?class\b/.test(code) ||
+          /export\s+(?:const|let|var)\s+[\w$]+\s*=\s*(?:async\s*)?\(/.test(code) ||
+          /export\s+(?:const|let|var)\s+[\w$]+\s*=\s*function\b/.test(code) ||
+          /export\s+default\b/.test(code))
+      ) {
+        out.push({ kind: 'contract-implementation', file: rel, detail: 'downstream 契约禁实现，只许 re-export / type / getter 门面' });
+      }
     }
   }
 
@@ -354,7 +370,7 @@ const fresh = violations.filter((v) => !baseline.has(keyOf(v)));
 const byKind = new Map();
 for (const v of fresh) byKind.set(v.kind, (byKind.get(v.kind) ?? 0) + 1);
 
-const order = { 'cross-process': 0, upward: 1, 'intra-module-upward': 2, 'runtime-in-types': 3, 'contract-fat': 4, 'no-contract': 5, 'emitter-drift': 6 };
+const order = { 'cross-process': 0, upward: 1, 'intra-module-upward': 2, 'runtime-in-types': 3, 'contract-fat': 4, 'contract-implementation': 5, 'no-contract': 6, 'emitter-drift': 7 };
 fresh.sort((a, b) => (order[a.kind] ?? 9) - (order[b.kind] ?? 9));
 
 const lines = [
