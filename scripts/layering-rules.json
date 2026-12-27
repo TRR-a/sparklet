@@ -6,12 +6,8 @@
     { "match": "^renderer/shared/api/", "layer": 2, "name": "service", "note": "渲染侧能力网关" },
     { "match": "^renderer/app/api/", "layer": 2, "name": "service", "note": "页面侧能力网关" },
     { "match": "^renderer/shared/i18n/", "layer": 3, "name": "capability", "note": "公共语言资源" },
-    { "match": "^renderer/shared/highlight/", "layer": 3, "name": "capability", "note": "代码高亮" },
     { "match": "^renderer/shared/ui/", "layer": 4, "name": "orchestration", "note": "公共 UI 原语（依赖 i18n）" },
-    { "match": "^renderer/shared/markdown/", "layer": 5, "name": "domain", "note": "Markdown 渲染（消费 highlight 与 ui/dom）" },
-    { "match": "^renderer/shared/storage/", "layer": 4, "name": "orchestration", "note": "渲染侧存储封装" },
     { "match": "^renderer/shared/", "layer": 5, "name": "domain", "note": "渲染侧业务模块" },
-    { "match": "^renderer/app/project/", "layer": 6, "name": "window", "note": "项目窗口（被 popup 消费）" },
     { "match": "^renderer/welcome/", "layer": 6, "name": "window", "note": "欢迎窗口" },
     { "match": "^renderer/app/", "layer": 7, "name": "assembly", "note": "主界面窗口" },
 

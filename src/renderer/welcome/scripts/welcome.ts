@@ -5,14 +5,12 @@
 // (Main、设置、关于)]
 //
 // Pieces split out [已拆分]：i18n → welcome-i18n.ts, theme → welcome-theme.ts,
-// window controls → welcome-window-controls.ts, monitor → welcome-monitor.ts,
-// log card → welcome-log-card.ts, clock → welcome-clock.ts,
+// window controls → welcome-window-controls.ts,
 // exit dialog → welcome-exit-dialog.ts, more menu → welcome-more-menu.ts,
 // tabs → welcome-tabs.ts, bootstrap steps → welcome-init-*.ts
 
 import { logApi, installGlobalErrorHooks } from 'sparklet/renderer/shared/api/api-downstream.js';
 import { initLanguage } from 'sparklet/renderer/welcome/init/scripts/welcome-init-language.js';
-import { initClockFormat } from 'sparklet/renderer/welcome/init/scripts/welcome-init-clock.js';
 import { bindBodyStateEvents } from 'sparklet/renderer/welcome/init/scripts/welcome-init-body-events.js';
 import { bindWelcomeChrome } from 'sparklet/renderer/welcome/init/scripts/welcome-init-chrome.js';
 import { applyFirstLaunchGreeting } from 'sparklet/renderer/welcome/init/scripts/welcome-init-greeting.js';
@@ -25,7 +23,6 @@ async function init(): Promise<void> {
 
   await initLanguage();
   await bindWelcomeChrome();
-  await initClockFormat();
   bindBodyStateEvents();
   logApi.info('hub.welcome', 'Renderer ready');
 

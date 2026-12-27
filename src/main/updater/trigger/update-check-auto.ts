@@ -1,6 +1,5 @@
 // Update check: automatic timer trigger [更新检查 - 定时器自动触发]
 
-import { app } from 'electron';
 import { getUpdateBehavior } from 'sparklet/main/updater/config/config-downstream.js';
 import { updaterStateInternal } from 'sparklet/main/updater/base/base-downstream.js';
 import { performUpdate } from 'sparklet/main/updater/flow/flow-downstream.js';
@@ -9,11 +8,6 @@ import { performUpdate } from 'sparklet/main/updater/flow/flow-downstream.js';
  * Auto check for updates (triggered by timer) [自动检查更新 (由定时器触发)]
  */
 export async function autoCheckUpdate(): Promise<void> {
-  if (!app.isPackaged) {
-    console.log('[Updater] Development environment, auto-update disabled');
-    return;
-  }
-
   if (updaterStateInternal.isChecking || updaterStateInternal.isUpdating) return;
   if (updaterStateInternal.updateDisabled) return;
 

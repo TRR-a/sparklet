@@ -4,17 +4,12 @@ import { t } from 'sparklet/renderer/shared/i18n/i18n-downstream.js';
 import { showToast } from 'sparklet/renderer/shared/ui/ui-downstream.js';
 import type { UpdaterConfig } from 'sparklet/shared/types/updater/updater.js';
 import { updaterApi } from 'sparklet/renderer/shared/api/api-downstream.js';
-import { getIsDevEnvironment, getUpdaterConfig, setUpdaterConfig } from 'sparklet/renderer/app/settings/updater/scripts/updater-config-state.js';
+import { getUpdaterConfig, setUpdaterConfig } from 'sparklet/renderer/app/settings/updater/scripts/updater-config-state.js';
 
 /**
  * Save updater config to main process [保存更新配置到主进程]
  */
 export async function saveUpdaterConfig(): Promise<void> {
-  if (getIsDevEnvironment()) {
-    showToast(t('settings.devLock.configLocked'), 'warning', 3000);
-    return;
-  }
-
   const behaviorSelect = document.getElementById('updateBehaviorSelect') as HTMLSelectElement | null;
   const intervalSelect = document.getElementById('updateIntervalSelect') as HTMLSelectElement | null;
   const integrityCheckbox = document.getElementById('integrityCheckToggle') as HTMLInputElement | null;

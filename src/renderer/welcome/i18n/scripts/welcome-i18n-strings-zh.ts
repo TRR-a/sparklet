@@ -2,16 +2,6 @@
 
 export const STRINGS_ZH_CN: Record<string, string> = {
   'kernel.title': 'Sparklet 中枢',
-  'kernel.monitor': '系统监控',
-  'kernel.memory': '内存',
-  'kernel.gpu': 'GPU',
-  'kernel.na': '暂无',
-  'kernel.gpuNonNvidia': '非NVIDIA显卡暂时因系统对应非NVIDIA显卡无法提供GPU占用数据',
-  'kernel.gpuNonNvidiaTip': '实时 GPU 占用仅支持经 nvidia-smi 读取的 NVIDIA 显卡',
-  'kernel.logs': '日志',
-  'kernel.logsErrors': '错误',
-  'kernel.logsWarns': '警告',
-  'kernel.logsOpen': '打开日志文件夹',
   'kernel.settings': '设置',
   'kernel.settingsTheme': '主题',
   'kernel.themeLight': '浅色',
