@@ -2,26 +2,26 @@
 
 ## English
 
-## ✨ Features
+## Features
 
-- **📝 Quick Note Creation** - One-click note creation with full support for title and content editing
-- **🎨 Color Tagging** - Add color labels to notes for easy categorization and management
-- **🗑️ Recycle Bin** - Secure note deletion with restore and permanent delete options
-- **🌙 Theme Switching** - Full support for light and dark theme modes, synchronized across all windows
-- **🌍 Multi-language Support** - Built-in support for 9 languages (Chinese, English, Spanish, French, German, Portuguese, Russian, Japanese, Korean)
-- **⚙️ Settings Management** - Personalized preferences, including language, theme, update behavior, check frequency, integrity check switch
-- **🪟 Window Controls** - Native-style traffic light window buttons with fully customizable window control logic
-- **💾 Local Storage** - Secure data persistence powered by Electron Store. Notes / global config / system config stored independently. All data is saved offline locally with no server upload.
-- **🔄 Auto Update System** - Full GitHub Releases integration: version check → **full ZIP package download** with progress callbacks → SHA256 integrity verification → external updater (asar-safe, applies after main process quits) → automatic restart
-- **📦 Update Package Cache** - Downloaded update ZIPs are persisted in `userData/update_cache/`. Supports rollback from cached ZIP when integrity check fails. Retention policy: successfully launched versions kept for N days (user-configurable 7~30); unused versions kept for 30 days; max 2 versions cached.
-- **🛡️ Startup Integrity Check** - SHA256-based multi-layer verification on every launch: executable hash (`exeHash`) + installed files combined hash (`filesHash`). Cloud manifest fallback when local manifest is missing. Failed checks trigger rollback dialog.
-- **📂 Independent Config System** - Three candidate config folders + `fs.watch` real-time monitoring (handles both `change` and `rename` events) + config change broadcast across all windows. Debounced to prevent duplicate broadcasts. Self-write detection avoids redundant notifications.
-- **🔗 Official URL Copy** - One-click copy of the project GitHub URL from the settings panel, with a hint about using an accelerator for GitHub access in mainland China.
-- **🍞 Toast Notification System** - Toast feedback supported on both the main window and the settings panel.
-- **🧑‍💻 Dev Environment Detection** - Automatically disables the update system, locks the UI update section, and shows a 10-second Toast reminder when running from source.
-- **🌐 Open Official Site Button** - One-click access to the GitHub project page from the settings panel.
+- **Quick Note Creation** - One-click note creation with full support for title and content editing
+- **Color Tagging** - Add color labels to notes for easy categorization and management
+- **Recycle Bin** - Secure note deletion with restore and permanent delete options
+- **Theme Switching** - Full support for light and dark theme modes, synchronized across all windows
+- **Multi-language Support** - Built-in support for 9 languages (Chinese, English, Spanish, French, German, Portuguese, Russian, Japanese, Korean)
+- **Settings Management** - Personalized preferences, including language, theme, update behavior, check frequency, integrity check switch
+- **Window Controls** - Native-style traffic light window buttons with fully customizable window control logic
+- **Local Storage** - Secure data persistence powered by Electron Store. Notes / global config / system config stored independently. All data is saved offline locally with no server upload.
+- **Auto Update System** - Full GitHub Releases integration: version check → **full ZIP package download** with progress callbacks → SHA256 integrity verification → external updater (asar-safe, applies after main process quits) → automatic restart
+- **Update Package Cache** - Downloaded update ZIPs are persisted in `userData/update_cache/`. Supports rollback from cached ZIP when integrity check fails. Retention policy: successfully launched versions kept for N days (user-configurable 7~30); unused versions kept for 30 days; max 2 versions cached.
+- **Startup Integrity Check** - SHA256-based multi-layer verification on every launch: executable hash (`exeHash`) + installed files combined hash (`filesHash`). Cloud manifest fallback when local manifest is missing. Failed checks trigger rollback dialog.
+- **Independent Config System** - Three candidate config folders + `fs.watch` real-time monitoring (handles both `change` and `rename` events) + config change broadcast across all windows. Debounced to prevent duplicate broadcasts. Self-write detection avoids redundant notifications.
+- **Official URL Copy** - One-click copy of the project GitHub URL from the settings panel, with a hint about using an accelerator for GitHub access in mainland China.
+- **Toast Notification System** - Toast feedback supported on both the main window and the settings panel.
+- **Dev Environment Detection** - Automatically disables the update system, locks the UI update section, and shows a 10-second Toast reminder when running from source.
+- **Open Official Site Button** - One-click access to the GitHub project page from the settings panel.
 
-## 🚀 Get Started
+## Get Started
 
 ### System Requirements
 
@@ -83,7 +83,7 @@ npm start
 The app automatically creates a default note on first launch — you can start writing right away.
 In development mode (running from source), a 10-second Toast will remind you that the update feature is disabled.
 
-## 📖 Usage Guide
+## Usage Guide
 
 ### Create a Note
 
@@ -99,7 +99,7 @@ In development mode (running from source), a 10-second Toast will remind you tha
 
 ### Delete a Note
 
-- Click the delete button (🗑️) on the right side of the note
+- Click the delete button on the right side of the note
 - The note will be moved to the Recycle Bin, where you can restore it or permanently delete it
 
 ### Switch Theme
@@ -109,13 +109,13 @@ In development mode (running from source), a 10-second Toast will remind you tha
 
 ### Language Settings
 
-1. Click the settings button (⚙️) to open the settings window
+1. Click the settings button to open the settings window
 2. Select your preferred language from the dropdown menu
 3. Settings take effect immediately across all windows
 
 ### Update Settings (New in v0.2.2)
 
-1. Open the settings window (⚙️)
+1. Open the settings window
 2. **Update Behavior**: Choose from
    - `Auto` — Automatically download updates and prompt to restart
    - `Notify Only` — Only check and notify, no auto-download
@@ -123,8 +123,8 @@ In development mode (running from source), a 10-second Toast will remind you tha
 3. **Check Frequency**: On Startup / 30 min / 1 hour / 1 day / 1 week
 4. **Integrity Check**: Toggle SHA256 integrity check on application startup
 5. **Check Now**: Manually trigger an immediate update check
-6. **🌐 Open Official Site**: Visit the GitHub project page in your default browser
-7. **📦 Update Cache**: View cached update package info, configure retention days (7~30), refresh or clear cache
+6. **Open Official Site**: Visit the GitHub project page in your default browser
+7. **Update Cache**: View cached update package info, configure retention days (7~30), refresh or clear cache
 
 ### Precautions
 
@@ -132,7 +132,7 @@ In development mode (running from source), a 10-second Toast will remind you tha
 
 - **If you fail to save your data following this author-verified procedure, the author shall not be held liable for any data loss or corruption.**
 
-## 🛠️ Development
+## Development
 
 ### Environment Requirements
 
@@ -214,11 +214,11 @@ revert:   Revert commit
 
 The project uses `commitlint` + `husky` to enforce the format automatically on commit.
 
-## 📄 License
+## License
 
 This project is licensed under the MIT License.
 
-## 🙏 Acknowledgements
+## Acknowledgements
 
 - [Electron](https://electronjs.org/) - Cross-platform desktop application framework
 - [electron-store](https://github.com/sindresorhus/electron-store) - Lightweight local data persistence solution
@@ -229,7 +229,7 @@ This project is licensed under the MIT License.
 
 ---
 
-**Sparklet** - Make note-taking simpler ✨
+**Sparklet** - Make note-taking simpler
 
 ---
 
@@ -237,26 +237,26 @@ This project is licensed under the MIT License.
 
 # Sparklet v0.2.2 （Vapor · 水蒸气）
 
-## ✨ 功能特性
+## 功能特性
 
-- **📝 快速笔记**：一键创建笔记，支持标题和内容编辑
-- **🎨 颜色标记**：为笔记添加颜色标签，便于分类管理
-- **🗑️ 回收站**：安全删除笔记，支持恢复与永久删除
-- **🌙 主题切换**：支持亮色和暗色主题，全窗口实时同步
-- **🌍 多语言支持**：内置9种语言（中文、英文、西班牙文、法文、德文、葡萄牙文、俄文、日文、韩文）
-- **⚙️ 设置管理**：个性化设置，包括语言、主题、更新行为、检查频率、完整性校验开关
-- **🪟 窗口管理**：Mac 风格红绿灯按钮，完整自定义窗口控制逻辑
-- **💾 本地存储**：基于 Electron Store 实现安全数据持久化，**笔记数据 / 全局配置 / 系统配置相互独立**。所有数据均离线保存在本地，不会上传至任何服务器。
-- **🔄 自动更新系统**：完整对接 GitHub Releases：版本检查 → **完整 ZIP 包全量下载**（含进度回调）→ SHA256 完整性校验 → 外部更新器（asar 安全，主进程退出后替换文件）→ 自动重启
-- **📦 更新包缓存**：下载的更新 ZIP 持久化保存在 `userData/update_cache/`。完整性校验失败时可从缓存回滚安装。保留策略：成功打开的版本保留 N 天（用户可配置 7~30 天）；未成功使用的版本保留 30 天；最多同时缓存 2 个版本。
-- **🛡️ 启动完整性校验**：每次启动基于 SHA256 多层校验：可执行文件哈希（`exeHash`）+ 已安装文件组合哈希（`filesHash`）。本地 manifest 缺失时自动从云端兜底。校验失败触发回滚对话框。
-- **📂 独立配置系统**：三个候选配置文件夹 + `fs.watch` 实时监听（同时处理 `change` 和 `rename` 事件）+ 全窗口配置变化广播。防抖机制避免重复广播，自写检测避免冗余通知。
-- **🔗 官网地址复制**：设置面板一键复制项目 GitHub 网址，附带国内访问 GitHub 建议使用加速器的提示。
-- **🍞 Toast 通知系统**：主界面与设置面板均支持 Toast 反馈。
-- **🧑‍💻 开发环境检测**：源码运行时自动禁用更新系统、锁定设置 UI 的更新区块，并显示 10 秒 Toast 提示。
-- **🌐 打开官网按钮**：设置面板一键跳转 GitHub 项目主页。
+- **快速笔记**：一键创建笔记，支持标题和内容编辑
+- **颜色标记**：为笔记添加颜色标签，便于分类管理
+- **回收站**：安全删除笔记，支持恢复与永久删除
+- **主题切换**：支持亮色和暗色主题，全窗口实时同步
+- **多语言支持**：内置9种语言（中文、英文、西班牙文、法文、德文、葡萄牙文、俄文、日文、韩文）
+- **设置管理**：个性化设置，包括语言、主题、更新行为、检查频率、完整性校验开关
+- **窗口管理**：Mac 风格红绿灯按钮，完整自定义窗口控制逻辑
+- **本地存储**：基于 Electron Store 实现安全数据持久化，**笔记数据 / 全局配置 / 系统配置相互独立**。所有数据均离线保存在本地，不会上传至任何服务器。
+- **自动更新系统**：完整对接 GitHub Releases：版本检查 → **完整 ZIP 包全量下载**（含进度回调）→ SHA256 完整性校验 → 外部更新器（asar 安全，主进程退出后替换文件）→ 自动重启
+- **更新包缓存**：下载的更新 ZIP 持久化保存在 `userData/update_cache/`。完整性校验失败时可从缓存回滚安装。保留策略：成功打开的版本保留 N 天（用户可配置 7~30 天）；未成功使用的版本保留 30 天；最多同时缓存 2 个版本。
+- **启动完整性校验**：每次启动基于 SHA256 多层校验：可执行文件哈希（`exeHash`）+ 已安装文件组合哈希（`filesHash`）。本地 manifest 缺失时自动从云端兜底。校验失败触发回滚对话框。
+- **独立配置系统**：三个候选配置文件夹 + `fs.watch` 实时监听（同时处理 `change` 和 `rename` 事件）+ 全窗口配置变化广播。防抖机制避免重复广播，自写检测避免冗余通知。
+- **官网地址复制**：设置面板一键复制项目 GitHub 网址，附带国内访问 GitHub 建议使用加速器的提示。
+- **Toast 通知系统**：主界面与设置面板均支持 Toast 反馈。
+- **开发环境检测**：源码运行时自动禁用更新系统、锁定设置 UI 的更新区块，并显示 10 秒 Toast 提示。
+- **打开官网按钮**：设置面板一键跳转 GitHub 项目主页。
 
-## 🚀 快速开始
+## 快速开始
 
 ### 系统要求
 **仅支持 Windows 10 / 11**
@@ -316,7 +316,7 @@ npm start
 应用会自动创建默认笔记，你可以立即开始记录。
 开发模式（源码运行）下会弹出 10 秒 Toast 提示开发环境更新功能已禁用。
 
-## 📖 使用指南
+## 使用指南
 
 ### 创建笔记
 
@@ -332,7 +332,7 @@ npm start
 
 ### 删除笔记
 
-- 点击笔记右侧的删除按钮（🗑️）
+- 点击笔记右侧的删除按钮
 - 笔记会移至回收站，可在回收站中恢复或永久删除
 
 ### 主题切换
@@ -342,13 +342,13 @@ npm start
 
 ### 语言设置
 
-1. 点击设置按钮（⚙️）打开设置窗口
+1. 点击设置按钮打开设置窗口
 2. 在语言下拉菜单中选择您的语言
 3. 设置会立即生效，全窗口实时同步
 
 ### 更新设置（v0.2.2 新增）
 
-1. 打开设置窗口（⚙️）
+1. 打开设置窗口
 2. **更新行为**：可选
    - `自动` — 自动下载更新并提示重启
    - `仅通知` — 只检查并弹窗提醒，不自动下载
@@ -356,8 +356,8 @@ npm start
 3. **检查频率**：重启后 / 30 分钟 / 1 小时 / 1 天 / 1 周
 4. **完整性校验**：开关每次启动时的 SHA256 应用完整性检查
 5. **立即检查**：手动触发一次立即更新检查
-6. **🌐 打开官网**：默认浏览器跳转 GitHub 项目主页
-7. **📦 更新包缓存**：查看缓存更新包信息、配置保留天数（7~30 天）、刷新或清除缓存
+6. **打开官网**：默认浏览器跳转 GitHub 项目主页
+7. **更新包缓存**：查看缓存更新包信息、配置保留天数（7~30 天）、刷新或清除缓存
 
 ### 注意事项
 
@@ -365,7 +365,7 @@ npm start
 
 - **若未按照上述作者已验证的方案操作导致数据异常或丢失，作者概不负责。**
 
-## 🛠️ 开发说明
+## 开发说明
 
 ### 环境要求
 
@@ -446,11 +446,11 @@ revert:   回退提交
 
 项目通过 `commitlint` + `husky` 在提交时自动强制校验。
 
-## 📄 许可证
+## 许可证
 
 本项目采用 MIT 许可证。
 
-## 🙏 致谢
+## 致谢
 
 - [Electron](https://electronjs.org/) - 跨平台桌面应用框架
 - [electron-store](https://github.com/sindresorhus/electron-store) - 轻量级数据持久化
@@ -461,4 +461,4 @@ revert:   回退提交
 
 ---
 
-**Sparklet** - 让笔记更简单 ✨
+**Sparklet** - 让笔记更简单
