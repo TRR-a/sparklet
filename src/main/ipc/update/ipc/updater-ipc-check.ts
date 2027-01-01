@@ -1,6 +1,6 @@
-// Updater IPC: check / status / dev detection [更新 IPC - 检查、状态、开发环境]
+// Updater IPC: check / status [更新 IPC - 检查、状态]
 
-import { ipcMain, app } from 'electron';
+import { ipcMain } from 'electron';
 import { checkUpdateManually } from 'sparklet/main/updater/startup/update-timer.js';
 import { updaterState } from 'sparklet/main/updater/updater-downstream.js';
 
@@ -31,10 +31,5 @@ export function registerUpdaterCheckIpc(): void {
       isChecking: updaterState.isChecking,
       updateDisabled: updaterState.updateDisabled
     };
-  });
-
-  // ========== Dev environment detection [开发环境检测] ==========
-  ipcMain.handle('updater:is-dev', async () => {
-    return !app.isPackaged;
   });
 }

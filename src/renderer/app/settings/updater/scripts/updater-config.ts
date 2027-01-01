@@ -4,7 +4,7 @@
 // [状态在 updater-config-state.ts，状态文本在 updater-config-status.ts，
 //  加载/保存/检查/事件/提示各自独立文件]
 
-export { getIsDevEnvironment, getUpdaterConfig } from 'sparklet/renderer/app/settings/updater/scripts/updater-config-state.js';
+export { getUpdaterConfig } from 'sparklet/renderer/app/settings/updater/scripts/updater-config-state.js';
 export { updateStatusText } from 'sparklet/renderer/app/settings/updater/scripts/updater-config-status.js';
 export { loadUpdaterConfig } from 'sparklet/renderer/app/settings/updater/scripts/updater-config-load.js';
 export { saveUpdaterConfig } from 'sparklet/renderer/app/settings/updater/scripts/updater-config-save.js';

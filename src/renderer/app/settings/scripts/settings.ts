@@ -6,9 +6,7 @@
 // cleanup buttons → settings-cleanup.ts, toolbar → settings-toolbar.ts,
 // preference switches → settings-preferences.ts
 
-import { installGlobalErrorHooks, broadcastApi } from 'sparklet/renderer/shared/api/api-downstream.js';
-import { applyCacheDevLock } from 'sparklet/renderer/app/settings/cache/scripts/cache-settings.js';
-import { applyImportExportDevLock } from 'sparklet/renderer/app/settings/cache/config-io/scripts/config-io.js';
+import { installGlobalErrorHooks } from 'sparklet/renderer/shared/api/api-downstream.js';
 import { initCustomDropdowns } from 'sparklet/renderer/app/settings/ui/dropdown/scripts/custom-dropdown.js';
 import { loadThemeAndI18n } from 'sparklet/renderer/app/settings/scripts/settings-theme-i18n.js';
 import { initSettingsSections } from 'sparklet/renderer/app/settings/scripts/settings-sections-init.js';
@@ -21,16 +19,10 @@ installGlobalErrorHooks('main');
 
 document.addEventListener('DOMContentLoaded', loadThemeAndI18n);
 
-// ==================== Full initialization (updater config, cache, dialog, IO) [完整初始化 (更新配置、缓存、弹窗、导入导出)] ==========
+// Full initialization (updater config, cache, dialog, IO) [完整初始化 (更新配置、缓存、弹窗、导入导出)] ==========
 document.addEventListener('DOMContentLoaded', async () => {
   await initSettingsSections();
   bindCleanupButtons();
-});
-
-// Config change: re-apply dev environment locks (ensure isDev consistency) [配置变化时，重新应用一次开发环境锁定 (确保 isDev 一致)]
-broadcastApi.onConfigChanged(() => {
-  applyImportExportDevLock();
-  applyCacheDevLock();
 });
 
 bindWindowControl();

@@ -1,7 +1,7 @@
 // Settings: load updater config into UI [设置 - 加载更新配置到 UI]
 
-import { appApi, updaterApi } from 'sparklet/renderer/shared/api/api-downstream.js';
-import { setIsDevEnvironment, getUpdaterConfig, setUpdaterConfig } from 'sparklet/renderer/app/settings/updater/scripts/updater-config-state.js';
+import { updaterApi } from 'sparklet/renderer/shared/api/api-downstream.js';
+import { getUpdaterConfig, setUpdaterConfig } from 'sparklet/renderer/app/settings/updater/scripts/updater-config-state.js';
 import { applyProdConfigUI } from 'sparklet/renderer/app/settings/updater/scripts/updater-config-load-prod.js';
 
 /**
@@ -9,8 +9,6 @@ import { applyProdConfigUI } from 'sparklet/renderer/app/settings/updater/script
  */
 export async function loadUpdaterConfig(): Promise<void> {
   try {
-    setIsDevEnvironment(await appApi.isDev());
-
     setUpdaterConfig(await updaterApi.getConfig());
     const updaterConfig = getUpdaterConfig();
     if (!updaterConfig) return;
