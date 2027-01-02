@@ -70,18 +70,18 @@ function moduleOf(rel) {
   return dirs.join('/');
 }
 
-/** Apply the ordered layer rules from the config [按配置中顺序匹配的层规则取层号] */
-function layerOf(rel, rules) {
-  for (const rule of rules.layers) {
-    if (new RegExp(rule.match).test(rel)) return rule.layer;
+/** Apply the compiled layer rules from the config [按配置中顺序匹配的层规则取层号] */
+function layerOf(rel) {
+  for (const rule of compiledLayers) {
+    if (rule.re.test(rel)) return rule.layer;
   }
   return null;
 }
 
 /** Human-readable name of the matched layer, for violation text [匹配层的语义名，用于可读报错] */
-function layerNameOf(rel, rules) {
-  for (const rule of rules.layers) {
-    if (new RegExp(rule.match).test(rel)) return rule.name ?? `L${rule.layer}`;
+function layerNameOf(rel) {
+  for (const rule of compiledLayers) {
+    if (rule.re.test(rel)) return rule.name;
   }
   return null;
 }
@@ -99,11 +99,38 @@ function isAncestorDir(to, from) {
   return dirOf(from).startsWith(toDir + '/');
 }
 
-if (!fs.existsSync(RULES_PATH)) {
-  console.error(`[check-layering] missing rules file: ${RULES_PATH}`);
+/** Abort on a broken rules file: the checker must fail closed, never check nothing [规则文件坏了就中止：宁可报错也不静默放过] */
+function failRules(message) {
+  console.error(`[check-layering] invalid rules: ${message}`);
   process.exit(2);
 }
-const rules = JSON.parse(fs.readFileSync(RULES_PATH, 'utf8'));
+
+if (!fs.existsSync(RULES_PATH)) failRules(`missing rules file: ${RULES_PATH}`);
+let rules;
+try {
+  rules = JSON.parse(fs.readFileSync(RULES_PATH, 'utf8'));
+} catch (err) {
+  failRules(`cannot read ${RULES_PATH}: ${err.message}`);
+}
+if (!Array.isArray(rules.layers) || rules.layers.length === 0) failRules('`layers` must be a non-empty array');
+const compiledLayers = rules.layers.map((rule, i) => {
+  if (typeof rule.match !== 'string' || rule.match.length === 0) failRules(`layers[${i}].match must be a non-empty string`);
+  if (!Number.isInteger(rule.layer) || rule.layer < 0) failRules(`layers[${i}].layer must be a non-negative integer`);
+  let re;
+  try {
+    re = new RegExp(rule.match);
+  } catch (err) {
+    failRules(`layers[${i}].match is not a valid RegExp: ${err.message}`);
+  }
+  return { re, layer: rule.layer, name: rule.name ?? `L${rule.layer}` };
+});
+for (const pattern of rules.assemblyPoints ?? []) {
+  try {
+    new RegExp(pattern);
+  } catch (err) {
+    failRules(`assemblyPoints entry is not a valid RegExp: ${pattern}: ${err.message}`);
+  }
+}
 
 const sources = collectSources();
 const edges = [];
@@ -120,14 +147,41 @@ for (const file of sources) {
       from: rel,
       fromModule: moduleOf(rel),
       fromProcess: processOf(rel),
-      fromLayer: layerOf(rel, rules),
+      fromLayer: layerOf(rel),
       to: target,
       toModule: moduleOf(target),
       toProcess: processOf(target),
-      toLayer: layerOf(target, rules),
+      toLayer: layerOf(target),
       typeOnly: isTypeOnly(text, hit.index),
     });
   }
+}
+
+// Fail closed: every source file and every import target must resolve to a layer.
+// A null layer used to skip the direction check silently; now it aborts the run
+// and names the offenders, so a new top-level root can never slip past unchecked.
+// [fail-closed：源文件与 import 目标都必须能匹配到层规则；匹配不到直接报错中止，
+// 不再静默跳过方向判定，新增顶层目录也逃不掉]
+const unmatchedSources = [];
+for (const file of sources) {
+  const rel = path.relative(SRC, file).replace(/\\/g, '/');
+  if (layerOf(rel) === null) unmatchedSources.push(rel);
+}
+const unmatchedTargets = new Map();
+for (const e of edges) {
+  if (e.toLayer !== null) continue;
+  const exists = fs.existsSync(path.join(SRC, e.to));
+  const prev = unmatchedTargets.get(e.to);
+  if (!prev) unmatchedTargets.set(e.to, { from: [e.from], exists });
+  else if (!prev.from.includes(e.from)) prev.from.push(e.from);
+}
+if (unmatchedSources.length || unmatchedTargets.size) {
+  console.error('[check-layering] FAIL-CLOSED — file(s) matched no layer rule, fix scripts/layering-rules.json:');
+  for (const rel of unmatchedSources) console.error(`  source  ${rel}  (no layer rule matches)`);
+  for (const [target, info] of unmatchedTargets) {
+    console.error(`  target  ${target}  (${info.exists ? 'no layer rule matches' : 'file not found'}; imported by ${info.from.join(', ')})`);
+  }
+  process.exit(2);
 }
 
 /** Aggregate to module pairs for the edge table [聚合为模块对] */
@@ -207,8 +261,8 @@ function evaluate(list) {
       const fromAssembly = assembly.some((re) => re.test(e.from));
       if (upward || (!fromAssembly && !isExemptTarget(e.to, exempt))) {
         const dir = upward ? '向上' : '平级';
-        const fromName = layerNameOf(e.from, rules) ?? `L${e.fromLayer}`;
-        const toName = layerNameOf(e.to, rules) ?? `L${e.toLayer}`;
+        const fromName = layerNameOf(e.from) ?? `L${e.fromLayer}`;
+        const toName = layerNameOf(e.to) ?? `L${e.toLayer}`;
         out.push({ kind: 'upward', edge: e, detail: `${fromName} → ${toName}（${dir}）` });
         continue;
       }
