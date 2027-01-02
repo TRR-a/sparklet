@@ -498,6 +498,83 @@ function evaluate(list) {
     }
   }
 
+  // 7. Directory-level cycles are forbidden outright [目录级循环依赖入宪为禁]
+  // A cycle means two directories co-own each other's jobs; the fix is to sink
+  // the shared foundation, not to hide the loop. Same-directory edges are
+  // ignored: a cycle must span at least two directories to count, and
+  // file-level cycles inside one directory are ESM-internal, not architecture.
+  // [环即两个目录互相持有对方职责；解法是下沉公共地基，不是把环藏起来。
+  //  同目录边不算数：环必须跨至少两个目录；单目录内的文件级环属 ESM 内部事务]
+  {
+    const nodes = new Set();
+    const g = new Map();
+    for (const e of list) {
+      const a = dirOf(e.from);
+      const b = dirOf(e.to);
+      if (!a || !b || a === b) continue;
+      nodes.add(a);
+      nodes.add(b);
+      if (!g.has(a)) g.set(a, new Set());
+      g.get(a).add(b);
+    }
+    // Iterative Tarjan SCC [迭代式 Tarjan 强连通分量]
+    const idx = new Map();
+    const low = new Map();
+    const onStack = new Set();
+    const stack = [];
+    let counter = 0;
+    const sccs = [];
+    const strong = (v) => {
+      const work = [[v, 0]];
+      while (work.length) {
+        const frame = work[work.length - 1];
+        const u = frame[0];
+        if (frame[1] === 0) {
+          idx.set(u, counter);
+          low.set(u, counter);
+          counter += 1;
+          stack.push(u);
+          onStack.add(u);
+        }
+        const nbrs = [...(g.get(u) ?? [])];
+        let advanced = false;
+        for (let i = frame[1]; i < nbrs.length; i++) {
+          const w = nbrs[i];
+          if (!idx.has(w)) {
+            frame[1] = i + 1;
+            work.push([w, 0]);
+            advanced = true;
+            break;
+          }
+          if (onStack.has(w)) low.set(u, Math.min(low.get(u), idx.get(w)));
+        }
+        if (advanced) continue;
+        if (low.get(u) === idx.get(u)) {
+          const c = [];
+          let x;
+          do {
+            x = stack.pop();
+            onStack.delete(x);
+            c.push(x);
+          } while (x !== u);
+          if (c.length > 1) sccs.push(c);
+        }
+        work.pop();
+        if (work.length) {
+          const parent = work[work.length - 1][0];
+          low.set(parent, Math.min(low.get(parent), low.get(u)));
+        }
+      }
+    };
+    for (const n of nodes) {
+      if (!idx.has(n)) strong(n);
+    }
+    for (const c of sccs) {
+      const dirs = [...c].sort();
+      out.push({ kind: 'cycle', file: dirs.join(' <-> '), detail: `${dirs.length} 个目录形成循环依赖，须下沉公共地基` });
+    }
+  }
+
   // Deduplicate: one (kind, from, to) triple counts once even with repeated imports [去重：同一违规对只计一次]
   const seen = new Set();
   const unique = out.filter((v) => {
@@ -557,7 +634,7 @@ const fresh = violations.filter((v) => !baseline.has(keyOf(v)));
 const byKind = new Map();
 for (const v of fresh) byKind.set(v.kind, (byKind.get(v.kind) ?? 0) + 1);
 
-const order = { 'cross-process': 0, upward: 1, 'intra-module-upward': 2, 'runtime-in-types': 3, 'contract-fat': 4, 'contract-implementation': 5, 'no-contract': 6, 'emitter-drift': 7 };
+const order = { 'cross-process': 0, upward: 1, 'intra-module-upward': 2, 'runtime-in-types': 3, 'contract-fat': 4, 'contract-implementation': 5, 'no-contract': 6, 'emitter-drift': 7, cycle: 8 };
 fresh.sort((a, b) => (order[a.kind] ?? 9) - (order[b.kind] ?? 9));
 
 const lines = [

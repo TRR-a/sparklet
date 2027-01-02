@@ -2,7 +2,7 @@
 
 import * as fs from 'fs-extra';
 import * as path from 'path';
-import { ensureNotesDir } from 'sparklet/main/services/note/io/note-paths.js';
+import { ensureNotesDir } from 'sparklet/main/services/note/base/note-paths.js';
 import { compareNotes } from 'sparklet/main/services/note/io/note-sort.js';
 import type { NoteMeta, NoteSearchResult } from 'sparklet/shared/types/note/notes.js';
 

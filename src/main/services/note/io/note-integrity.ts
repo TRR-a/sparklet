@@ -14,7 +14,7 @@
 // per-note verification → note-integrity-verify.ts.
 
 import * as fs from 'fs-extra';
-import { ensureNotesDir } from 'sparklet/main/services/note/io/note-paths.js';
+import { ensureNotesDir } from 'sparklet/main/services/note/base/note-paths.js';
 import { cleanedTmpFileNames } from 'sparklet/main/services/note/integrity/note-integrity-helpers.js';
 import type { NoteIntegrityReport } from 'sparklet/shared/types/note/notes.js';
 import { setIntegrityReport, emptyIntegrityReport } from 'sparklet/main/services/note/integrity/note-integrity-report.js';

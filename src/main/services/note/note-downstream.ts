@@ -2,7 +2,7 @@
 // Single sanctioned entry for cross-module consumers of the note module.
 // [note 模块对跨模块消费方的唯一合法入口]
 
-export { ensureNotesDir } from 'sparklet/main/services/note/io/note-paths.js';
+export { ensureNotesDir } from 'sparklet/main/services/note/base/note-paths.js';
 export { deleteNote } from 'sparklet/main/services/note/io/note-delete.js';
 export { getNote } from 'sparklet/main/services/note/io/note-read.js';
 export { listNotes } from 'sparklet/main/services/note/io/note-list.js';

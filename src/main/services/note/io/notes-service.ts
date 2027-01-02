@@ -32,7 +32,7 @@ interface OldNote {
 /**
  * Get notes directory path [获取笔记目录路径]
  */
-export { getNotesDir, ensureNotesDir } from 'sparklet/main/services/note/io/note-paths.js';
+export { getNotesDir, ensureNotesDir } from 'sparklet/main/services/note/base/note-paths.js';
 
 export { listNotes } from 'sparklet/main/services/note/io/note-list.js';
 export { getNote } from 'sparklet/main/services/note/io/note-read.js';

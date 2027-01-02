@@ -2,7 +2,7 @@
 
 import * as fs from 'fs-extra';
 import * as path from 'path';
-import { getNoteHistoryDir } from 'sparklet/main/services/note/io/note-paths.js';
+import { getNoteHistoryDir } from 'sparklet/main/services/note/base/note-paths.js';
 import {
   listSnapshotTs,
   lastSnapshotAt,
