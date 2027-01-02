@@ -7,6 +7,7 @@
   --color-primary: #4285f4;
   --color-bg: #ffffff;
   --color-border: #e0e0e0;
+  --ui-icon-color: #000000;
 }
 
 /* 深色主题样式变量 */
@@ -16,6 +17,7 @@
   --color-primary: #8ab4f8;
   --color-bg: #1e1e1e;
   --color-border: #444444;
+  --ui-icon-color: #ffffff;
 }
 
 /* 蓝色主题样式变量 */
@@ -25,4 +27,5 @@
   --color-primary: #4a9eff;
   --color-bg: #002451;
   --color-border: #1b3a5c;
+  --ui-icon-color: #ffffff;
 }

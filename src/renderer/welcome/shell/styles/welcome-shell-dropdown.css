@@ -5,14 +5,25 @@
     height: 30px;
     border: none;
     border-radius: 8px;
+    padding: 0;
     background: var(--shell-btn-bg);
-    color: rgba(255, 255, 255, 0.85);
+    color: var(--ui-icon-color);
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     -webkit-app-region: no-drag;
     transition: background 0.15s ease;
+}
+
+.shell-dropdown-btn::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    background-color: currentColor;
+    -webkit-mask: url('../../../../../assets/icons/window-controls/chevron-down.svg') center / contain no-repeat;
+    mask: url('../../../../../assets/icons/window-controls/chevron-down.svg') center / contain no-repeat;
+    pointer-events: none;
 }
 .shell-dropdown-btn:hover {
     background: var(--shell-btn-hover);

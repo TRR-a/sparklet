@@ -11,7 +11,7 @@
     height: 14px;
     border-radius: 50%;
     border: none;
-    font-size: 8px;
+    padding: 0;
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -20,8 +20,25 @@
     color: transparent;
 }
 
-.window-btn.minimize { background-color: #febc2e; }
-.window-btn.close { background-color: #ff5f57; }
+.window-btn::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background-color: currentColor;
+    pointer-events: none;
+}
 
-.window-btn:hover { filter: brightness(0.8); transform: scale(1.1); color: rgba(0, 0, 0, 0.6); }
+.window-btn.minimize { background-color: #febc2e; }
+.window-btn.minimize::before {
+    -webkit-mask: url('../../../../../assets/icons/window-controls/minus.svg') center / contain no-repeat;
+    mask: url('../../../../../assets/icons/window-controls/minus.svg') center / contain no-repeat;
+}
+
+.window-btn.close { background-color: #ff5f57; }
+.window-btn.close::before {
+    -webkit-mask: url('../../../../../assets/icons/window-controls/x.svg') center / contain no-repeat;
+    mask: url('../../../../../assets/icons/window-controls/x.svg') center / contain no-repeat;
+}
+
+.window-btn:hover { transform: scale(1.1); color: var(--ui-icon-color); }
 .window-btn:active { filter: brightness(0.6); transform: scale(0.95); }

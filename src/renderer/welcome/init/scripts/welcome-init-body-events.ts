@@ -10,5 +10,11 @@ export function bindBodyStateEvents(): void {
   bus.on('window:maximize-state', (state: unknown) => {
     const maximized = (state as { maximized: boolean }).maximized;
     document.body.classList.toggle('maximized', maximized);
+    const maximizeBtn = document.querySelector<HTMLButtonElement>('.window-btn.maximize');
+    if (maximizeBtn) {
+      const label = maximized ? '取消最大化' : '最大化';
+      maximizeBtn.dataset.tooltip = label;
+      maximizeBtn.setAttribute('aria-label', label);
+    }
   });
 }

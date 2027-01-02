@@ -5,10 +5,9 @@
     height: 18px;
     border: none;
     border-radius: 50%;
+    padding: 0;
     background: transparent;
-    color: rgba(255,255,255,0.6);
-    font-size: 14px;
-    line-height: 1;
+    color: var(--ui-icon-color);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -17,7 +16,17 @@
     -webkit-app-region: no-drag;
 }
 
+.shell-tab-close::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background-color: currentColor;
+    -webkit-mask: url('../../../../../assets/icons/window-controls/x.svg') center / contain no-repeat;
+    mask: url('../../../../../assets/icons/window-controls/x.svg') center / contain no-repeat;
+    pointer-events: none;
+}
+
 .shell-tab-close:hover {
-    background: rgba(255,255,255,0.15);
-    color: #fff;
+    background: rgba(128, 128, 128, 0.22);
+    color: var(--ui-icon-color);
 }

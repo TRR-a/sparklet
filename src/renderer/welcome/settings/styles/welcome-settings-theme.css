@@ -12,6 +12,7 @@
     --glass-bg: rgba(255, 255, 255, 0.6);
     --glass-border: rgba(0, 0, 0, 0.06);
     --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 8px 24px rgba(0, 0, 0, 0.08);
+    --ui-icon-color: #000000;
 }
 [data-theme="dark"] {
     --color-bg: #1c1c1e;
@@ -24,6 +25,7 @@
     --glass-bg: rgba(44, 44, 46, 0.55);
     --glass-border: rgba(255, 255, 255, 0.08);
     --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.3);
+    --ui-icon-color: #ffffff;
 }
 [data-theme="blue"] {
     --color-bg: #002451;
@@ -36,4 +38,5 @@
     --glass-bg: rgba(20, 40, 70, 0.45);
     --glass-border: rgba(100, 170, 255, 0.12);
     --shadow: 0 1px 3px rgba(0, 0, 0, 0.3), 0 8px 24px rgba(0, 0, 0, 0.3);
+    --ui-icon-color: #ffffff;
 }

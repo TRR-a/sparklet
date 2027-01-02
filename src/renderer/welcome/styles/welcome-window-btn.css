@@ -5,6 +5,7 @@
     height: 14px;
     border: none;
     border-radius: 50%;
+    padding: 0;
     font-size: 8px;
     cursor: pointer;
     display: flex;
@@ -15,20 +16,59 @@
     flex-shrink: 0;
 }
 
-.window-btn.minimize { background-color: #febc2e; }
-.window-btn.maximize { background-color: #28c840; }
-.window-btn.close { background-color: #ff5f57; }
-.window-btn.pin { background-color: var(--color-primary); font-size: 0.85rem; }
-.window-btn.pin.active { background-color: var(--color-primary); filter: brightness(0.8); box-shadow: 0 0 8px rgba(0, 122, 255, 0.5); }
+.window-btn::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background-color: currentColor;
+    -webkit-mask-image: var(--window-icon);
+    -webkit-mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    -webkit-mask-size: contain;
+    mask-image: var(--window-icon);
+    mask-repeat: no-repeat;
+    mask-position: center;
+    mask-size: contain;
+    pointer-events: none;
+}
+
+.window-btn.minimize {
+    --window-icon: url('../../../../assets/icons/window-controls/minus.svg');
+    background-color: #febc2e;
+}
+
+.window-btn.maximize {
+    --window-icon: url('../../../../assets/icons/window-controls/maximize.svg');
+    background-color: #28c840;
+}
+
+body.maximized .window-btn.maximize {
+    --window-icon: url('../../../../assets/icons/window-controls/maximize-off.svg');
+}
+
+.window-btn.close {
+    --window-icon: url('../../../../assets/icons/window-controls/x.svg');
+    background-color: #ff5f57;
+}
+
+.window-btn.pin {
+    --window-icon: url('../../../../assets/icons/window-controls/pin.svg');
+    background-color: var(--color-primary);
+}
+
+.window-btn.pin.active {
+    background-color: var(--color-primary);
+    filter: brightness(0.8);
+    box-shadow: 0 0 8px rgba(0, 122, 255, 0.5);
+}
 
 /* 鼠标悬停单个按钮时显示该按钮的图标 */
 .window-btn.minimize:hover,
 .window-btn.maximize:hover,
 .window-btn.close:hover,
 .window-btn.pin:hover {
-    filter: brightness(0.8);
     transform: scale(1.1);
-    color: rgba(0, 0, 0, 0.6);
+    color: var(--ui-icon-color);
 }
 
 .window-btn:active {

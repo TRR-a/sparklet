@@ -6,19 +6,28 @@
     height: 26px;
     border-radius: 50%;
     border: none;
-    font-size: 1rem;
+    padding: 0;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
     transition: filter 0.2s ease, transform 0.1s ease;
-    color: white;
+    color: var(--ui-icon-color);
     background-color: #ef4444;
+}
+
+.window-btn::before {
+    content: '';
+    width: 11px;
+    height: 11px;
+    background-color: currentColor;
+    -webkit-mask: url('../../../../../assets/icons/window-controls/x.svg') center / contain no-repeat;
+    mask: url('../../../../../assets/icons/window-controls/x.svg') center / contain no-repeat;
+    pointer-events: none;
 }
 
 /* 关闭按钮悬停效果 */
 .window-btn:hover {
-    filter: brightness(0.85);
     transform: scale(1.08);
 }
 

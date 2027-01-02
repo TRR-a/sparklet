@@ -15,7 +15,7 @@ export function createTab(opts: TabData): HTMLElement {
   const tab = document.createElement('div');
   tab.className = 'shell-tab';
   tab.dataset.tabId = String(id);
-  tab.innerHTML = `<span class="shell-tab-title">${opts.title}</span><button class="shell-tab-close" aria-label="Close tab">×</button>`;
+  tab.innerHTML = `<span class="shell-tab-title">${opts.title}</span><button class="shell-tab-close" aria-label="Close tab"></button>`;
 
   putTabData(id, opts);
   tabsEl.insertBefore(tab, addBtn);

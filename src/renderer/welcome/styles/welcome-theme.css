@@ -22,6 +22,7 @@
     --shell-top-bar: #b0b0b8;
     --shell-btn-bg: #808088;
     --shell-btn-hover: #a0c4ff;
+    --ui-icon-color: #000000;
 }
 
 [data-theme="dark"] {
@@ -43,6 +44,7 @@
     --shell-top-bar: #000000;
     --shell-btn-bg: rgb(31, 31, 31);
     --shell-btn-hover: rgb(86, 86, 86);
+    --ui-icon-color: #ffffff;
 }
 
 [data-theme="blue"] {
@@ -64,4 +66,5 @@
     --shell-top-bar: #001733;
     --shell-btn-bg: #0c2444;
     --shell-btn-hover: #143050;
+    --ui-icon-color: #ffffff;
 }

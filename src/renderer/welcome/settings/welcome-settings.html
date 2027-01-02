@@ -23,8 +23,8 @@
         <!-- Title bar [标题栏：红绿灯 + 可拖拽] -->
         <div class="title-bar">
             <div class="window-controls">
-                <button class="window-btn minimize" id="minimizeBtn" data-i18n-tooltip="kernel.minimize" data-tooltip="Minimize">−</button>
-                <button class="window-btn close" id="closeBtn" data-i18n-tooltip="kernel.close" data-tooltip="Close">×</button>
+                <button class="window-btn minimize" id="minimizeBtn" data-i18n-tooltip="kernel.minimize" data-tooltip="Minimize"></button>
+                <button class="window-btn close" id="closeBtn" data-i18n-tooltip="kernel.close" data-tooltip="Close"></button>
             </div>
             <div class="title-drag-region"></div>
             <h2 class="window-title" data-i18n="kernel.settingsTitle">Kernel Settings</h2>
@@ -38,7 +38,7 @@
                     <div class="custom-select" id="themeSelect" data-value="light">
                         <button class="custom-select-trigger" type="button">
                             <span class="custom-select-label" data-i18n="kernel.themeLight">Light</span>
-                            <svg class="custom-select-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                            <span class="custom-select-arrow" aria-hidden="true"></span>
                         </button>
                         <div class="custom-select-dropdown">
                             <div class="custom-select-option selected" data-value="light" data-i18n="kernel.themeLight">Light</div>
@@ -63,7 +63,7 @@
                     <div class="custom-select" id="languageSelect" data-value="en">
                         <button class="custom-select-trigger" type="button">
                             <span class="custom-select-label">English</span>
-                            <svg class="custom-select-arrow" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+                            <span class="custom-select-arrow" aria-hidden="true"></span>
                         </button>
                         <div class="custom-select-dropdown">
                             <div class="custom-select-option selected" data-value="en">English</div>

@@ -33,29 +33,25 @@
     <div class="title-bar">
         <div class="title-row title-row-top">
             <div class="shell-left-wrap">
-                <button id="shellDropdownBtn" class="shell-dropdown-btn" data-tooltip="菜单" aria-label="菜单">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-                </button>
+                <button id="shellDropdownBtn" class="shell-dropdown-btn" data-tooltip="菜单" aria-label="菜单"></button>
                 <div class="shell-tabs" id="shellTabs">
                     <div class="shell-tab active" data-tab-id="0">
                         <span class="shell-tab-title">New Tab</span>
-                        <button class="shell-tab-close" aria-label="Close tab">×</button>
+                        <button class="shell-tab-close" aria-label="Close tab"></button>
                     </div>
-                    <button class="shell-tab-add" id="shellTabAdd" aria-label="New tab">+</button>
+                    <button class="shell-tab-add" id="shellTabAdd" aria-label="New tab"></button>
                 </div>
             </div>
             <div class="window-controls">
-                <button id="windowPinBtn" class="window-btn pin" data-tooltip="窗口置顶">📌</button>
-                <button class="window-btn minimize" data-tooltip="最小化">−</button>
-                <button class="window-btn maximize" data-tooltip="最大化">□</button>
-                <button class="window-btn close" data-tooltip="关闭">×</button>
+                <button id="windowPinBtn" class="window-btn pin" data-tooltip="窗口置顶" aria-label="窗口置顶"></button>
+                <button class="window-btn minimize" data-tooltip="最小化" aria-label="最小化"></button>
+                <button class="window-btn maximize" data-tooltip="最大化" aria-label="最大化"></button>
+                <button class="window-btn close" data-tooltip="关闭" aria-label="关闭"></button>
             </div>
         </div>
         <div class="title-row title-row-bottom">
             <div class="shell-more-wrap">
-                <button id="shellMoreBtn" class="shell-more-btn" data-tooltip="更多" aria-label="更多">
-                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><circle cx="5" cy="12" r="2.2"/><circle cx="12" cy="12" r="2.2"/><circle cx="19" cy="12" r="2.2"/></svg>
-                </button>
+                <button id="shellMoreBtn" class="shell-more-btn" data-tooltip="更多" aria-label="更多"></button>
                 <div id="shellMoreMenu" class="shell-more-menu" style="display: none;">
                     <button class="shell-more-item" data-action="settings" data-i18n="kernel.settings">Settings</button>
                 </div>
