@@ -66,6 +66,10 @@ function importsOf(text) {
   let m; while ((m = reFrom.exec(text))) specs.add(m[1]);
   const reDyn = /\bimport\s*\(\s*['"]([^'"]+)['"]\s*\)/g;
   while ((m = reDyn.exec(text))) specs.add(m[1]);
+  const reBare = /\bimport\s+['"]([^'"]+)['"]/g;
+  while ((m = reBare.exec(text))) specs.add(m[1]);
+  const reReq = /\brequire\s*\(\s*['"]([^'"]+)['"]\s*\)/g;
+  while ((m = reReq.exec(text))) specs.add(m[1]);
   return [...specs];
 }
 function resolveSpec(spec, fromRel) {

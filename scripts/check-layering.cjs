@@ -31,16 +31,31 @@ function collectSources(dir = SRC, out = []) {
   return out;
 }
 
-const IMPORT_RE = /(?:from\s+|import\s*\(\s*|require\s*\(\s*|import\s+)(['"])sparklet\/([^'"]+)\1/g;
+// Internal specifiers: `sparklet/*` alias or relative `./` `../` paths. Bare
+// side-effect imports (`import 'x'`) and `require()` run through the same
+// capture; external packages fall through the filter in readImports.
+// [内部路径：sparklet/* 别名或相对 ./ ../ 路径；裸副作用导入与 require() 走同一捕获，
+//  外部包在 readImports 中被过滤掉]
+const IMPORT_RE = /(?:from\s+|import\s*\(\s*|require\s*\(\s*|import\s+)(['"])([^'"]+)\1/g;
 
 /** Read one file's internal imports [读取单个文件的内部 import] */
 function readImports(file) {
+  const rel = path.relative(SRC, file).replace(/\\/g, '/');
   const text = fs.readFileSync(file, 'utf8');
   const hits = [];
   IMPORT_RE.lastIndex = 0;
   let m;
   while ((m = IMPORT_RE.exec(text)) !== null) {
-    hits.push({ target: m[2], index: m.index });
+    const spec = m[2];
+    let target;
+    if (spec.startsWith('sparklet/')) {
+      target = spec.slice('sparklet/'.length);
+    } else if (spec.startsWith('.')) {
+      target = path.posix.normalize(path.posix.join(path.posix.dirname(rel), spec));
+    } else {
+      continue; // external package [外部包]
+    }
+    hits.push({ target, index: m.index });
   }
   return hits;
 }
@@ -225,6 +240,35 @@ if (unmatchedSources.length || unmatchedTargets.size) {
   for (const rel of unmatchedSources) console.error(`  source  ${rel}  (no layer rule matches)`);
   for (const [target, info] of unmatchedTargets) {
     console.error(`  target  ${target}  (${info.exists ? 'no layer rule matches' : 'file not found'}; imported by ${info.from.join(', ')})`);
+  }
+  process.exit(2);
+}
+
+// Layer rule shadowing: a rule whose every matched file is already matched by
+// ONE earlier rule can never win — an earlier broader rule silently re-layers
+// everything it was meant to cover. A catch-all fallback placed AFTER specific
+// rules is fine: it matches a superset, not a subset, so it is never shadowed.
+// [规则遮蔽：某规则命中的全部文件已被某一条更早规则整包覆盖，它永远赢不了——
+//  更宽的前序规则会静默把它该管的文件分错层。排在具体规则之后的兜底规则不算遮蔽：
+//  它匹配的是超集而非子集]
+const shadowedRules = [];
+for (let i = 0; i < compiledLayers.length; i++) {
+  const rule = compiledLayers[i];
+  const matched = [];
+  for (const file of sources) {
+    const rel = path.relative(SRC, file).replace(/\\/g, '/');
+    if (rule.re.test(rel)) matched.push(rel);
+  }
+  if (matched.length === 0) continue; // stale rule, matches nothing today [暂时无命中，不算遮蔽]
+  const shadowedBy = compiledLayers.findIndex(
+    (earlier, j) => j < i && matched.every((rel) => earlier.re.test(rel))
+  );
+  if (shadowedBy >= 0) shadowedRules.push({ i, rule, shadowedBy, sample: matched[0] });
+}
+if (shadowedRules.length) {
+  console.error('[check-layering] FAIL-CLOSED — layer rule(s) shadowed by an earlier rule, fix scripts/layering-rules.json:');
+  for (const { i, rule, shadowedBy, sample } of shadowedRules) {
+    console.error(`  layers[${i}] /${rule.re.source}/ (${rule.name}) is shadowed by layers[${shadowedBy}] — e.g. ${sample}`);
   }
   process.exit(2);
 }
