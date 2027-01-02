@@ -4,13 +4,8 @@
 
 export {
   getWelcomeWindow,
-  setWelcomeWindow,
   getMainWindow,
-  setMainWindow,
   getSettingsWindow,
-  setSettingsWindow,
-  getAboutWindow,
-  setAboutWindow
+  setSettingsWindow
 } from 'sparklet/main/windows/window-registry.js';
 export { syncGlowPosition } from 'sparklet/main/windows/window-glow-sync.js';
-export type { WindowBounds, GlowSyncData } from 'sparklet/main/windows/window-glow-sync.js';

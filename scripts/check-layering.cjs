@@ -231,6 +231,76 @@ function countRuntimeExports(code) {
   return n;
 }
 
+/** Top-level runtime export names of a contract [契约顶层 runtime 导出名] */
+function runtimeExportNames(code) {
+  const names = new Set();
+  const blocks = code.match(/export\s*\{[^}]*\}/g) ?? [];
+  for (const block of blocks) {
+    for (const raw of block.slice(block.indexOf('{') + 1, block.lastIndexOf('}')).split(',')) {
+      const entry = raw.trim();
+      if (!entry || /^type\s/.test(entry)) continue;
+      const asMatch = entry.match(/^[\w$]+\s+as\s+([\w$]+)$/);
+      names.add(asMatch ? asMatch[1] : entry);
+    }
+  }
+  for (const m of code.matchAll(/^\s*export\s+(?:async\s+)?(?:function|const|let|var|class|enum|abstract\s+class)\s+([\w$]+)/gm)) {
+    names.add(m[1]);
+  }
+  for (const m of code.matchAll(/^\s*export\s+type\s+([\w$]+)\s*[<=]/gm)) names.delete(m[1]);
+  return names;
+}
+
+// One full statement per match: starts at line begin, clause holds no semicolon/quote,
+// so a match can never swallow the next statement's `from`.
+// [一条语句一匹配，不会跨语句]
+const IMPORT_STMT_RE = /(?:^|\r?\n)\s*(import|export)\s+(type\s+)?([^;'"]*?)\s+from\s+['"]([^'"]+)['"]/g;
+
+/** Which runtime exports of each contract are actually referenced from outside [各契约 runtime 导出被外部引用情况] */
+function collectContractUsage() {
+  const contracts = new Map();
+  for (const file of sources) {
+    const rel = path.relative(SRC, file).replace(/\\/g, '/');
+    if (!CONTRACT_FILE_RE.test(rel.split('/').pop())) continue;
+    contracts.set(rel, {
+      runtime: runtimeExportNames(stripComments(fs.readFileSync(file, 'utf8'))),
+      used: new Set(),
+    });
+  }
+  for (const file of sources) {
+    const importer = path.relative(SRC, file).replace(/\\/g, '/');
+    const text = stripComments(fs.readFileSync(file, 'utf8'));
+    IMPORT_STMT_RE.lastIndex = 0;
+    let m;
+    while ((m = IMPORT_STMT_RE.exec(text)) !== null) {
+      const spec = m[4];
+      if (!spec.startsWith('sparklet/')) continue;
+      const target = spec.slice('sparklet/'.length).replace(/\.js$/, '.ts');
+      const c = contracts.get(target);
+      if (!c || importer === target) continue;
+      const clause = m[3].trim();
+      const ns = clause.match(/^\*\s+as\s+([\w$]+)$/);
+      if (ns) {
+        // namespace import: NS.KEY counts as referencing export KEY [命名空间导入按 NS.KEY 记引用]
+        for (const u of text.matchAll(new RegExp(`\\b${ns[1]}\\.([\\w$]+)`, 'g'))) c.used.add(u[1]);
+        continue;
+      }
+      if (/^\*$/.test(clause)) {
+        for (const n of c.runtime) c.used.add(n);
+        continue;
+      }
+      const braces = clause.match(/^\{([\s\S]*)\}$/);
+      if (!braces) continue;
+      for (const raw of braces[1].split(',')) {
+        const entry = raw.trim().replace(/^type\s+/, '');
+        if (!entry) continue;
+        const asMatch = entry.match(/^([\w$]+)\s+as\s+[\w$]+$/);
+        c.used.add(asMatch ? asMatch[1] : entry);
+      }
+    }
+  }
+  return contracts;
+}
+
 /** Rule evaluation: returns violations [规则评估，返回违规清单] */
 function evaluate(list) {
   const out = [];
@@ -350,6 +420,23 @@ function evaluate(list) {
       ) {
         out.push({ kind: 'contract-implementation', file: rel, detail: 'downstream 契约禁实现，只许 re-export / type / getter 门面' });
       }
+    }
+  }
+
+  // 5c. Contract surface: an export nobody imports across modules is dead API surface.
+  // Yellow warning only — never blocks. Deliberate long-lived entries live in
+  // rules.contractSurfaceAllow as `<contract rel>#<export name>`.
+  // [契约表面：无人跨模块引用的 runtime export 视为闲置表面，只告警不阻断；
+  //  刻意保留的入口登记在 contractSurfaceAllow]
+  const surfaceAllow = new Set(rules.contractSurfaceAllow ?? []);
+  for (const [rel, info] of collectContractUsage()) {
+    const dead = [...info.runtime].filter((n) => !info.used.has(n) && !surfaceAllow.has(`${rel}#${n}`)).sort();
+    if (dead.length) {
+      warnings.push({
+        kind: 'contract-dead-warn',
+        file: rel,
+        detail: `${dead.length} 个 runtime export 无人跨模块引用: ${dead.join(', ')}`,
+      });
     }
   }
 

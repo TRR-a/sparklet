@@ -40,6 +40,9 @@
     "renderer/welcome"
   ],
   "zeroRuntimeRoots": ["shared/types/"],
+  "contractSurfaceAllow": [
+    "main/signal/signal-downstream.ts#createStateSignal"
+  ],
   "assemblyPoints": [
     "^main/index.ts$",
     "^main/bootstrap/",

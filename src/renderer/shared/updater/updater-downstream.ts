@@ -3,4 +3,3 @@
 // [updater 界面模块对跨模块消费方的唯一合法入口]
 
 export { bindUpdaterDialogListener } from 'sparklet/renderer/shared/updater/dialog/updater-dialog-listener.js';
-export { showUpdaterDialog } from 'sparklet/renderer/shared/updater/dialog/updater-dialog-show.js';

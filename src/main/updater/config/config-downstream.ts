@@ -3,7 +3,6 @@
 // [config 模块对跨模块消费方的唯一合法入口]
 
 export {
-  broadcastConfigChange,
   getCheckInterval,
   getConfigItem,
   getUpdateBehavior,

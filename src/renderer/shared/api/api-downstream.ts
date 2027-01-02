@@ -10,6 +10,5 @@ export { windowApi } from 'sparklet/renderer/shared/api/window/window-api.js';
 export { appApi } from 'sparklet/renderer/shared/api/app-api.js';
 export { broadcastApi } from 'sparklet/renderer/shared/api/broadcast-api.js';
 export { updaterApi } from 'sparklet/renderer/shared/api/updater/updater-api.js';
-export { systemApi } from 'sparklet/renderer/shared/api/system-api.js';
 export { logApi } from 'sparklet/renderer/shared/api/log-api.js';
 export { installGlobalErrorHooks } from 'sparklet/renderer/shared/api/global-error-hooks.js';

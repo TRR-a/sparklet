@@ -5,4 +5,3 @@
 export { verifyReleaseManifest } from 'sparklet/main/updater/install/verify-manifest-release.js';
 export { verifyPackageIntegrity } from 'sparklet/main/updater/install/verify-package.js';
 export { installUpdate } from 'sparklet/main/updater/install/installer.js';
-export { runExternalUpdater } from 'sparklet/main/updater/install/installer-spawn.js';

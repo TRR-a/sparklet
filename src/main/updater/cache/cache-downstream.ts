@@ -3,8 +3,6 @@
 // [cache 模块对跨模块消费方的唯一合法入口]
 
 export {
-  getCachedZipPath,
-  markSuccessFirstLaunch,
   registerCachedZip,
   verifyCachedZip
 } from 'sparklet/main/updater/cache/cache-registry.js';

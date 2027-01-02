@@ -8,7 +8,5 @@ export { bindToastListener } from 'sparklet/renderer/shared/ui/toast/toast-liste
 export { showToast } from 'sparklet/renderer/shared/ui/toast/toast-view.js';
 export { showCustomConfirm } from 'sparklet/renderer/shared/ui/dialog/custom-dialog.js';
 export { escapeHtml } from 'sparklet/renderer/shared/ui/dom/dom-escape-html.js';
-export { formatDate, formatDateTime } from 'sparklet/renderer/shared/ui/dom/dom-format-date.js';
+export { formatDateTime } from 'sparklet/renderer/shared/ui/dom/dom-format-date.js';
 export { formatDays } from 'sparklet/renderer/shared/ui/dom/dom-format-days.js';
-export type { ToastType, ToastEventData } from 'sparklet/renderer/shared/ui/toast/toast-types.js';
-export type { ConfirmOptions } from 'sparklet/renderer/shared/ui/dialog/custom-dialog-types.js';
