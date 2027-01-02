@@ -49,15 +49,31 @@ const EXEMPT = (RULES.permits ?? [])
   .filter((p) => p && p.kind === 'contract-exempt')
   .map((p) => new RegExp(p.match));
 const ASSEMBLY = (RULES.assemblyPoints ?? []).map((p) => new RegExp(p));
-// Only lateral files registered in permits count as contract landings here;
-// caller-module matching stays the checker's job — the audit never re-judges
-// permits, it only refuses to contradict them. [只有 permits 登记过的 lateral
-// 文件在此算合法落点；caller 匹配仍归执法器——审计器不复议许可，只是不与许可打架]
-const LATERAL_FILES = new Set(
-  (RULES.permits ?? []).filter((p) => p && p.kind === 'lateral').map((p) => p.file)
+const LATERAL_CALLERS = new Map(
+  (RULES.permits ?? [])
+    .filter((p) => p && p.kind === 'lateral' && typeof p.file === 'string')
+    .map((p) => [p.file, new Set(Array.isArray(p.callers) ? p.callers : [])])
 );
+function moduleOf(rel) {
+  if (ASSEMBLY.some((re) => re.test(rel))) return 'assembly';
+  for (const domain of RULES.domains ?? []) {
+    if (rel === domain || rel.startsWith(`${domain}/`)) return domain;
+  }
+  const parts = rel.split('/');
+  const dirs = parts.slice(0, Math.min(3, parts.length - 1));
+  return dirs.length === 0 ? rel : dirs.join('/');
+}
 const isExempt = (rel) => EXEMPT.some((r) => r.test(rel));
-const isContract = (rel) => /-(downstream|upstream)\.tsx?$/.test(rel) || LATERAL_FILES.has(rel);
+const isContract = (rel) => /-(downstream|upstream|lateral)\.tsx?$/.test(rel);
+const isDownstreamContract = (rel) => /-(downstream|upstream)\.tsx?$/.test(rel);
+function isPermittedLateral(e) {
+  const sL = layerOf(e.fromRel);
+  const tL = layerOf(e.toRel);
+  if (!sL || !tL || sL.layer !== tL.layer) return false;
+  if (!/-lateral\.tsx?$/.test(e.toRel)) return false;
+  const callers = LATERAL_CALLERS.get(e.toRel);
+  return !!callers && callers.has(moduleOf(e.fromRel));
+}
 
 // ---------- import extraction ----------
 function importsOf(text) {
@@ -138,9 +154,10 @@ for (const e of edges) {
   if (isExempt(e.toRel)) continue;
   if (sC === tC) continue;
   if (tL && sL && tL.layer > sL.layer) issues.upward.push(`L${sL.layer}->L${tL.layer} ${e.fromRel} -> ${e.toRel}`);
-  else if (tL && sL && tL.layer === sL.layer && !isContract(e.toRel) && !ASSEMBLY.some((r) => r.test(e.toRel)))
-    issues.sibling.push(`L${sL.layer} ${e.fromRel} -> ${e.toRel}`);
-  else if (!isContract(e.toRel) && !ASSEMBLY.some((r) => r.test(e.toRel)) && !ASSEMBLY.some((r) => r.test(e.fromRel)))
+  else if (tL && sL && tL.layer === sL.layer) {
+    if (!isPermittedLateral(e) && !ASSEMBLY.some((r) => r.test(e.toRel)))
+      issues.sibling.push(`L${sL.layer} ${e.fromRel} -> ${e.toRel}`);
+  } else if (!isDownstreamContract(e.toRel) && !ASSEMBLY.some((r) => r.test(e.toRel)) && !ASSEMBLY.some((r) => r.test(e.fromRel)))
     issues.bypass.push(`${e.fromRel} -> ${e.toRel}`);
   if (/^renderer\/shared\/[^/]+$/.test(e.toRel)) issues.rootEdges.push(`${e.fromRel} -> ${e.toRel}`);
 }

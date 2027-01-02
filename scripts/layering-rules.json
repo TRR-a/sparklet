@@ -23,6 +23,7 @@
     { "match": "^main/updater/", "layer": 6, "name": "window", "note": "更新域兜底" },
 
     { "match": "^main/services/logger/", "layer": 1, "name": "base", "note": "日志写入底座" },
+    { "match": "^main/services/note/base/", "layer": 1, "name": "base", "note": "笔记域底座：路径与原子 IO" },
     { "match": "^main/services/(note|project)/", "layer": 2, "name": "service", "note": "笔记与项目服务" },
     { "match": "^main/services/migration/", "layer": 3, "name": "capability", "note": "迁移编排（消费 note）" },
     { "match": "^main/services/", "layer": 2, "name": "service", "note": "主进程服务根" },
