@@ -40,18 +40,16 @@
     "renderer/welcome"
   ],
   "zeroRuntimeRoots": ["shared/types/"],
-  "contractSurfaceAllow": [
-    "main/signal/signal-downstream.ts#createStateSignal"
-  ],
   "assemblyPoints": [
     "^main/index.ts$",
     "^main/bootstrap/",
     "^main/lifecycle/",
     "^main/ipc/"
   ],
-  "exemptFromContract": [
-    "^shared/types/",
-    "^renderer/shared/app-info.ts$",
-    "^renderer/shared/global.d.ts$"
+  "permits": [
+    { "kind": "contract-exempt", "match": "^shared/types/" },
+    { "kind": "contract-exempt", "match": "^renderer/shared/app-info\\.ts$" },
+    { "kind": "contract-exempt", "match": "^renderer/shared/global\\.d\\.ts$" },
+    { "kind": "dead-export", "ref": "main/signal/signal-downstream.ts#createStateSignal" }
   ]
 }

@@ -59,8 +59,9 @@ function processOf(rel) {
   return 'shared';
 }
 
-/** Module = up to three path segments, unless the path belongs to a declared domain [模块 = 最多三段路径；已声明为单一域的取域前缀] */
+/** Module = up to three path segments; declared domains and the assembly points each collapse into one logical module [模块 = 最多三段路径；域与装配点各自收成单个逻辑模块] */
 function moduleOf(rel) {
+  if (assemblyRules.some((re) => re.test(rel))) return 'assembly';
   for (const domain of rules.domains ?? []) {
     if (rel === domain || rel.startsWith(`${domain}/`)) return domain;
   }
@@ -105,6 +106,17 @@ function failRules(message) {
   process.exit(2);
 }
 
+// Contract file kinds. Only `-downstream` / `-upstream` are legal landings for
+// non-lateral cross-module imports; `-lateral` is additionally legal for a
+// same-layer edge, but only when registered in the permits table.
+// [契约文件种类：向下/向上是普通跨模块合法落点；lateral 只对登记过的同层边生效]
+const CONTRACT_FILE_RE = /-(downstream|upstream)\.tsx?$/;
+const LATERAL_FILE_RE = /-lateral\.tsx?$/;
+const ANY_CONTRACT_FILE_RE = /-(downstream|upstream|lateral)\.tsx?$/;
+
+/** Contracts above this many runtime exports are suspiciously broad [契约 runtime 导出上限，超过即告警] */
+const CONTRACT_RUNTIME_CAP = 12;
+
 if (!fs.existsSync(RULES_PATH)) failRules(`missing rules file: ${RULES_PATH}`);
 let rules;
 try {
@@ -124,11 +136,44 @@ const compiledLayers = rules.layers.map((rule, i) => {
   }
   return { re, layer: rule.layer, name: rule.name ?? `L${rule.layer}` };
 });
-for (const pattern of rules.assemblyPoints ?? []) {
+
+if (!Array.isArray(rules.assemblyPoints ?? [])) failRules('`assemblyPoints` must be an array');
+const assemblyRules = (rules.assemblyPoints ?? []).map((pattern, i) => {
+  if (typeof pattern !== 'string' || pattern.length === 0) failRules(`assemblyPoints[${i}] must be a non-empty string`);
   try {
-    new RegExp(pattern);
+    return new RegExp(pattern);
   } catch (err) {
-    failRules(`assemblyPoints entry is not a valid RegExp: ${pattern}: ${err.message}`);
+    failRules(`assemblyPoints[${i}] is not a valid RegExp: ${pattern}: ${err.message}`);
+  }
+});
+
+// Unified permit table [统一许可表：一张表分 kind，删条目即撤权]
+if (!Array.isArray(rules.permits ?? [])) failRules('`permits` must be an array');
+const permittedLateral = new Map(); // file rel -> Set(caller module)
+const exempt = new Set(); // contract-exempt patterns
+const deadExportAllow = new Set(); // `<contract rel>#<export name>`
+for (const [i, p] of (rules.permits ?? []).entries()) {
+  if (!p || typeof p !== 'object') failRules(`permits[${i}] must be an object`);
+  if (p.kind === 'contract-exempt') {
+    if (typeof p.match !== 'string' || p.match.length === 0) failRules(`permits[${i}].match must be a non-empty string`);
+    try {
+      new RegExp(p.match);
+    } catch (err) {
+      failRules(`permits[${i}].match is not a valid RegExp: ${err.message}`);
+    }
+    exempt.add(p.match);
+  } else if (p.kind === 'dead-export') {
+    if (typeof p.ref !== 'string' || !/^[^#]+#[^#]+$/.test(p.ref)) failRules(`permits[${i}].ref must be "<contract rel>#<export>"`);
+    deadExportAllow.add(p.ref);
+  } else if (p.kind === 'lateral') {
+    if (typeof p.file !== 'string' || !LATERAL_FILE_RE.test(p.file)) failRules(`permits[${i}].file must name a *-lateral.ts file`);
+    if (!Array.isArray(p.callers) || p.callers.length === 0 || p.callers.some((c) => typeof c !== 'string' || c.length === 0)) {
+      failRules(`permits[${i}].callers must be a non-empty array of module names`);
+    }
+    if (permittedLateral.has(p.file)) failRules(`permits[${i}].file listed more than once: ${p.file}`);
+    permittedLateral.set(p.file, new Set(p.callers));
+  } else {
+    failRules(`permits[${i}].kind unknown: ${String(p.kind)}`);
   }
 }
 
@@ -210,10 +255,6 @@ function stripComments(text) {
 // Name prefixes are NOT evidence — `renderer/shared/ipc/ipc-bus.ts` starts with
 // `ipc-` but is an implementation file, and depth is not evidence either.
 // [唯一合法落点：该模块的契约文件。文件名前缀不算证据，目录深度也不算]
-const CONTRACT_FILE_RE = /-(downstream|upstream)\.tsx?$/;
-
-/** Contracts above this many runtime exports are suspiciously broad [契约 runtime 导出上限，超过即告警] */
-const CONTRACT_RUNTIME_CAP = 12;
 
 /** Count runtime exports of a contract file [统计契约的 runtime 导出数] */
 function countRuntimeExports(code) {
@@ -260,7 +301,7 @@ function collectContractUsage() {
   const contracts = new Map();
   for (const file of sources) {
     const rel = path.relative(SRC, file).replace(/\\/g, '/');
-    if (!CONTRACT_FILE_RE.test(rel.split('/').pop())) continue;
+    if (!ANY_CONTRACT_FILE_RE.test(rel.split('/').pop())) continue;
     contracts.set(rel, {
       runtime: runtimeExportNames(stripComments(fs.readFileSync(file, 'utf8'))),
       used: new Set(),
@@ -301,13 +342,19 @@ function collectContractUsage() {
   return contracts;
 }
 
+/** True when a same-layer cross-module edge lands on a whitelisted lateral contract [同层跨模块边落在已登记白名单的 lateral 契约上] */
+function isPermittedLateral(e) {
+  if (e.fromLayer === null || e.toLayer === null || e.toLayer !== e.fromLayer) return false;
+  if (!LATERAL_FILE_RE.test(e.to.split('/').pop())) return false;
+  const callers = permittedLateral.get(e.to);
+  return !!callers && callers.has(e.fromModule);
+}
+
 /** Rule evaluation: returns violations [规则评估，返回违规清单] */
 function evaluate(list) {
   const out = [];
   const warnings = [];
-  const exempt = new Set(rules.exemptFromContract ?? []);
   const zeroRuntime = rules.zeroRuntimeRoots ?? [];
-  const assembly = (rules.assemblyPoints ?? []).map((p) => new RegExp(p));
 
   for (const e of list) {
     // 1. Cross-process references are forbidden outright [跨进程引用一律禁止]
@@ -316,11 +363,10 @@ function evaluate(list) {
       continue;
     }
     // 2. Non-downward references across modules [跨模块非向下引用]
-    // One rule, one path: down. toLayer >= fromLayer covers both upward
-    // (no exemption) and same-layer (keeps the old lateral exemption).
-    // Upward is never exempt; same-layer is exempt for assembly points and
-    // the contract-exemption list, and otherwise means the callee must sink.
-    // [唯一合法方向是严格向下：向上永无豁免；平级时装配点与豁免清单放行，否则“被依赖方应下沉”]
+    // One direction law: strict downward only. Upward is never exempt.
+    // Same-layer has exactly ONE sanctioned route: landing on the provider's
+    // `*-lateral.ts` that is registered in permits.lateral with this caller module.
+    // [唯一方向铁律：只许严格向下。向上永无豁免；平级只有一条路——落在提供方登记进 permits.lateral 的 lateral 契约上]
     if (
       e.fromModule !== e.toModule &&
       e.fromLayer !== null &&
@@ -328,8 +374,7 @@ function evaluate(list) {
       e.toLayer >= e.fromLayer
     ) {
       const upward = e.toLayer > e.fromLayer;
-      const fromAssembly = assembly.some((re) => re.test(e.from));
-      if (upward || (!fromAssembly && !isExemptTarget(e.to, exempt))) {
+      if (upward || !isPermittedLateral(e)) {
         const dir = upward ? '向上' : '平级';
         const fromName = layerNameOf(e.from) ?? `L${e.fromLayer}`;
         const toName = layerNameOf(e.to) ?? `L${e.toLayer}`;
@@ -337,11 +382,10 @@ function evaluate(list) {
         continue;
       }
     }
-    // Assembly points may wire any lower module; their fan-out is their job [装配点可自由接线到更低层]
-    if (assembly.some((re) => re.test(e.from))) continue;
     // 3. Intra-module upward: inside one module's tree, depend only downward;
     // a child reaching back to its parent/ancestor dir is the same sin as upward.
-    // [模块内向上：同一模块目录树内只许向下，子目录回引父/祖先目录与跨模块向上同罪]
+    // This applies to the assembly module too, now that its points collapse into one module.
+    // [模块内向上：同一模块目录树内只许向下，子目录回引父/祖先目录与跨模块向上同罪；装配模块同样适用]
     if (
       e.fromModule === e.toModule &&
       !isExemptTarget(e.to, exempt) &&
@@ -351,16 +395,18 @@ function evaluate(list) {
       continue;
     }
     // 4. Reaching inside a module without its contract file [绕过契约伸手进内部]
-    // Legal landings: the module's own contract file, the exemption list, or an
-    // assembly point. Anything else — at any depth, whatever its name — is red.
-    // [合法落点只有三种：该模块的契约文件、豁免清单、装配点；其余无论多深、叫什么，一律报红]
+    // Legal landings: the module's own `-downstream` / `-upstream` contract file,
+    // a whitelisted `-lateral.ts` for same-layer edges, or a contract-exempt target.
+    // The assembly module is the one caller exempt from the landing rule: it wires
+    // any lower module directly, its fan-out is its job.
+    // [合法落点：契约文件、同层登记过的 lateral 契约、契约豁免落点；装配模块是唯一免落点的调用方，向下自由接线]
     if (
       e.fromModule !== e.toModule &&
-      !isExemptTarget(e.to, exempt) &&
-      !assembly.some((re) => re.test(e.to))
+      e.fromModule !== 'assembly' &&
+      !isExemptTarget(e.to, exempt)
     ) {
       const file = e.to.split('/').pop();
-      if (!CONTRACT_FILE_RE.test(file)) {
+      if (!CONTRACT_FILE_RE.test(file) && !isPermittedLateral(e)) {
         out.push({ kind: 'no-contract', edge: e, detail: `${e.toModule} 的内部文件 ${file} 被直引` });
       }
     }
@@ -388,7 +434,7 @@ function evaluate(list) {
   for (const file of sources) {
     const rel = path.relative(SRC, file).replace(/\\/g, '/');
     const base = rel.split('/').pop();
-    const isContract = CONTRACT_FILE_RE.test(base);
+    const isContract = ANY_CONTRACT_FILE_RE.test(base);
     const isTypes = rel.startsWith('shared/types/');
     if (!isContract && !isTypes) continue;
     const code = stripComments(fs.readFileSync(file, 'utf8'));
@@ -404,31 +450,31 @@ function evaluate(list) {
           detail: `${runtime} 个 runtime export 超过上限 ${CONTRACT_RUNTIME_CAP}`,
         });
       }
-      // Downstream contracts are declarations, not implementations. A real
+      // Downstream and lateral contracts are declarations, not implementations. A real
       // function body / class / arrow function / default export means the
       // logic leaked into the API surface and must sink into an impl file.
       // Upstream is exempt: it is the emitter itself.
-      // [downstream 契约只许声明，不许实现：函数体/类/箭头函数/default 导出都算实现，
+      // [downstream 与 lateral 契约只许声明，不许实现：函数体/类/箭头函数/default 导出都算实现，
       //  必须下沉到内部实现文件；upstream 是 emitter 本体，属唯一特例]
       if (
-        /-downstream\.tsx?$/.test(base) &&
+        (/-downstream\.tsx?$/.test(base) || LATERAL_FILE_RE.test(base)) &&
         (/export\s+(?:async\s+)?function\b/.test(code) ||
           /export\s+(?:abstract\s+)?class\b/.test(code) ||
           /export\s+(?:const|let|var)\s+[\w$]+\s*=\s*(?:async\s*)?\(/.test(code) ||
           /export\s+(?:const|let|var)\s+[\w$]+\s*=\s*function\b/.test(code) ||
           /export\s+default\b/.test(code))
       ) {
-        out.push({ kind: 'contract-implementation', file: rel, detail: 'downstream 契约禁实现，只许 re-export / type / getter 门面' });
+        out.push({ kind: 'contract-implementation', file: rel, detail: 'downstream/lateral 契约禁实现，只许 re-export / type / getter 门面' });
       }
     }
   }
 
   // 5c. Contract surface: an export nobody imports across modules is dead API surface.
   // Yellow warning only — never blocks. Deliberate long-lived entries live in
-  // rules.contractSurfaceAllow as `<contract rel>#<export name>`.
+  // rules.permits as `{ kind: 'dead-export', ref: '<contract rel>#<export>' }`.
   // [契约表面：无人跨模块引用的 runtime export 视为闲置表面，只告警不阻断；
-  //  刻意保留的入口登记在 contractSurfaceAllow]
-  const surfaceAllow = new Set(rules.contractSurfaceAllow ?? []);
+  //  刻意保留的入口登记在 permits 的 dead-export 条目]
+  const surfaceAllow = deadExportAllow;
   for (const [rel, info] of collectContractUsage()) {
     const dead = [...info.runtime].filter((n) => !info.used.has(n) && !surfaceAllow.has(`${rel}#${n}`)).sort();
     if (dead.length) {
