@@ -1,5 +1,7 @@
 # Sparklet Architecture Constitution
 
+> This is the English translation. If it differs from the [Chinese version](./architecture-constitution.zh-CN.md), the Chinese version is authoritative.
+
 This document is the final authority on layering and dependencies. If it conflicts with a work order, this document prevails; if it conflicts with the code, the code prevails, and this file must be updated to match.
 
 ## 1. Direction
